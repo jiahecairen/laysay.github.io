@@ -269,9 +269,17 @@ div {
 }
 
 .sidebar-column {
-    position: sticky;
-    top: var(--sticky-header-height, 0px);
     align-self: flex-start;
+}
+
+@media screen and (min-width: 48.001em) {
+    html.sticky-layout-ready #sidebar {
+        position: fixed;
+        top: var(--sticky-header-height, 0px);
+        left: var(--sidebar-fixed-left);
+        width: var(--sidebar-fixed-width);
+        z-index: 90;
+    }
 }
 
 .article-sidebar-toc {
@@ -788,10 +796,6 @@ screen and (max-width: 48em) {
         border-left-width: 0px;
         max-height: none;
         overflow: visible;
-    }
-
-    .sidebar-column {
-        position: static;
     }
 
     #header {

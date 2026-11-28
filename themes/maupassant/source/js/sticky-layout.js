@@ -1,17 +1,28 @@
 (function () {
   const root = document.documentElement;
   const header = document.getElementById('header');
+  const sidebarColumn = document.querySelector('.sidebar-column');
 
   if (!header) return;
 
-  const updateHeaderHeight = () => {
+  const updateStickyLayout = () => {
     root.style.setProperty('--sticky-header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+
+    if (sidebarColumn) {
+      const sidebarRect = sidebarColumn.getBoundingClientRect();
+      root.style.setProperty('--sidebar-fixed-left', `${sidebarRect.left}px`);
+      root.style.setProperty('--sidebar-fixed-width', `${sidebarRect.width}px`);
+    }
+
+    root.classList.add('sticky-layout-ready');
   };
 
-  updateHeaderHeight();
-  window.addEventListener('resize', updateHeaderHeight, { passive: true });
+  updateStickyLayout();
+  window.addEventListener('resize', updateStickyLayout, { passive: true });
 
   if ('ResizeObserver' in window) {
-    new ResizeObserver(updateHeaderHeight).observe(header);
+    const observer = new ResizeObserver(updateStickyLayout);
+    observer.observe(header);
+    if (sidebarColumn) observer.observe(sidebarColumn);
   }
 })();
