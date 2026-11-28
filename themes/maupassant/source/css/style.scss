@@ -317,7 +317,9 @@ div {
 
                 // Shown only while the cat is dizzy.
                 .cat-spiral,
-                .cat-stars path {
+                .cat-stars path,
+                .cat-shut,
+                .cat-zzz text {
                     opacity: 0;
                 }
 

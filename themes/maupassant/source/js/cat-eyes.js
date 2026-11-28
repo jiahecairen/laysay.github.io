@@ -1,5 +1,6 @@
 // The sidebar cat is alive: pupils follow the pointer, the head sways toward it,
-// the tail swishes on its own, and circling the pointer around it fast makes it dizzy.
+// the tail swishes on its own, it blinks now and then, circling the pointer around it
+// fast makes it dizzy, and leaving it alone for a while sends it to sleep.
 (() => {
   const avatar = document.querySelector('.info-avatar');
   const rig = avatar?.querySelector('.cat-rig');
@@ -10,9 +11,20 @@
     node,
     maxX: Number(node.dataset.maxX),
     maxY: Number(node.dataset.maxY),
+    cx: Number(node.dataset.cx),
+    cy: Number(node.dataset.cy),
     x: 0,
     y: 0
   }));
+  // Each eye has a top and a bottom lid that meet a little below the middle.
+  const lids = [...svg.querySelectorAll('.cat-lid[data-edge="top"]')].map(top => {
+    const bottom = top.parentNode.querySelector('.cat-lid[data-edge="bottom"]');
+    const start = Number(top.getAttribute('y'));
+    const end = Number(bottom.dataset.bottom);
+    return { top, bottom, start, end, height: end - start };
+  });
+  const shut = [...svg.querySelectorAll('.cat-shut')];
+  const zees = [...svg.querySelectorAll('.cat-zzz text')];
   const spirals = [...svg.querySelectorAll('.cat-spiral')].map(node => ({
     node,
     cx: Number(node.dataset.cx),
@@ -35,6 +47,12 @@
   let dizzyUntil = 0;
   let turns = [];
   const flick = { angle: 0, velocity: 0, next: 0 };
+  const SLEEP_AFTER = 20000;
+  let lastActive = performance.now();
+  let sleep = 0; // 0 awake .. 1 fast asleep
+  let startled = 0; // brief wide-eyed jolt when woken
+  let blinkAt = performance.now() + 1500;
+  let blinkQueue = [];
   let visible = true;
   let frame = 0;
   let last = performance.now();
@@ -105,6 +123,34 @@
     return d;
   }
 
+  function poke(now) {
+    lastActive = now;
+    if (sleep > 0.4) {
+      startled = 1;
+      flick.velocity += 160;
+      blinkAt = now + 2500;
+    }
+  }
+
+  // 0 open .. 1 shut, for a quick blink that started at `since`.
+  function blinkShape(now) {
+    if (now >= blinkAt && !blinkQueue.length) {
+      blinkQueue = [now];
+      if (Math.random() < 0.18) blinkQueue.push(now + 260);
+      blinkAt = now + 2500 + Math.random() * 4000;
+    }
+    let lid = 0;
+    for (const since of blinkQueue) {
+      const age = now - since;
+      if (age < 0) continue;
+      if (age < 70) lid = Math.max(lid, age / 70);
+      else if (age < 110) lid = 1;
+      else if (age < 230) lid = Math.max(lid, 1 - (age - 110) / 120);
+    }
+    blinkQueue = blinkQueue.filter(since => now - since < 230);
+    return lid;
+  }
+
   // An irregular swish: layered slow waves plus an occasional springy flick.
   function tailAngles(now, dt) {
     const t = now / 1000;
@@ -114,7 +160,7 @@
     }
     flick.velocity += (-flick.angle * 0.9 - flick.velocity * 0.12) * dt;
     flick.angle += flick.velocity * 0.016 * dt;
-    const limp = 1 - dizzy * 0.7;
+    const limp = (1 - dizzy * 0.7) * (1 - sleep * 0.9);
     const sway = (6 * Math.sin(t * 1.3) + 3.5 * Math.sin(t * 2.9 + 1.1) + flick.angle * 0.35) * limp + dizzy * 10;
     const curl = (12 * Math.sin(t * 2.1 + 0.4) + 6 * Math.sin(t * 3.7 + 2) + flick.angle * 0.6) * limp;
     return { sway, curl };
@@ -139,11 +185,33 @@
     dizzy = ease(dizzy, wantDizzy, 0.08 * dt);
     if (Math.abs(dizzy - wantDizzy) < 0.01) dizzy = wantDizzy;
 
+    if (dizzy > 0) lastActive = now;
+    const wantSleep = now - lastActive > SLEEP_AFTER ? 1 : 0;
+    // Drift off slowly; wake up at once.
+    sleep = wantSleep ? ease(sleep, 1, 0.012 * dt) : ease(sleep, 0, 0.35 * dt);
+    if (sleep < 0.01) sleep = 0;
+    startled = ease(startled, 0, 0.05 * dt);
+    if (startled < 0.01) startled = 0;
+
+    // Eyelids: droop with sleep, snap shut for blinks, stay open while startled.
+    const lid = Math.max(clamp(sleep * 1.15, 0, 1), dizzy ? 0 : blinkShape(now)) * (1 - startled);
+    for (const eye of lids) {
+      const topHeight = eye.height * 0.6 * lid;
+      const bottomHeight = eye.height * 0.4 * lid;
+      eye.top.setAttribute('height', topHeight.toFixed(2));
+      eye.bottom.setAttribute('y', (eye.end - bottomHeight).toFixed(2));
+      eye.bottom.setAttribute('height', bottomHeight.toFixed(2));
+    }
+    const shutOpacity = clamp((sleep - 0.75) * 4, 0, 1) * (1 - startled);
+    for (const line of shut) line.style.opacity = shutOpacity.toFixed(3);
+
     const look = aim();
+    const awake = 1 - sleep;
+    const dilate = 1 + startled * 0.18;
     for (const pupil of pupils) {
-      pupil.x = ease(pupil.x, look.x * pupil.maxX * (1 - dizzy), 0.25 * dt);
-      pupil.y = ease(pupil.y, look.y * pupil.maxY * (1 - dizzy), 0.25 * dt);
-      pupil.node.setAttribute('transform', `translate(${pupil.x.toFixed(2)} ${pupil.y.toFixed(2)})`);
+      pupil.x = ease(pupil.x, look.x * pupil.maxX * (1 - dizzy) * awake, 0.25 * dt);
+      pupil.y = ease(pupil.y, look.y * pupil.maxY * (1 - dizzy) * awake, 0.25 * dt);
+      pupil.node.setAttribute('transform', `translate(${(pupil.x + pupil.cx).toFixed(2)} ${(pupil.y + pupil.cy).toFixed(2)}) scale(${dilate.toFixed(3)}) translate(${-pupil.cx} ${-pupil.cy})`);
       pupil.node.style.opacity = (1 - dizzy).toFixed(3);
     }
 
@@ -162,11 +230,23 @@
       star.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${size.toFixed(2)}) rotate(${(t * 140).toFixed(1)})`);
     });
 
+    // Zs drift up from beside the head while asleep.
+    zees.forEach((zee, index) => {
+      const cycle = ((t / 2.4 + index / zees.length) % 1);
+      const x = 118 + cycle * 22 + Math.sin(cycle * Math.PI * 2) * 3;
+      const y = 74 - cycle * 52;
+      const size = 0.55 + cycle * 0.7;
+      zee.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${size.toFixed(2)})`);
+      zee.style.opacity = (clamp((sleep - 0.8) * 5, 0, 1) * Math.sin(cycle * Math.PI) * 0.95).toFixed(3);
+    });
+
     const sway = still ? 0 : 1;
     const wobble = dizzy * 7 * Math.sin(t * 5.5);
-    head.tilt = ease(head.tilt, look.tilt * 5 * sway * (1 - dizzy), 0.08 * dt);
-    head.shiftX = ease(head.shiftX, look.x * 1.5 * sway * (1 - dizzy), 0.08 * dt);
-    head.shiftY = ease(head.shiftY, look.y * sway * (1 - dizzy), 0.08 * dt);
+    // Asleep, the head sinks a little and rises with slow breaths.
+    const breath = still ? 0 : sleep * 0.6 * Math.sin(t * 1.6);
+    head.tilt = ease(head.tilt, (look.tilt * 5 * (1 - dizzy) * awake + sleep * 4) * sway, 0.08 * dt);
+    head.shiftX = ease(head.shiftX, look.x * 1.5 * sway * (1 - dizzy) * awake, 0.08 * dt);
+    head.shiftY = ease(head.shiftY, (look.y * (1 - dizzy) * awake + sleep * 2.5) * sway + breath - startled * 2, 0.08 * dt);
     const orbitX = dizzy * 1.5 * Math.cos(t * 5.5);
     const orbitY = dizzy * Math.sin(t * 11);
     rig.style.transform = `translate(${(head.shiftX + orbitX).toFixed(2)}px, ${(head.shiftY + orbitY).toFixed(2)}px) rotate(${(head.tilt + wobble).toFixed(2)}deg)`;
@@ -184,10 +264,14 @@
 
   window.addEventListener('pointermove', event => {
     target = { x: event.clientX, y: event.clientY };
+    poke(performance.now());
     if (!reduceMotion.matches) trackCircling(event.clientX, event.clientY, performance.now());
   }, { passive: true });
   // Relax back to the painted pose when the pointer leaves the page.
   document.documentElement.addEventListener('pointerleave', () => { target = null; });
+  for (const type of ['scroll', 'keydown', 'pointerdown', 'wheel', 'touchstart']) {
+    window.addEventListener(type, () => poke(performance.now()), { passive: true });
+  }
   document.addEventListener('visibilitychange', start);
   // Only animate while the cat is on screen.
   new IntersectionObserver(entries => {
