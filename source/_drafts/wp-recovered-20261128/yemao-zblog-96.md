@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 技术分析三国《舌战群儒》策略"
-title_zh: "[wp恢复] 技术分析三国《舌战群儒》策略"
+title: "技术分析三国《舌战群儒》策略"
+title_zh: "技术分析三国《舌战群儒》策略"
 date: "2014-10-08 00:25:38"
 permalink: "wp-recovered/yemao/96/"
 categories: ["夜猫公社恢复","百科"]

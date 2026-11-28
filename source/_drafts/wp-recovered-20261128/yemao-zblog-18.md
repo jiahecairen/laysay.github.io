@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 欧逸文：中国进入“个人主义”时代"
-title_zh: "[wp恢复] 欧逸文：中国进入“个人主义”时代"
+title: "欧逸文：中国进入“个人主义”时代"
+title_zh: "欧逸文：中国进入“个人主义”时代"
 date: "2014-06-27 05:10:19"
 permalink: "wp-recovered/yemao/18/"
 categories: ["夜猫公社恢复","偏见"]

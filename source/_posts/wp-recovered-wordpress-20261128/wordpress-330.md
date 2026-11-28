@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 偶尔被转让的骗骗也不错"
-title_zh: "[wp恢复] 偶尔被转让的骗骗也不错"
+title: "偶尔被转让的骗骗也不错"
+title_zh: "偶尔被转让的骗骗也不错"
 date: "2014-12-30 04:50:26"
 permalink: "wp-recovered/wordpress/330/"
 categories: ["夜猫公社 WordPress恢复", "创业"]

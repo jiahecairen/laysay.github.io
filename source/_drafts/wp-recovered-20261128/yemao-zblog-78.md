@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 爱说谎的人身体健康么?"
-title_zh: "[wp恢复] 爱说谎的人身体健康么?"
+title: "爱说谎的人身体健康么?"
+title_zh: "爱说谎的人身体健康么?"
 date: "2014-10-04 03:18:38"
 permalink: "wp-recovered/yemao/78/"
 categories: ["夜猫公社恢复","百科"]

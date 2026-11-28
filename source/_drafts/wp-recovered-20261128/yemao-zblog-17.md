@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 北京大学生慎谈的历史——天安门事件"
-title_zh: "[wp恢复] 北京大学生慎谈的历史——天安门事件"
+title: "北京大学生慎谈的历史——天安门事件"
+title_zh: "北京大学生慎谈的历史——天安门事件"
 date: "2014-06-27 04:13:32"
 permalink: "wp-recovered/yemao/17/"
 categories: ["夜猫公社恢复","偏见"]

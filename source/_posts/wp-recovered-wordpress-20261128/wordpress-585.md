@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 一着不慎，满盘皆输"
-title_zh: "[wp恢复] 一着不慎，满盘皆输"
+title: "一着不慎，满盘皆输"
+title_zh: "一着不慎，满盘皆输"
 date: "2015-09-21 20:59:21"
 permalink: "wp-recovered/wordpress/585/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

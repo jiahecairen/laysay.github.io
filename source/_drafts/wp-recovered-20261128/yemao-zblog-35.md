@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 让心理学家教你如何把妹"
-title_zh: "[wp恢复] 让心理学家教你如何把妹"
+title: "让心理学家教你如何把妹"
+title_zh: "让心理学家教你如何把妹"
 date: "2014-07-09 12:16:20"
 permalink: "wp-recovered/yemao/35/"
 categories: ["夜猫公社恢复","百科"]

@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 那些欺骗你眼睛的幻象图"
-title_zh: "[wp恢复] 那些欺骗你眼睛的幻象图"
+title: "那些欺骗你眼睛的幻象图"
+title_zh: "那些欺骗你眼睛的幻象图"
 date: "2014-10-08 00:45:56"
 permalink: "wp-recovered/yemao/97/"
 categories: ["夜猫公社恢复","杂烩"]

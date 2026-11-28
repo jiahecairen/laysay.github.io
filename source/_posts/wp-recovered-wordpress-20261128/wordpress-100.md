@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 选址看店前打电话该先问的事"
-title_zh: "[wp恢复] 选址看店前打电话该先问的事"
+title: "选址看店前打电话该先问的事"
+title_zh: "选址看店前打电话该先问的事"
 date: "2014-08-22 23:36:07"
 permalink: "wp-recovered/wordpress/100/"
 categories: ["夜猫公社 WordPress恢复", "创业"]

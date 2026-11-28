@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 3招教你在梦境中清醒地控制自己"
-title_zh: "[wp恢复] 3招教你在梦境中清醒地控制自己"
+title: "3招教你在梦境中清醒地控制自己"
+title_zh: "3招教你在梦境中清醒地控制自己"
 date: "2014-06-30 13:50:18"
 permalink: "wp-recovered/yemao/30/"
 categories: ["夜猫公社恢复","百科"]

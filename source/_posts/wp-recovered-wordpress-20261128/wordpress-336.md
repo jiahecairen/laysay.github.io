@@ -1,6 +1,7 @@
 ---
-title: "[wp恢复] 人是精子，爱是牺牲。"
-title_zh: "[wp恢复] 人是精子，爱是牺牲。"
+title: "人是精子，爱是牺牲。"
+title_zh: "人是精子，爱是牺牲。"
+author: "Feiyin Wang"
 date: "2014-12-26 17:42:23"
 permalink: "wp-recovered/wordpress/336/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

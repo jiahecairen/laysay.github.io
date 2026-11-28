@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 全世界的钱加一起有多少？"
-title_zh: "[wp恢复] 全世界的钱加一起有多少？"
+title: "全世界的钱加一起有多少？"
+title_zh: "全世界的钱加一起有多少？"
 date: "2014-10-07 23:54:39"
 permalink: "wp-recovered/yemao/91/"
 categories: ["夜猫公社恢复","百科"]

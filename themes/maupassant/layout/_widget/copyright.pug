@@ -6,7 +6,7 @@
     = page.title
   p
     span= __('copyright_author_prefix')
-    = theme.post_copyright.author
+    = page.author || theme.post_copyright.author
   p
     span= __('copyright_date_prefix')
     = page.date.format(config.date_format)

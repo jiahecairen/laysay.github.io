@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 让人忧虑——不爱读书的中国人"
-title_zh: "[wp恢复] 让人忧虑——不爱读书的中国人"
+title: "让人忧虑——不爱读书的中国人"
+title_zh: "让人忧虑——不爱读书的中国人"
 date: "2014-07-17 16:01:41"
 permalink: "wp-recovered/yemao/49/"
 categories: ["夜猫公社恢复","偏见"]

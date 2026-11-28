@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 选址时对人流量的鉴别"
-title_zh: "[wp恢复] 选址时对人流量的鉴别"
+title: "选址时对人流量的鉴别"
+title_zh: "选址时对人流量的鉴别"
 date: "2014-08-25 23:16:38"
 permalink: "wp-recovered/wordpress/108/"
 categories: ["夜猫公社 WordPress恢复", "创业"]

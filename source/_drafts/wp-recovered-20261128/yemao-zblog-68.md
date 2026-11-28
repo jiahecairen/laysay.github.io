@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 看看人类对科技都做了什么贡献？PC的进化缩影"
-title_zh: "[wp恢复] 看看人类对科技都做了什么贡献？PC的进化缩影"
+title: "看看人类对科技都做了什么贡献？PC的进化缩影"
+title_zh: "看看人类对科技都做了什么贡献？PC的进化缩影"
 date: "2014-07-31 14:46:04"
 permalink: "wp-recovered/yemao/68/"
 categories: ["夜猫公社恢复","杂烩"]

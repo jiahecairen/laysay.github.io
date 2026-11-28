@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 经营饭店需要注意的事"
-title_zh: "[wp恢复] 经营饭店需要注意的事"
+title: "经营饭店需要注意的事"
+title_zh: "经营饭店需要注意的事"
 date: "2014-09-17 02:33:41"
 permalink: "wp-recovered/wordpress/112/"
 categories: ["夜猫公社 WordPress恢复", "创业"]

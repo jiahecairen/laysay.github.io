@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 如何突破腾讯QQ邮件列表申请限制？"
-title_zh: "[wp恢复] 如何突破腾讯QQ邮件列表申请限制？"
+title: "如何突破腾讯QQ邮件列表申请限制？"
+title_zh: "如何突破腾讯QQ邮件列表申请限制？"
 date: "2014-11-12 02:51:18"
 permalink: "wp-recovered/wordpress/56/"
 categories: ["夜猫公社 WordPress恢复", "分享"]

@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 电话询问转让店铺需要注意的事项"
-title_zh: "[wp恢复] 电话询问转让店铺需要注意的事项"
+title: "电话询问转让店铺需要注意的事项"
+title_zh: "电话询问转让店铺需要注意的事项"
 date: "2014-08-22 23:36:30"
 permalink: "wp-recovered/yemao/70/"
 categories: ["夜猫公社恢复","脚印"]

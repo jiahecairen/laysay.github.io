@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 让人又爱又恨的快递公司和他的快递员"
-title_zh: "[wp恢复] 让人又爱又恨的快递公司和他的快递员"
+title: "让人又爱又恨的快递公司和他的快递员"
+title_zh: "让人又爱又恨的快递公司和他的快递员"
 date: "2014-06-29 13:34:53"
 permalink: "wp-recovered/yemao/26/"
 categories: ["夜猫公社恢复","偏见"]

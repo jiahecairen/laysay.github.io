@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] B格教程——“手冲咖啡”"
-title_zh: "[wp恢复] B格教程——“手冲咖啡”"
+title: "B格教程——“手冲咖啡”"
+title_zh: "B格教程——“手冲咖啡”"
 date: "2014-06-29 08:30:24"
 permalink: "wp-recovered/yemao/24/"
 categories: ["夜猫公社恢复","百科"]

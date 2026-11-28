@@ -1,6 +1,7 @@
 ---
-title: "[wp恢复] 穷B+装B=傻B"
-title_zh: "[wp恢复] 穷B+装B=傻B"
+title: "穷B+装B=傻B"
+title_zh: "穷B+装B=傻B"
+author: "Feiyin Wang"
 date: "2014-12-01 10:12:23"
 permalink: "wp-recovered/wordpress/239/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

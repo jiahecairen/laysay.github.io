@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 叔叔教你做坏事~教你偷电！"
-title_zh: "[wp恢复] 叔叔教你做坏事~教你偷电！"
+title: "叔叔教你做坏事~教你偷电！"
+title_zh: "叔叔教你做坏事~教你偷电！"
 date: "2014-07-20 23:41:04"
 permalink: "wp-recovered/yemao/54/"
 categories: ["夜猫公社恢复","百科"]

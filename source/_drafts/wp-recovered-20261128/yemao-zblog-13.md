@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 科技不光局限于Google——1万美元让你的奥迪自动驾驶"
-title_zh: "[wp恢复] 科技不光局限于Google——1万美元让你的奥迪自动驾驶"
+title: "科技不光局限于Google——1万美元让你的奥迪自动驾驶"
+title_zh: "科技不光局限于Google——1万美元让你的奥迪自动驾驶"
 date: "2014-06-26 16:18:24"
 permalink: "wp-recovered/yemao/13/"
 categories: ["夜猫公社恢复","杂烩"]

@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 选址时转让费怎么算"
-title_zh: "[wp恢复] 选址时转让费怎么算"
+title: "选址时转让费怎么算"
+title_zh: "选址时转让费怎么算"
 date: "2014-09-29 13:20:37"
 permalink: "wp-recovered/yemao/76/"
 categories: ["夜猫公社恢复","脚印"]

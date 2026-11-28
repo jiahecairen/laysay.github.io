@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] QQ邮件列表没法申请了？最新腾讯QQ邮件列表申请教程"
-title_zh: "[wp恢复] QQ邮件列表没法申请了？最新腾讯QQ邮件列表申请教程"
+title: "QQ邮件列表没法申请了？最新腾讯QQ邮件列表申请教程"
+title_zh: "QQ邮件列表没法申请了？最新腾讯QQ邮件列表申请教程"
 date: "2014-11-12 02:51:49"
 permalink: "wp-recovered/yemao/87/"
 categories: ["夜猫公社恢复","脚印"]

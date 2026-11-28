@@ -1,6 +1,7 @@
 ---
-title: "[wp恢复] 我本不想看得开"
-title_zh: "[wp恢复] 我本不想看得开"
+title: "我本不想看得开"
+title_zh: "我本不想看得开"
+author: "Feiyin Wang"
 date: "2014-11-25 04:15:34"
 permalink: "wp-recovered/wordpress/202/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

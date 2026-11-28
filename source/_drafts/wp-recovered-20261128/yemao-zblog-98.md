@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 机器人会让我们失业吗？"
-title_zh: "[wp恢复] 机器人会让我们失业吗？"
+title: "机器人会让我们失业吗？"
+title_zh: "机器人会让我们失业吗？"
 date: "2014-10-08 00:52:38"
 permalink: "wp-recovered/yemao/98/"
 categories: ["夜猫公社恢复","杂烩"]

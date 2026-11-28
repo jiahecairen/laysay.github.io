@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 别让博客博而不精"
-title_zh: "[wp恢复] 别让博客博而不精"
+title: "别让博客博而不精"
+title_zh: "别让博客博而不精"
 date: "2014-11-23 00:23:52"
 permalink: "wp-recovered/wordpress/165/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

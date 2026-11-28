@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 纹身解锁手机：摩托罗拉纹身密码"
-title_zh: "[wp恢复] 纹身解锁手机：摩托罗拉纹身密码"
+title: "纹身解锁手机：摩托罗拉纹身密码"
+title_zh: "纹身解锁手机：摩托罗拉纹身密码"
 date: "2014-07-30 23:47:40"
 permalink: "wp-recovered/yemao/66/"
 categories: ["夜猫公社恢复","杂烩"]

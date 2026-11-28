@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 此美景前，你就是井底之蛙"
-title_zh: "[wp恢复] 此美景前，你就是井底之蛙"
+title: "此美景前，你就是井底之蛙"
+title_zh: "此美景前，你就是井底之蛙"
 date: "2014-07-10 23:22:17"
 permalink: "wp-recovered/yemao/38/"
 categories: ["夜猫公社恢复","杂烩"]

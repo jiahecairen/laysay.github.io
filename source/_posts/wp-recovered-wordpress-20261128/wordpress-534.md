@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 恶人谷——下辈子就看你了"
-title_zh: "[wp恢复] 恶人谷——下辈子就看你了"
+title: "恶人谷——下辈子就看你了"
+title_zh: "恶人谷——下辈子就看你了"
 date: "2015-04-15 01:05:36"
 permalink: "wp-recovered/wordpress/534/"
 categories: ["夜猫公社 WordPress恢复", "创业", "闲扯"]

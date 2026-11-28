@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 桑心……赚钱的机器，丢了"
-title_zh: "[wp恢复] 桑心……赚钱的机器，丢了"
+title: "桑心……赚钱的机器，丢了"
+title_zh: "桑心……赚钱的机器，丢了"
 date: "2014-12-01 11:42:21"
 permalink: "wp-recovered/wordpress/243/"
 categories: ["夜猫公社 WordPress恢复", "创业"]

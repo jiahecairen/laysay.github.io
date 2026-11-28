@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 夜猫不死"
-title_zh: "[wp恢复] 夜猫不死"
+title: "夜猫不死"
+title_zh: "夜猫不死"
 date: "2015-02-12 17:04:44"
 permalink: "wp-recovered/wordpress/485/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

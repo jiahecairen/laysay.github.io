@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 怎么才算伪娘?"
-title_zh: "[wp恢复] 怎么才算伪娘?"
+title: "怎么才算伪娘?"
+title_zh: "怎么才算伪娘?"
 date: "2014-10-06 07:42:21"
 permalink: "wp-recovered/yemao/81/"
 categories: ["夜猫公社恢复","百科"]

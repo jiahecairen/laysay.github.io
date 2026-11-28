@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 折腾"
-title_zh: "[wp恢复] 折腾"
+title: "折腾"
+title_zh: "折腾"
 date: "2015-01-20 23:33:12"
 permalink: "wp-recovered/wordpress/435/"
 categories: ["夜猫公社 WordPress恢复", "创业", "闲扯"]

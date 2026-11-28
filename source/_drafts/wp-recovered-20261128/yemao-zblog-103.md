@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 7个关于脱发的谣言"
-title_zh: "[wp恢复] 7个关于脱发的谣言"
+title: "7个关于脱发的谣言"
+title_zh: "7个关于脱发的谣言"
 date: "2014-10-12 23:42:30"
 permalink: "wp-recovered/yemao/103/"
 categories: ["夜猫公社恢复","百科"]

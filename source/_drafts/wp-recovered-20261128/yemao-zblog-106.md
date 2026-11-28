@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 多巴胺决定了我们的行动？"
-title_zh: "[wp恢复] 多巴胺决定了我们的行动？"
+title: "多巴胺决定了我们的行动？"
+title_zh: "多巴胺决定了我们的行动？"
 date: "2014-10-14 17:45:30"
 permalink: "wp-recovered/yemao/106/"
 categories: ["夜猫公社恢复","百科"]

@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 厌恶还是蔑视？表情的解析告诉你"
-title_zh: "[wp恢复] 厌恶还是蔑视？表情的解析告诉你"
+title: "厌恶还是蔑视？表情的解析告诉你"
+title_zh: "厌恶还是蔑视？表情的解析告诉你"
 date: "2014-10-07 04:39:14"
 permalink: "wp-recovered/yemao/85/"
 categories: ["夜猫公社恢复","百科"]

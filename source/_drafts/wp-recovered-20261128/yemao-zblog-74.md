@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 超人的实力到底有多强"
-title_zh: "[wp恢复] 超人的实力到底有多强"
+title: "超人的实力到底有多强"
+title_zh: "超人的实力到底有多强"
 date: "2014-09-17 18:53:14"
 permalink: "wp-recovered/yemao/74/"
 categories: ["夜猫公社恢复","百科"]

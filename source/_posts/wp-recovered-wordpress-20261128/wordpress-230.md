@@ -1,6 +1,7 @@
 ---
-title: "[wp恢复] 业缘"
-title_zh: "[wp恢复] 业缘"
+title: "业缘"
+title_zh: "业缘"
+author: "Feiyin Wang"
 date: "2014-12-01 00:00:38"
 permalink: "wp-recovered/wordpress/230/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

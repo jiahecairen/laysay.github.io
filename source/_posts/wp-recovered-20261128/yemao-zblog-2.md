@@ -1,6 +1,7 @@
 ---
-title: "[wp恢复] 【书评】人人都是神经病——《天才在左疯子在右》"
-title_zh: "[wp恢复] 【书评】人人都是神经病——《天才在左疯子在右》"
+title: "【书评】人人都是神经病——《天才在左疯子在右》"
+title_zh: "【书评】人人都是神经病——《天才在左疯子在右》"
+author: "Feiyin Wang"
 date: "2014-11-09 03:54:35"
 permalink: "wp-recovered/yemao/2/"
 categories: ["夜猫公社恢复","文艺"]

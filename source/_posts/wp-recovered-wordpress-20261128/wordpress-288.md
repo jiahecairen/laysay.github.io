@@ -1,6 +1,7 @@
 ---
-title: "[wp恢复] 近期健身的心得"
-title_zh: "[wp恢复] 近期健身的心得"
+title: "近期健身的心得"
+title_zh: "近期健身的心得"
+author: "Feiyin Wang"
 date: "2014-12-10 17:32:28"
 permalink: "wp-recovered/wordpress/288/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

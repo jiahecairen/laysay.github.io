@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 长安居大不易——至戴月披星的北漂一族"
-title_zh: "[wp恢复] 长安居大不易——至戴月披星的北漂一族"
+title: "长安居大不易——至戴月披星的北漂一族"
+title_zh: "长安居大不易——至戴月披星的北漂一族"
 date: "2014-12-23 18:39:02"
 permalink: "wp-recovered/wordpress/324/"
 categories: ["夜猫公社 WordPress恢复", "创业", "闲扯"]

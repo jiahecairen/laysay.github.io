@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 在自己身上爆出“艳照门”咋整？"
-title_zh: "[wp恢复] 在自己身上爆出“艳照门”咋整？"
+title: "在自己身上爆出“艳照门”咋整？"
+title_zh: "在自己身上爆出“艳照门”咋整？"
 date: "2014-10-26 02:56:49"
 permalink: "wp-recovered/yemao/110/"
 categories: ["夜猫公社恢复","杂烩"]

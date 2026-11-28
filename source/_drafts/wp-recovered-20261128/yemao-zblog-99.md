@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 猫主人比狗主人更聪明？"
-title_zh: "[wp恢复] 猫主人比狗主人更聪明？"
+title: "猫主人比狗主人更聪明？"
+title_zh: "猫主人比狗主人更聪明？"
 date: "2014-10-08 00:54:47"
 permalink: "wp-recovered/yemao/99/"
 categories: ["夜猫公社恢复","百科"]

@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 上课咋就不能玩手机？！"
-title_zh: "[wp恢复] 上课咋就不能玩手机？！"
+title: "上课咋就不能玩手机？！"
+title_zh: "上课咋就不能玩手机？！"
 date: "2014-06-26 16:44:39"
 permalink: "wp-recovered/yemao/16/"
 categories: ["夜猫公社恢复","百科"]

@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 人为什么喜欢说脏话？"
-title_zh: "[wp恢复] 人为什么喜欢说脏话？"
+title: "人为什么喜欢说脏话？"
+title_zh: "人为什么喜欢说脏话？"
 date: "2014-10-06 07:51:41"
 permalink: "wp-recovered/yemao/82/"
 categories: ["夜猫公社恢复","百科"]

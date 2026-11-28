@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 为什么短信诈骗信息这么弱智？"
-title_zh: "[wp恢复] 为什么短信诈骗信息这么弱智？"
+title: "为什么短信诈骗信息这么弱智？"
+title_zh: "为什么短信诈骗信息这么弱智？"
 date: "2014-10-08 00:15:22"
 permalink: "wp-recovered/yemao/95/"
 categories: ["夜猫公社恢复","杂烩"]

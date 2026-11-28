@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 第三代 Kindle 来了！中国是首发！"
-title_zh: "[wp恢复] 第三代 Kindle 来了！中国是首发！"
+title: "第三代 Kindle 来了！中国是首发！"
+title_zh: "第三代 Kindle 来了！中国是首发！"
 date: "2014-10-07 07:22:28"
 permalink: "wp-recovered/yemao/88/"
 categories: ["夜猫公社恢复","杂烩"]

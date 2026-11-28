@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 神奇的延时移轴摄影"
-title_zh: "[wp恢复] 神奇的延时移轴摄影"
+title: "神奇的延时移轴摄影"
+title_zh: "神奇的延时移轴摄影"
 date: "2014-07-07 23:27:50"
 permalink: "wp-recovered/yemao/31/"
 categories: ["夜猫公社恢复","百科"]

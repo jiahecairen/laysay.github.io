@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 做博客的坏处×3"
-title_zh: "[wp恢复] 做博客的坏处×3"
+title: "做博客的坏处×3"
+title_zh: "做博客的坏处×3"
 date: "2014-12-05 08:48:23"
 permalink: "wp-recovered/wordpress/273/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

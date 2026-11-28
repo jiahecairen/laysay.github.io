@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 主公，欢迎回家"
-title_zh: "[wp恢复] 主公，欢迎回家"
+title: "主公，欢迎回家"
+title_zh: "主公，欢迎回家"
 date: "2015-01-24 22:09:27"
 permalink: "wp-recovered/wordpress/444/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

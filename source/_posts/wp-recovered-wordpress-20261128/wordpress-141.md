@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 错位经营死得快"
-title_zh: "[wp恢复] 错位经营死得快"
+title: "错位经营死得快"
+title_zh: "错位经营死得快"
 date: "2014-11-19 05:26:51"
 permalink: "wp-recovered/wordpress/141/"
 categories: ["夜猫公社 WordPress恢复", "创业"]

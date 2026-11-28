@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 将死之人，负固不服也枉然"
-title_zh: "[wp恢复] 将死之人，负固不服也枉然"
+title: "将死之人，负固不服也枉然"
+title_zh: "将死之人，负固不服也枉然"
 date: "2015-02-02 00:40:39"
 permalink: "wp-recovered/wordpress/462/"
 categories: ["夜猫公社 WordPress恢复", "创业"]

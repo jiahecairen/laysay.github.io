@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 文章怎么写更养眼"
-title_zh: "[wp恢复] 文章怎么写更养眼"
+title: "文章怎么写更养眼"
+title_zh: "文章怎么写更养眼"
 date: "2015-02-12 18:52:31"
 permalink: "wp-recovered/wordpress/487/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

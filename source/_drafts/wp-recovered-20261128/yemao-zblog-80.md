@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 如何用飞机和云作画？"
-title_zh: "[wp恢复] 如何用飞机和云作画？"
+title: "如何用飞机和云作画？"
+title_zh: "如何用飞机和云作画？"
 date: "2014-10-06 07:29:24"
 permalink: "wp-recovered/yemao/80/"
 categories: ["夜猫公社恢复","百科"]

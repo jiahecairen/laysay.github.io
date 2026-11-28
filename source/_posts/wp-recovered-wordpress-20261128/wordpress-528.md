@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 辛的征程"
-title_zh: "[wp恢复] 辛的征程"
+title: "辛的征程"
+title_zh: "辛的征程"
 date: "2015-03-17 01:57:08"
 permalink: "wp-recovered/wordpress/528/"
 categories: ["夜猫公社 WordPress恢复", "创业"]

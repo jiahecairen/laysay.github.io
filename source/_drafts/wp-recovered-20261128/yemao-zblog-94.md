@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 想吃什么？用3D打印出来！"
-title_zh: "[wp恢复] 想吃什么？用3D打印出来！"
+title: "想吃什么？用3D打印出来！"
+title_zh: "想吃什么？用3D打印出来！"
 date: "2014-10-08 00:06:02"
 permalink: "wp-recovered/yemao/94/"
 categories: ["夜猫公社恢复","杂烩"]

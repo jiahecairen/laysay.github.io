@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 我的2014"
-title_zh: "[wp恢复] 我的2014"
+title: "我的2014"
+title_zh: "我的2014"
 date: "2014-12-31 23:58:57"
 permalink: "wp-recovered/wordpress/379/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

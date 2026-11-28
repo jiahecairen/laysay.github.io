@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 快餐店选址注意哪些事项（一）"
-title_zh: "[wp恢复] 快餐店选址注意哪些事项（一）"
+title: "快餐店选址注意哪些事项（一）"
+title_zh: "快餐店选址注意哪些事项（一）"
 date: "2014-09-17 02:33:45"
 permalink: "wp-recovered/yemao/73/"
 categories: ["夜猫公社恢复","脚印"]

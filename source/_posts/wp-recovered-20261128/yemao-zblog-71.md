@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 饭店转让注意事项之【人流量】"
-title_zh: "[wp恢复] 饭店转让注意事项之【人流量】"
+title: "饭店转让注意事项之【人流量】"
+title_zh: "饭店转让注意事项之【人流量】"
 date: "2014-08-25 23:16:47"
 permalink: "wp-recovered/yemao/71/"
 categories: ["夜猫公社恢复","脚印"]

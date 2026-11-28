@@ -2700,6 +2700,31 @@ html.dark-mode .text-size-controls button {
 
 .article-page > .post-content {
     font-size: calc(15px * var(--reading-scale, 1));
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+
+    // Recovered posts may contain long legacy URLs, captions or inline text.
+    // Keep every child inside the article column when the reading size is enlarged.
+    > * {
+        max-width: 100%;
+    }
+
+    p,
+    li,
+    a,
+    code,
+    figcaption {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    pre,
+    .highlight {
+        max-width: 100%;
+        overflow-x: auto;
+    }
 }
 
 

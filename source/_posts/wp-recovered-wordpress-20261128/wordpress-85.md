@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 保罗艾克曼“微表情训练系统”与抓谎书籍"
-title_zh: "[wp恢复] 保罗艾克曼“微表情训练系统”与抓谎书籍"
+title: "保罗艾克曼“微表情训练系统”与抓谎书籍"
+title_zh: "保罗艾克曼“微表情训练系统”与抓谎书籍"
 date: "2014-07-16 02:24:38"
 permalink: "wp-recovered/wordpress/85/"
 categories: ["夜猫公社 WordPress恢复", "分享"]

@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 为什么微波炉加热某些食物会爆炸？"
-title_zh: "[wp恢复] 为什么微波炉加热某些食物会爆炸？"
+title: "为什么微波炉加热某些食物会爆炸？"
+title_zh: "为什么微波炉加热某些食物会爆炸？"
 date: "2014-10-07 23:45:10"
 permalink: "wp-recovered/yemao/89/"
 categories: ["夜猫公社恢复","百科"]

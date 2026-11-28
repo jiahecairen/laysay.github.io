@@ -1,6 +1,7 @@
 ---
-title: "[wp恢复] 我所看到的移民生活"
-title_zh: "[wp恢复] 我所看到的移民生活"
+title: "我所看到的移民生活"
+title_zh: "我所看到的移民生活"
+author: "Feiyin Wang"
 date: "2014-11-14 23:38:23"
 permalink: "wp-recovered/wordpress/51/"
 categories: ["夜猫公社 WordPress恢复", "闲扯"]

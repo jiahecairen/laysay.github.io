@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 欺负你又怎样？软件捆绑歧视中国人。"
-title_zh: "[wp恢复] 欺负你又怎样？软件捆绑歧视中国人。"
+title: "欺负你又怎样？软件捆绑歧视中国人。"
+title_zh: "欺负你又怎样？软件捆绑歧视中国人。"
 date: "2014-07-26 06:47:51"
 permalink: "wp-recovered/yemao/62/"
 categories: ["夜猫公社恢复","偏见"]

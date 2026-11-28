@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 钱真的有“铜臭”味么？"
-title_zh: "[wp恢复] 钱真的有“铜臭”味么？"
+title: "钱真的有“铜臭”味么？"
+title_zh: "钱真的有“铜臭”味么？"
 date: "2014-10-08 00:04:29"
 permalink: "wp-recovered/yemao/93/"
 categories: ["夜猫公社恢复","百科"]

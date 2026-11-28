@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 为什么某个字看久了就不认识了？"
-title_zh: "[wp恢复] 为什么某个字看久了就不认识了？"
+title: "为什么某个字看久了就不认识了？"
+title_zh: "为什么某个字看久了就不认识了？"
 date: "2014-10-07 23:53:01"
 permalink: "wp-recovered/yemao/90/"
 categories: ["夜猫公社恢复","百科"]

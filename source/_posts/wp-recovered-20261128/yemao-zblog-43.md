@@ -1,6 +1,6 @@
 ---
-title: "[wp恢复] 感动你的耳朵，耳机知识大扫盲"
-title_zh: "[wp恢复] 感动你的耳朵，耳机知识大扫盲"
+title: "感动你的耳朵，耳机知识大扫盲"
+title_zh: "感动你的耳朵，耳机知识大扫盲"
 date: "2014-07-12 14:40:52"
 permalink: "wp-recovered/yemao/43/"
 categories: ["夜猫公社恢复","百科"]
