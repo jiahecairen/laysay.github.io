@@ -1,7 +1,27 @@
 .widget
   .author-info
     a.info-avatar(href='/about/', title= __('about'))
-      img.nofancybox(src=url_for(theme.info.avatar), width="96", height="96", alt="LaySay cat", decoding="async")
+      span.cat-face
+        span.cat-head
+          span.cat-rig
+            img.nofancybox(src=url_for(theme.info.avatar), width="96", height="96", alt="LaySay cat", decoding="async")
+            //- Live eyes drawn over the painted ones, in the avatar's 192px pixel grid.
+            svg.cat-eyes(viewBox='0 0 192 192', aria-hidden='true', focusable='false')
+              defs
+                clipPath#cat-eye-far
+                  ellipse(cx='31.7', cy='108', rx='4.8', ry='15.2')
+                clipPath#cat-eye-near
+                  circle(cx='77.5', cy='127', r='21.8')
+              ellipse(cx='31.7', cy='108', rx='4.8', ry='15.2', fill='#fdfc05')
+              g(clip-path='url(#cat-eye-far)')
+                g.cat-pupil(data-eye='far', data-max-x='2', data-max-y='4')
+                  ellipse(cx='31.7', cy='108', rx='3.6', ry='13.4', fill='#000')
+                  circle(cx='32.4', cy='103', r='1.5', fill='#fdfdfd')
+              circle(cx='77.5', cy='127', r='21.8', fill='#fdfc05')
+              g(clip-path='url(#cat-eye-near)')
+                g.cat-pupil(data-eye='near', data-max-x='6', data-max-y='6')
+                  circle(cx='80', cy='126.5', r='17', fill='#000')
+                  circle(cx='87.5', cy='120.3', r='3', fill='#fdfdfd')
     p!= bilingual_text(theme.info.discription, '成为更好的人。')
     - for (var i in theme.info.outlinkitem)
       a.info-icon(href=theme.info.outlinkitem[i].outlink, title=theme.info.outlinkitem[i].message, target='_blank', style='margin-inline:5px')  
