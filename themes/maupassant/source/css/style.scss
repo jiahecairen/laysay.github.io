@@ -315,6 +315,12 @@ div {
                     pointer-events: none;
                 }
 
+                // Shown only while the cat is dizzy.
+                .cat-spiral,
+                .cat-stars path {
+                    opacity: 0;
+                }
+
                 &:active .cat-face {
                     transform: scale(.97);
                     transition-duration: .12s;

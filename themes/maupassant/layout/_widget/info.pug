@@ -4,24 +4,31 @@
       span.cat-face
         span.cat-head
           span.cat-rig
-            img.nofancybox(src=url_for(theme.info.avatar), width="96", height="96", alt="LaySay cat", decoding="async")
-            //- Live eyes drawn over the painted ones, in the avatar's 192px pixel grid.
+            //- The painted tail is removed from this copy; the live tail below replaces it.
+            img.nofancybox(src=url_for('img/avatar-cat-tailless.png'), width="96", height="96", alt="LaySay cat", decoding="async")
+            //- Live tail and eyes drawn over the picture, in the avatar's 192px pixel grid.
             svg.cat-eyes(viewBox='0 0 192 192', aria-hidden='true', focusable='false')
               defs
                 clipPath#cat-eye-far
                   ellipse(cx='31.7', cy='108', rx='4.8', ry='15.2')
                 clipPath#cat-eye-near
                   circle(cx='77.5', cy='127', r='21.8')
+              path.cat-tail(d='M157 198 C178 176 174 130 148.5 118', fill='none', stroke='#000', stroke-width='11.5', stroke-linecap='round')
               ellipse(cx='31.7', cy='108', rx='4.8', ry='15.2', fill='#fdfc05')
               g(clip-path='url(#cat-eye-far)')
                 g.cat-pupil(data-eye='far', data-max-x='2', data-max-y='4')
                   ellipse(cx='31.7', cy='108', rx='3.6', ry='13.4', fill='#000')
                   circle(cx='32.4', cy='103', r='1.5', fill='#fdfdfd')
+                path.cat-spiral(data-cx='31.7', data-cy='108', data-rx='4.4', data-ry='14', fill='none', stroke='#000', stroke-width='1.3', stroke-linecap='round')
               circle(cx='77.5', cy='127', r='21.8', fill='#fdfc05')
               g(clip-path='url(#cat-eye-near)')
                 g.cat-pupil(data-eye='near', data-max-x='6', data-max-y='6')
                   circle(cx='80', cy='126.5', r='17', fill='#000')
                   circle(cx='87.5', cy='120.3', r='3', fill='#fdfdfd')
+                path.cat-spiral(data-cx='77.5', data-cy='127', data-rx='19', data-ry='19', fill='none', stroke='#000', stroke-width='2.6', stroke-linecap='round')
+              g.cat-stars
+                - for (var star = 0; star < 3; star++)
+                  path(d='M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z', fill='#fdfc05')
     p!= bilingual_text(theme.info.discription, '成为更好的人。')
     - for (var i in theme.info.outlinkitem)
       a.info-icon(href=theme.info.outlinkitem[i].outlink, title=theme.info.outlinkitem[i].message, target='_blank', style='margin-inline:5px')  

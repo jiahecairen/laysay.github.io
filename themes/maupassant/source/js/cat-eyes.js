@@ -1,4 +1,5 @@
-// The sidebar cat watches the pointer: pupils follow it and the head sways a little toward it.
+// The sidebar cat is alive: pupils follow the pointer, the head sways toward it,
+// the tail swishes on its own, and circling the pointer around it fast makes it dizzy.
 (() => {
   const avatar = document.querySelector('.info-avatar');
   const rig = avatar?.querySelector('.cat-rig');
@@ -12,66 +13,187 @@
     x: 0,
     y: 0
   }));
+  const spirals = [...svg.querySelectorAll('.cat-spiral')].map(node => ({
+    node,
+    cx: Number(node.dataset.cx),
+    cy: Number(node.dataset.cy),
+    rx: Number(node.dataset.rx),
+    ry: Number(node.dataset.ry)
+  }));
+  const stars = [...svg.querySelectorAll('.cat-stars path')];
+  const tail = svg.querySelector('.cat-tail');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  // Where the pupils look from, in the avatar's 192px grid: between the two eyes.
-  const gaze = { x: 62, y: 120 };
+
+  // Geometry in the avatar's 192px grid.
+  const gaze = { x: 62, y: 120 }; // between the eyes
+  const tailBase = { x: 157, y: 198 };
+  const tailPose = [{ x: 178, y: 176 }, { x: 174, y: 130 }, { x: 148.5, y: 118 }];
+
   const head = { tilt: 0, shiftX: 0, shiftY: 0 };
   let target = null;
+  let dizzy = 0; // 0..1, how dizzy the cat is right now
+  let dizzyUntil = 0;
+  let turns = [];
+  const flick = { angle: 0, velocity: 0, next: 0 };
+  let visible = true;
   let frame = 0;
+  let last = performance.now();
+
+  const ease = (from, to, rate) => from + (to - from) * Math.min(rate, 1);
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+  function rotate(point, origin, degrees) {
+    const radians = (degrees * Math.PI) / 180;
+    const cos = Math.cos(radians);
+    const sin = Math.sin(radians);
+    const dx = point.x - origin.x;
+    const dy = point.y - origin.y;
+    return { x: origin.x + dx * cos - dy * sin, y: origin.y + dx * sin + dy * cos };
+  }
+
+  function avatarBox() {
+    const box = svg.getBoundingClientRect();
+    return { box, scale: box.width / 192 };
+  }
 
   function aim() {
     if (!target) return { x: 0, y: 0, tilt: 0 };
-    const box = svg.getBoundingClientRect();
-    const scale = box.width / 192;
+    const { box, scale } = avatarBox();
     const dx = target.x - (box.left + gaze.x * scale);
     const dy = target.y - (box.top + gaze.y * scale);
     const distance = Math.hypot(dx, dy) || 1;
     // Full look once the pointer is about two avatars away; gentler when it is close.
     const reach = Math.min(distance / (box.width * 2), 1);
-    return {
-      x: (dx / distance) * reach,
-      y: (dy / distance) * reach,
-      tilt: Math.max(-1, Math.min(1, dx / 600))
-    };
+    return { x: (dx / distance) * reach, y: (dy / distance) * reach, tilt: clamp(dx / 600, -1, 1) };
   }
 
-  function step() {
-    frame = 0;
-    const look = aim();
-    let moving = false;
-    const ease = (from, to, rate) => {
-      const next = from + (to - from) * rate;
-      if (Math.abs(to - next) > 0.01) moving = true;
-      return Math.abs(to - next) > 0.01 ? next : to;
-    };
+  // Two quick laps around the cat within about a second and a half make it dizzy.
+  function trackCircling(x, y, now) {
+    const { box } = avatarBox();
+    const cx = box.left + box.width / 2;
+    const cy = box.top + box.height / 2;
+    if (Math.hypot(x - cx, y - cy) > Math.max(box.width * 4, 360)) {
+      turns = [];
+      return;
+    }
+    const angle = Math.atan2(y - cy, x - cx);
+    const previous = turns[turns.length - 1];
+    let total = angle;
+    if (previous) {
+      const delta = angle - previous.raw;
+      total = previous.angle + Math.atan2(Math.sin(delta), Math.cos(delta));
+    }
+    turns.push({ time: now, angle: total, raw: angle });
+    while (turns.length && now - turns[0].time > 1500) turns.shift();
+    if (turns.length > 8 && Math.abs(total - turns[0].angle) >= Math.PI * 4) {
+      dizzyUntil = now + 3200;
+      turns = [];
+    }
+  }
 
+  function spiralPath(spiral, phase) {
+    const loops = 2.6;
+    const steps = 54;
+    let d = '';
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const angle = t * loops * Math.PI * 2 + phase;
+      const x = spiral.cx + Math.cos(angle) * spiral.rx * t;
+      const y = spiral.cy + Math.sin(angle) * spiral.ry * t;
+      d += `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`;
+    }
+    return d;
+  }
+
+  // An irregular swish: layered slow waves plus an occasional springy flick.
+  function tailAngles(now, dt) {
+    const t = now / 1000;
+    if (now > flick.next) {
+      flick.velocity += (Math.random() < 0.5 ? -1 : 1) * (60 + Math.random() * 70);
+      flick.next = now + 1800 + Math.random() * 4200;
+    }
+    flick.velocity += (-flick.angle * 0.9 - flick.velocity * 0.12) * dt;
+    flick.angle += flick.velocity * 0.016 * dt;
+    const limp = 1 - dizzy * 0.7;
+    const sway = (6 * Math.sin(t * 1.3) + 3.5 * Math.sin(t * 2.9 + 1.1) + flick.angle * 0.35) * limp + dizzy * 10;
+    const curl = (12 * Math.sin(t * 2.1 + 0.4) + 6 * Math.sin(t * 3.7 + 2) + flick.angle * 0.6) * limp;
+    return { sway, curl };
+  }
+
+  function drawTail(now, dt, still) {
+    if (!tail) return;
+    const { sway, curl } = still ? { sway: 0, curl: 0 } : tailAngles(now, dt);
+    // The whole tail swings from its root, and the upper half curls a little more.
+    const [a, b, c] = tailPose.map(point => rotate(point, tailBase, sway * 0.6));
+    const bend = rotate(b, a, curl * 0.4);
+    const tip = rotate(rotate(c, a, curl * 0.4), bend, curl);
+    tail.setAttribute('d', `M${tailBase.x} ${tailBase.y} C${a.x.toFixed(2)} ${a.y.toFixed(2)} ${bend.x.toFixed(2)} ${bend.y.toFixed(2)} ${tip.x.toFixed(2)} ${tip.y.toFixed(2)}`);
+  }
+
+  function step(now) {
+    frame = 0;
+    const dt = Math.min(now - last, 64) / 16.7;
+    last = now;
+    const still = reduceMotion.matches;
+    const wantDizzy = !still && now < dizzyUntil ? 1 : 0;
+    dizzy = ease(dizzy, wantDizzy, 0.08 * dt);
+    if (Math.abs(dizzy - wantDizzy) < 0.01) dizzy = wantDizzy;
+
+    const look = aim();
     for (const pupil of pupils) {
-      pupil.x = ease(pupil.x, look.x * pupil.maxX, 0.25);
-      pupil.y = ease(pupil.y, look.y * pupil.maxY, 0.25);
+      pupil.x = ease(pupil.x, look.x * pupil.maxX * (1 - dizzy), 0.25 * dt);
+      pupil.y = ease(pupil.y, look.y * pupil.maxY * (1 - dizzy), 0.25 * dt);
       pupil.node.setAttribute('transform', `translate(${pupil.x.toFixed(2)} ${pupil.y.toFixed(2)})`);
+      pupil.node.style.opacity = (1 - dizzy).toFixed(3);
     }
 
-    const sway = reduceMotion.matches ? 0 : 1;
-    head.tilt = ease(head.tilt, look.tilt * 5 * sway, 0.08);
-    head.shiftX = ease(head.shiftX, look.x * 1.5 * sway, 0.08);
-    head.shiftY = ease(head.shiftY, look.y * 1 * sway, 0.08);
-    rig.style.transform = `translate(${head.shiftX.toFixed(2)}px, ${head.shiftY.toFixed(2)}px) rotate(${head.tilt.toFixed(2)}deg)`;
+    const t = now / 1000;
+    for (const spiral of spirals) {
+      spiral.node.style.opacity = dizzy.toFixed(3);
+      if (dizzy > 0) spiral.node.setAttribute('d', spiralPath(spiral, t * 9));
+    }
+    stars.forEach((star, index) => {
+      star.style.opacity = dizzy.toFixed(3);
+      if (!dizzy) return;
+      const angle = t * 3.2 + (index * Math.PI * 2) / stars.length;
+      const x = 82 + Math.cos(angle) * 34;
+      const y = 62 + Math.sin(angle) * 9;
+      const size = 0.7 + 0.3 * Math.sin(angle);
+      star.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${size.toFixed(2)}) rotate(${(t * 140).toFixed(1)})`);
+    });
 
-    if (moving) frame = requestAnimationFrame(step);
+    const sway = still ? 0 : 1;
+    const wobble = dizzy * 7 * Math.sin(t * 5.5);
+    head.tilt = ease(head.tilt, look.tilt * 5 * sway * (1 - dizzy), 0.08 * dt);
+    head.shiftX = ease(head.shiftX, look.x * 1.5 * sway * (1 - dizzy), 0.08 * dt);
+    head.shiftY = ease(head.shiftY, look.y * sway * (1 - dizzy), 0.08 * dt);
+    const orbitX = dizzy * 1.5 * Math.cos(t * 5.5);
+    const orbitY = dizzy * Math.sin(t * 11);
+    rig.style.transform = `translate(${(head.shiftX + orbitX).toFixed(2)}px, ${(head.shiftY + orbitY).toFixed(2)}px) rotate(${(head.tilt + wobble).toFixed(2)}deg)`;
+
+    drawTail(now, dt, still);
+    if (visible && !document.hidden) frame = requestAnimationFrame(step);
   }
 
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(step);
+  function start() {
+    if (!frame && visible && !document.hidden) {
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    }
   }
 
   window.addEventListener('pointermove', event => {
     target = { x: event.clientX, y: event.clientY };
-    schedule();
+    if (!reduceMotion.matches) trackCircling(event.clientX, event.clientY, performance.now());
   }, { passive: true });
   // Relax back to the painted pose when the pointer leaves the page.
-  document.documentElement.addEventListener('pointerleave', () => {
-    target = null;
-    schedule();
-  });
-  window.addEventListener('scroll', schedule, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { target = null; });
+  document.addEventListener('visibilitychange', start);
+  // Only animate while the cat is on screen.
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    start();
+  }).observe(svg);
+  reduceMotion.addEventListener?.('change', start);
+  start();
 })();
