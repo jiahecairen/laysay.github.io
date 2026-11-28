@@ -5,8 +5,8 @@
 // footer moon sends the page whooshing back to the top. It also crouches when the pointer
 // wiggles slowly nearby, watches the caret while you type a search, nods when you finish
 // reading an article, and puffs up its tail when the page scrolls very fast.
-// The pointer is its light: the long shadow always falls away from it. Holding the avatar
-// down fills a ring around it and swaps between the black and the white cat.
+// On wide screens the title moon is its light: the long shadow falls away from the moon.
+// Holding the avatar down fills a ring around it and swaps between the black and the white cat.
 (() => {
   const avatar = document.querySelector('.info-avatar');
   const headEl = avatar?.querySelector('.cat-head');
@@ -95,42 +95,34 @@
     buildSilhouette(cat);
   }
 
-  // ---- Light and shadow: the pointer is the lamp, so the long shadow falls away from it.
-  const SHADOW_STEPS = 64;
-  const SHADOW_STEP = 1.7;
+  // ---- Light and shadow: the title moon is the lamp, so the long shadow falls away from it.
+  // The shadow is worked out at half resolution: each spot behind the cat (seen from the
+  // light) is shaded by how far it is from the cat along the light, fading to nothing,
+  // which is the flat long shadow of the original artwork.
+  const SHADOW_RES = CANVAS / 2;
+  const SHADOW_REACH = 56; // in half-resolution pixels: about 112 canvas pixels long
+  const DEFAULT_LIGHT = Math.PI / 4; // as painted: light from the top left, shadow down-right
   const shadowContext = shadowCanvas.getContext('2d');
   const work = document.createElement('canvas');
-  work.width = work.height = CANVAS;
+  work.width = work.height = SHADOW_RES;
   const workContext = work.getContext('2d');
-  let shadowAngle = Math.PI / 4; // canvas-space direction the shadow points (down-right by default)
-  let lightAngle = Math.PI / 4; // the same, on screen, before undoing the head's tilt
+  const shadowPixels = workContext.createImageData(SHADOW_RES, SHADOW_RES);
+  const titleMoon = document.getElementById('darkToggle');
+  let shadowAngle = DEFAULT_LIGHT; // canvas-space direction the shadow points
+  let lightAngle = DEFAULT_LIGHT; // the same on screen, before undoing the head's tilt
   let drawnAngle = null;
 
-  // A black copy of the cat's outline, and its middle, for stamping the shadow.
+  // Which half-resolution pixels the cat covers.
   function buildSilhouette(target) {
     const make = () => {
       const outline = document.createElement('canvas');
-      outline.width = outline.height = CANVAS;
+      outline.width = outline.height = SHADOW_RES;
       const context = outline.getContext('2d');
-      context.drawImage(target.img, 0, 0, CANVAS, CANVAS);
-      const pixels = context.getImageData(0, 0, CANVAS, CANVAS).data;
-      let sumX = 0;
-      let sumY = 0;
-      let count = 0;
-      for (let y = 0; y < CANVAS; y += 2) {
-        for (let x = 0; x < CANVAS; x += 2) {
-          if (pixels[(y * CANVAS + x) * 4 + 3] > 128) {
-            sumX += x;
-            sumY += y;
-            count++;
-          }
-        }
-      }
-      if (count) target.centroid = { x: sumX / count, y: sumY / count };
-      context.globalCompositeOperation = 'source-in';
-      context.fillStyle = '#000';
-      context.fillRect(0, 0, CANVAS, CANVAS);
-      target.silhouette = outline;
+      context.drawImage(target.img, 0, 0, SHADOW_RES, SHADOW_RES);
+      const pixels = context.getImageData(0, 0, SHADOW_RES, SHADOW_RES).data;
+      const mask = new Uint8Array(SHADOW_RES * SHADOW_RES);
+      for (let i = 0; i < mask.length; i++) mask[i] = pixels[i * 4 + 3] > 110 ? 1 : 0;
+      target.silhouette = mask;
       drawnAngle = null;
       start();
     };
@@ -139,33 +131,53 @@
   }
 
   function drawShadow() {
-    if (!cat.silhouette) return;
+    const mask = cat.silhouette;
+    if (!mask) return;
     const ux = Math.cos(shadowAngle);
     const uy = Math.sin(shadowAngle);
-    workContext.globalCompositeOperation = 'source-over';
-    workContext.clearRect(0, 0, CANVAS, CANVAS);
-    // Stamp the outline again and again along the light's direction: a long flat shadow.
-    for (let i = SHADOW_STEPS; i >= 1; i--) {
-      workContext.drawImage(cat.silhouette, ux * i * SHADOW_STEP, uy * i * SHADOW_STEP);
+    const data = shadowPixels.data;
+    const strength = cat.shadowOpacity * 255;
+    for (let y = 0; y < SHADOW_RES; y++) {
+      for (let x = 0; x < SHADOW_RES; x++) {
+        const index = y * SHADOW_RES + x;
+        let alpha = 0;
+        if (!mask[index]) {
+          // Walk back toward the light until the cat is found.
+          for (let k = 1; k <= SHADOW_REACH; k++) {
+            const sx = Math.round(x - ux * k);
+            const sy = Math.round(y - uy * k);
+            if (sx < 0 || sy < 0 || sx >= SHADOW_RES || sy >= SHADOW_RES) break;
+            if (mask[sy * SHADOW_RES + sx]) {
+              alpha = strength * (1 - k / SHADOW_REACH);
+              break;
+            }
+          }
+        }
+        data[index * 4 + 3] = alpha;
+      }
     }
-    // Then let it fade out the further it reaches.
-    const near = 30;
-    const far = near + SHADOW_STEPS * SHADOW_STEP;
-    const { x, y } = cat.centroid;
-    const fade = workContext.createLinearGradient(x + ux * near, y + uy * near, x + ux * far, y + uy * far);
-    fade.addColorStop(0, 'rgba(0, 0, 0, 1)');
-    fade.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    workContext.globalCompositeOperation = 'destination-in';
-    workContext.fillStyle = fade;
-    workContext.fillRect(0, 0, CANVAS, CANVAS);
+    workContext.putImageData(shadowPixels, 0, 0);
     shadowContext.clearRect(0, 0, CANVAS, CANVAS);
-    shadowContext.globalAlpha = cat.shadowOpacity;
-    shadowContext.drawImage(work, 0, 0);
+    shadowContext.imageSmoothingEnabled = true;
+    shadowContext.drawImage(work, 0, 0, CANVAS, CANVAS);
     // The tail's own short shadow points the same way.
     for (const copy of cat.tailShadows) {
       copy.node.setAttribute('transform', `translate(${(ux * copy.step).toFixed(2)} ${(uy * copy.step).toFixed(2)})`);
     }
     drawnAngle = shadowAngle;
+  }
+
+  // Where the light comes from on screen: the title moon when the cat sits beside the page,
+  // otherwise the painted direction.
+  function measureLight() {
+    if (!titleMoon || window.innerWidth < 768) return DEFAULT_LIGHT;
+    const moon = titleMoon.getBoundingClientRect();
+    const circle = headEl.getBoundingClientRect();
+    if (!moon.width || !circle.width) return DEFAULT_LIGHT;
+    const toward = Math.atan2(circle.top + circle.height / 2 - (moon.top + moon.height / 2), circle.left + circle.width / 2 - (moon.left + moon.width / 2));
+    // The moon hangs high in the sky, so it only nudges the painted 45° shadow toward its side
+    // instead of laying the shadow flat along the page.
+    return DEFAULT_LIGHT + angleGap(DEFAULT_LIGHT, toward) * 0.35;
   }
 
   const angleGap = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
@@ -625,17 +637,12 @@
     const turn = head.tilt + wobble;
     rig.style.transform = `translate(${(head.shiftX + orbitX + purr + lunge.x * sway).toFixed(2)}px, ${(head.shiftY + orbitY + landing.offset * sway + lunge.y * sway).toFixed(2)}px) rotate(${turn.toFixed(2)}deg) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`;
 
-    // The shadow falls away from the pointer on screen. The cat's own tilt is undone, so
-    // the shadow keeps its direction however the head moves.
-    if (pointer) {
-      const circle = headEl.getBoundingClientRect();
-      const dx = circle.left + circle.width / 2 - pointer.x;
-      const dy = circle.top + circle.height / 2 - pointer.y;
-      if (Math.hypot(dx, dy) > circle.width * 0.3) lightAngle = Math.atan2(dy, dx);
-    }
+    // The shadow falls away from the moon. The cat's own tilt is undone, so the shadow keeps
+    // its direction however the head moves.
+    lightAngle = measureLight();
     const wantShadow = lightAngle - (turn * Math.PI) / 180;
     shadowAngle += angleGap(shadowAngle, wantShadow) * Math.min(0.2 * dt, 1);
-    if (drawnAngle === null || Math.abs(angleGap(drawnAngle, shadowAngle)) > 0.004) drawShadow();
+    if (drawnAngle === null || Math.abs(angleGap(drawnAngle, shadowAngle)) > 0.012) drawShadow();
 
     drawTail(now, dt, still);
     if (visible && !document.hidden) frame = requestAnimationFrame(step);
