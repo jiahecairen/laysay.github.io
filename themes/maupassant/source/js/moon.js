@@ -133,6 +133,18 @@
     footerMoon.addEventListener('click', () => {
       // Tell the sidebar cat the page is about to whoosh back up.
       window.dispatchEvent(new CustomEvent('backtotop'));
+      // A real trip from far down the page sets the title moon spinning: fast at first,
+      // then slower and slower until it settles upright.
+      if (moonToggle && !reducedMotion.matches && window.scrollY > window.innerHeight * 1.5) {
+        moonToggle.getAnimations?.().forEach(animation => {
+          if (animation.id === 'moon-spin') animation.cancel();
+        });
+        moonToggle.animate([{ transform: 'rotate(-30deg)' }, { transform: 'rotate(2130deg)' }], {
+          id: 'moon-spin',
+          duration: 3200,
+          easing: 'cubic-bezier(.12, .7, .2, 1)'
+        });
+      }
       window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     });
   }

@@ -301,11 +301,10 @@
     for (const line of shut) line.style.opacity = shutOpacity.toFixed(3);
     const heartOpacity = clamp((happy - 0.6) * 3, 0, 1) * (1 - startled);
 
-    // The ride: hold on while the page scrolls up, then a bump and a dizzy moment at the top.
+    // The ride: hold on while the page scrolls up, then a small bump at the top.
     if (rushing && (window.scrollY <= 2 || now - rushStarted > 4000)) {
       rushing = false;
-      landing.velocity -= 9;
-      dizzyUntil = Math.max(dizzyUntil, now + 1800);
+      landing.velocity -= 6;
     }
     rush = ease(rush, rushing ? 1 : 0, (rushing ? 0.2 : 0.1) * dt);
     if (rush < 0.01) rush = 0;
