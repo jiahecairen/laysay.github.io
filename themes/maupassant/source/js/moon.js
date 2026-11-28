@@ -77,13 +77,39 @@
 
   renderPhase();
   updatePressed();
-  if (moons.length) {
-    window.setInterval(() => {
-      if (holding || document.hidden || reducedMotion.matches) return;
+  // The moons step through the eight phases. Normally one step every 1.5 s; after a trip back
+  // to the top they race through the phases and then slow down to the usual pace.
+  const PHASE_MS = 1500;
+  let phaseTimer;
+  let rushStart = -1;
+  const RUSH_MS = 3500;
+
+  function nextPhaseDelay() {
+    if (rushStart < 0) return PHASE_MS;
+    const t = (performance.now() - rushStart) / RUSH_MS;
+    if (t >= 1) {
+      rushStart = -1;
+      return PHASE_MS;
+    }
+    // About ten phases in the first half second, easing out to the normal step.
+    return 35 + (PHASE_MS - 35) * t * t;
+  }
+
+  function stepPhase() {
+    if (!holding && !document.hidden && !reducedMotion.matches) {
       phaseIndex = (phaseIndex + 1) % ids.length;
       renderPhase();
-    }, 1500);
+    }
+    phaseTimer = setTimeout(stepPhase, nextPhaseDelay());
   }
+
+  function raceMoon() {
+    rushStart = performance.now();
+    clearTimeout(phaseTimer);
+    stepPhase();
+  }
+
+  if (moons.length) phaseTimer = setTimeout(stepPhase, PHASE_MS);
 
   if (moonToggle) {
     moonToggle.addEventListener('pointerdown', event => {
@@ -129,47 +155,12 @@
     });
   }
 
-  // The title moon's spin after a trip back to the top: about three turns in the first half
-  // second, then a long, smooth slowdown that ends exactly on its usual tilt. A touch of blur
-  // while it is fast makes the speed read as a spin rather than a flicker.
-  let spinFrame = 0;
-  function spinMoon() {
-    const FAST = 0.5; // seconds at full speed
-    const SLOW = 2.6; // seconds to slow down to a stop
-    const TURNS = 8; // whole turns in all, so it lands upright again
-    const top = (TURNS * 360) / (FAST + SLOW / 3); // degrees per second at full speed
-    const began = performance.now();
-    cancelAnimationFrame(spinFrame);
-    const frame = now => {
-      const t = (now - began) / 1000;
-      let angle;
-      let speed;
-      if (t < FAST) {
-        angle = top * t;
-        speed = top;
-      } else if (t < FAST + SLOW) {
-        const u = (t - FAST) / SLOW;
-        angle = top * FAST + top * SLOW * (u - u * u + (u * u * u) / 3);
-        speed = top * (1 - u) ** 2;
-      } else {
-        moonToggle.style.transform = '';
-        moonToggle.style.filter = '';
-        spinFrame = 0;
-        return;
-      }
-      moonToggle.style.transform = `rotate(${(-30 + angle).toFixed(1)}deg)`;
-      moonToggle.style.filter = speed > 500 ? `blur(${Math.min(speed / 1800, 1.1).toFixed(2)}px)` : '';
-      spinFrame = requestAnimationFrame(frame);
-    };
-    spinFrame = requestAnimationFrame(frame);
-  }
-
   if (footerMoon) {
     footerMoon.addEventListener('click', () => {
       // Tell the sidebar cat the page is about to whoosh back up.
       window.dispatchEvent(new CustomEvent('backtotop'));
-      // A real trip back from down the page sets the title moon spinning.
-      if (moonToggle && !reducedMotion.matches && window.scrollY > window.innerHeight * 0.8) spinMoon();
+      // A real trip back from down the page sends the moons racing through their phases.
+      if (moons.length && !reducedMotion.matches && window.scrollY > window.innerHeight * 0.8) raceMoon();
       window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     });
   }

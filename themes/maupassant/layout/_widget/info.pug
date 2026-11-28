@@ -31,53 +31,55 @@
 
 mixin catArt(c, first)
   span.cat-variant(data-cat=c.name, hidden=!first)
-    //- Each cat carries its own shadow, so it slides along with the cat during a swap.
-    canvas.cat-shadow(width='240', height='240', aria-hidden='true')
-    img.nofancybox(src=url_for(c.img), width='120', height='120', alt=c.label, decoding='async', draggable='false')
-    svg.cat-eyes(viewBox='-24 -48 240 240', aria-hidden='true', focusable='false', data-bg=c.bg, data-ring=c.ring, data-shadow=c.shadow, data-gaze=c.gaze, data-stars=c.stars, data-zzz=c.zzz, data-hearts=c.hearts, data-tail-base=c.tail.base, data-tail-pose=c.tail.pose, data-tail-width=c.tail.width)
-      defs
+    //- Both cats face the other way from the original artwork: everything inside is mirrored.
+    span.cat-mirror
+      //- Each cat carries its own shadow, so it slides along with the cat during a swap.
+      canvas.cat-shadow(width='240', height='240', aria-hidden='true')
+      img.nofancybox(src=url_for(c.img), width='120', height='120', alt=c.label, decoding='async', draggable='false')
+      svg.cat-eyes(viewBox='-24 -48 240 240', aria-hidden='true', focusable='false', data-bg=c.bg, data-ring=c.ring, data-shadow=c.shadow, data-gaze=c.gaze, data-stars=c.stars, data-zzz=c.zzz, data-hearts=c.hearts, data-tail-base=c.tail.base, data-tail-pose=c.tail.pose, data-tail-width=c.tail.width)
+        defs
+          each e in c.eyes
+            clipPath(id='cat-eye-' + e.key + '-' + c.name)
+              ellipse(cx=e.cx, cy=e.cy, rx=e.irx, ry=e.iry)
+            //- Lids reach past the painted rim so a closed eye is fully covered.
+            clipPath(id='cat-lid-' + e.key + '-' + c.name)
+              ellipse(cx=e.cx, cy=e.cy, rx=e.lrx, ry=e.lry)
+          filter(id='cat-soft-' + c.name, x='-20%', y='-20%', width='140%', height='140%')
+            feGaussianBlur(stdDeviation='1.3')
+        //- The tail's shadow: copies of the tail pushed away from the light by the script.
+        g.cat-tail-shadow(filter='url(#cat-soft-' + c.name + ')')
+          g(opacity='.11')
+            - for (var i = 1; i <= 13; i++)
+              use.cat-tail-shadow-copy(href='#cat-tail-path-' + c.name, data-step=i)
+          g(opacity='.11')
+            - for (var i = 1; i <= 5; i++)
+              use.cat-tail-shadow-copy(href='#cat-tail-path-' + c.name, data-step=i)
+        //- Bristles drawn behind the tail; they show when a fast scroll makes the fur stand up.
+        path.cat-tail-fur(d=c.tail.d, fill='none', stroke=c.tail.color, stroke-width=c.tail.width, stroke-dasharray='1.2 1.5 0.8 2.1 1.6 1.2 1 1.8', opacity='0')
+        path.cat-tail(id='cat-tail-path-' + c.name, d=c.tail.d, fill='none', stroke=c.tail.color, stroke-width=c.tail.width, stroke-linecap='round')
         each e in c.eyes
-          clipPath(id='cat-eye-' + e.key + '-' + c.name)
-            ellipse(cx=e.cx, cy=e.cy, rx=e.irx, ry=e.iry)
-          //- Lids reach past the painted rim so a closed eye is fully covered.
-          clipPath(id='cat-lid-' + e.key + '-' + c.name)
-            ellipse(cx=e.cx, cy=e.cy, rx=e.lrx, ry=e.lry)
-        filter(id='cat-soft-' + c.name, x='-20%', y='-20%', width='140%', height='140%')
-          feGaussianBlur(stdDeviation='1.3')
-      //- The tail's shadow: copies of the tail pushed away from the light by the script.
-      g.cat-tail-shadow(filter='url(#cat-soft-' + c.name + ')')
-        g(opacity='.11')
-          - for (var i = 1; i <= 13; i++)
-            use.cat-tail-shadow-copy(href='#cat-tail-path-' + c.name, data-step=i)
-        g(opacity='.11')
-          - for (var i = 1; i <= 5; i++)
-            use.cat-tail-shadow-copy(href='#cat-tail-path-' + c.name, data-step=i)
-      //- Bristles drawn behind the tail; they show when a fast scroll makes the fur stand up.
-      path.cat-tail-fur(d=c.tail.d, fill='none', stroke=c.tail.color, stroke-width=c.tail.width, stroke-dasharray='1.2 1.5 0.8 2.1 1.6 1.2 1 1.8', opacity='0')
-      path.cat-tail(id='cat-tail-path-' + c.name, d=c.tail.d, fill='none', stroke=c.tail.color, stroke-width=c.tail.width, stroke-linecap='round')
-      each e in c.eyes
-        ellipse(cx=e.cx, cy=e.cy, rx=e.irx, ry=e.iry, fill=c.iris)
-        g(clip-path='url(#cat-eye-' + e.key + '-' + c.name + ')')
-          g.cat-pupil(data-max-x=e.maxX, data-max-y=e.maxY, data-cx=e.pcx, data-cy=e.pcy)
-            ellipse(cx=e.pcx, cy=e.pcy, rx=e.prx, ry=e.pry, fill=c.pupil)
-            circle(cx=e.gx, cy=e.gy, r=e.gr, fill=c.glint)
-          path.cat-spiral(data-cx=e.cx, data-cy=e.cy, data-rx=e.srx, data-ry=e.sry, fill='none', stroke=c.pupil, stroke-width=e.sw, stroke-linecap='round')
-      //- Lids slant like a squint and their edges arch; the script draws them from these numbers.
-      each e in c.eyes
-        g(clip-path='url(#cat-lid-' + e.key + '-' + c.name + ')')
-          g(transform='rotate(' + e.rot + ' ' + e.cx + ' ' + e.cy + ')')
-            path.cat-lid(data-edge='top', data-start=e.start, data-end=e.end, data-cx=e.cx, data-reach=e.reach, data-arch=e.arch, fill=c.lid)
-            path.cat-lid(data-edge='bottom', data-start=e.start, data-end=e.end, data-cx=e.cx, data-reach=e.reach, data-arch=e.arch, fill=c.lid)
-            path.cat-shut(d=e.shutD, fill='none', stroke=c.shut, stroke-width=e.shutW, stroke-linecap='round')
-      g.cat-zzz
-        - for (var z = 0; z < 3; z++)
-          text(x='0', y='0', fill='#fff', font-family='Georgia, serif', font-weight='700', font-size='16', text-anchor='middle') z
-      g.cat-hearts
-        - for (var h = 0; h < 2; h++)
-          path(d='M0 3.2 C-5.5 -0.6 -4.6 -5.6 -1.6 -5.6 C-0.6 -5.6 0 -4.8 0 -4 C0 -4.8 0.6 -5.6 1.6 -5.6 C4.6 -5.6 5.5 -0.6 0 3.2 Z', fill='#ff5d7d')
-      g.cat-stars
-        - for (var star = 0; star < 3; star++)
-          path(d='M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z', fill='#fdfc05')
+          ellipse(cx=e.cx, cy=e.cy, rx=e.irx, ry=e.iry, fill=c.iris)
+          g(clip-path='url(#cat-eye-' + e.key + '-' + c.name + ')')
+            g.cat-pupil(data-max-x=e.maxX, data-max-y=e.maxY, data-cx=e.pcx, data-cy=e.pcy)
+              ellipse(cx=e.pcx, cy=e.pcy, rx=e.prx, ry=e.pry, fill=c.pupil)
+              circle(cx=e.gx, cy=e.gy, r=e.gr, fill=c.glint)
+            path.cat-spiral(data-cx=e.cx, data-cy=e.cy, data-rx=e.srx, data-ry=e.sry, fill='none', stroke=c.pupil, stroke-width=e.sw, stroke-linecap='round')
+        //- Lids slant like a squint and their edges arch; the script draws them from these numbers.
+        each e in c.eyes
+          g(clip-path='url(#cat-lid-' + e.key + '-' + c.name + ')')
+            g(transform='rotate(' + e.rot + ' ' + e.cx + ' ' + e.cy + ')')
+              path.cat-lid(data-edge='top', data-start=e.start, data-end=e.end, data-cx=e.cx, data-reach=e.reach, data-arch=e.arch, fill=c.lid)
+              path.cat-lid(data-edge='bottom', data-start=e.start, data-end=e.end, data-cx=e.cx, data-reach=e.reach, data-arch=e.arch, fill=c.lid)
+              path.cat-shut(d=e.shutD, fill='none', stroke=c.shut, stroke-width=e.shutW, stroke-linecap='round')
+        g.cat-zzz
+          - for (var z = 0; z < 3; z++)
+            text(x='0', y='0', fill='#fff', font-family='Georgia, serif', font-weight='700', font-size='16', text-anchor='middle') z
+        g.cat-hearts
+          - for (var h = 0; h < 2; h++)
+            path(d='M0 3.2 C-5.5 -0.6 -4.6 -5.6 -1.6 -5.6 C-0.6 -5.6 0 -4.8 0 -4 C0 -4.8 0.6 -5.6 1.6 -5.6 C4.6 -5.6 5.5 -0.6 0 3.2 Z', fill='#ff5d7d')
+        g.cat-stars
+          - for (var star = 0; star < 3; star++)
+            path(d='M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z', fill='#fdfc05')
 
 .widget
   .author-info
