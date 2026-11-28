@@ -1,0 +1,10 @@
+- const articleTocSource = page.primary_language === 'zh-CN' ? site_parts(page.content).zh : page.content
+- const articleHasHeadings = is_post() && /<h[1-6](?:\s|>)/i.test(articleTocSource || '')
+if articleHasHeadings
+  .widget.article-toc-widget
+    .widget-title
+      i.fa.fa-list-ul
+      = ' '
+      != site_label('contents')
+    nav.article-sidebar-toc(aria-label='Article contents')
+      != toc(articleTocSource, {list_number: theme.toc_number, min_depth: 1, max_depth: 6})

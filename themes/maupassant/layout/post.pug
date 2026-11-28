@@ -41,11 +41,6 @@ block content
       a.disqus-comment-count(href=url_for(page.path) + '#waline')
         span.waline-comment-count(id=url_for(page.path))
         span= ' ' + __('Comment')
-    if page.toc
-      .clear
-        #toc.toc-article
-          .toc-title!= site_label('contents')
-          != toc(page.primary_language === 'zh-CN' ? site_parts(page.content).zh : page.content, {list_number: theme.toc_number})
     .post-content
       include _partial/bilingual-content.pug
     if theme.donate.enable == true && page.donate != false

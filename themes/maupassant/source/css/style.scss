@@ -84,7 +84,10 @@ div {
     padding: 58px 0 0;
     text-align: left;
     border-bottom: 1px solid #ddd;
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #fff;
 
     .site-name {
         margin-bottom: 40px;
@@ -145,6 +148,10 @@ div {
     margin-top: 40px;
     padding-bottom: 20px;
     word-wrap: break-word;
+    max-height: calc(100vh - var(--sticky-header-height, 0px) - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
 
     .widget {
         margin-bottom: 30px;
@@ -259,6 +266,59 @@ div {
             }
         }
     }
+}
+
+.sidebar-column {
+    position: sticky;
+    top: var(--sticky-header-height, 0px);
+    align-self: flex-start;
+}
+
+.article-sidebar-toc {
+    font-size: 14px;
+
+    .toc,
+    .toc-child {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .toc-child {
+        margin-top: 4px;
+        padding-left: 1em;
+        border-left: 1px solid #ddd;
+    }
+
+    .toc-item {
+        margin: 0 0 6px;
+        line-height: 1.45;
+    }
+
+    .toc-link {
+        display: block;
+        padding: 3px 6px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+
+        &:hover,
+        &:focus-visible {
+            background: rgba(127, 127, 127, .12);
+        }
+    }
+
+    .toc-number {
+        opacity: .65;
+    }
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4,
+.post-content h5,
+.post-content h6 {
+    scroll-margin-top: calc(var(--sticky-header-height, 0px) + 16px);
 }
 
 
@@ -726,6 +786,12 @@ screen and (max-width: 48em) {
 
     #sidebar {
         border-left-width: 0px;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .sidebar-column {
+        position: static;
     }
 
     #header {
@@ -2599,6 +2665,10 @@ html.dark-mode body {
     background-color: #333;
     color: #ddd;
 
+    #header {
+        background-color: #333;
+    }
+
     .post .post-content {
         color: inherit;
     }
@@ -2830,6 +2900,10 @@ html[data-moon-theme] body {
     background: var(--moon-background);
     color: var(--moon-text);
 
+    #header {
+        background: var(--moon-background);
+    }
+
     a,
     #sidebar .widget a,
     .post .post-content a {
@@ -2845,6 +2919,7 @@ html[data-moon-theme] body {
     #header,
     #sidebar,
     #sidebar .widget .widget-title,
+    .article-sidebar-toc .toc-child,
     .post .post-content h2 {
         border-color: var(--moon-border);
     }
