@@ -1,5 +1,8 @@
-.widget
-  form#bilingual-search.search-form(role='search', data-index=url_for('search-bilingual.json'))
-    i.fa.fa-search.search-icon(aria-hidden='true')
-    input(type='search', name='q', placeholder='Search', data-placeholder-zh='搜索', autocomplete='off', aria-label='Search / 搜索')
-  #bilingual-search-results(aria-live='polite')
+.widget.search-widget
+  button#header-search-toggle.header-search-toggle(type='button', aria-label='Search / 搜索', title='Search / 搜索', aria-controls='header-search-popover', aria-expanded='false')
+    i.fa.fa-search(aria-hidden='true')
+  #header-search-popover.search-popover(aria-hidden='true')
+    form#bilingual-search.search-form(role='search', data-index=url_for('search-bilingual.json'))
+      i.fa.fa-search.search-icon(aria-hidden='true')
+      input(type='search', name='q', placeholder='Search', data-placeholder-zh='搜索', autocomplete='off', aria-label='Search / 搜索')
+    #bilingual-search-results(aria-live='polite')

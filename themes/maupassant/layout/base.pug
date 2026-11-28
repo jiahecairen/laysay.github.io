@@ -19,9 +19,9 @@ html(lang=config.language)
   body: .body_container
     #header
       include _partial/site-name.pug
-      .header-search
-        != partial('_widget/search.pug', null, {cache: !config.relative_link})
       #nav-menu
+        .header-search
+          != partial('_widget/search.pug', null, {cache: !config.relative_link})
         - for (var i in theme.menu)
           +a_with_current(theme.menu[i].directory, site_label(theme.menu[i].page), theme.menu[i].icon)
         //- include _partial/locale-switch.pug

@@ -5,8 +5,36 @@
   const input = form.elements.q;
   const results = document.getElementById('bilingual-search-results');
   const root = document.documentElement;
+  const searchWidget = document.querySelector('.header-search');
+  const searchToggle = document.getElementById('header-search-toggle');
+  const searchPopover = document.getElementById('header-search-popover');
   let index;
   let pending;
+
+  function setSearchOpen(open) {
+    if (!searchWidget || !searchToggle || !searchPopover) return;
+    searchWidget.classList.toggle('is-open', open);
+    searchToggle.setAttribute('aria-expanded', String(open));
+    searchPopover.setAttribute('aria-hidden', String(!open));
+    if (open) requestAnimationFrame(() => input.focus());
+  }
+
+  searchToggle?.addEventListener('click', () => {
+    setSearchOpen(!searchWidget.classList.contains('is-open'));
+  });
+
+  document.addEventListener('click', event => {
+    if (searchWidget?.classList.contains('is-open') && !searchWidget.contains(event.target)) {
+      setSearchOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && searchWidget?.classList.contains('is-open')) {
+      setSearchOpen(false);
+      searchToggle.focus();
+    }
+  });
 
   function loadIndex() {
     if (!pending) {
