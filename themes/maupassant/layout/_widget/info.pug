@@ -1,73 +1,109 @@
+//- Two cats share the sidebar avatar; a long press swaps between them.
+//- Each picture is a transparent cut-out (no tail, no painted shadow) on a 240-unit canvas,
+//- with the original 192-unit artwork placed at (24, 48). The script draws the long shadow
+//- away from the pointer, and the SVG on top holds the live eyes, lids and tail, all in the
+//- artwork's own units (hence the shifted viewBox).
+-
+  var cats = [
+    {
+      name: 'black', img: 'img/avatar-cat-black.png', label: 'LaySay black cat',
+      bg: '#fdac01', ring: '#04b6f9', shadow: 0.36,
+      gaze: '62 120', stars: '82 62 34 9', zzz: '118 74', hearts: '8 78',
+      tail: { d: 'M157 198 C178 176 174 130 148.5 118', base: '157 198', pose: '178 176 174 130 148.5 118', width: 11.5, color: '#000' },
+      iris: '#fdfc05', pupil: '#000', glint: '#fdfdfd', lid: '#000', shut: '#fdfc05',
+      eyes: [
+        { key: 'far', cx: 31.7, cy: 108, irx: 4.8, iry: 15.2, lrx: 7, lry: 18, pcx: 31.7, pcy: 108, prx: 3.6, pry: 13.4, gx: 32.4, gy: 103, gr: 1.5, maxX: 2, maxY: 4, srx: 4.4, sry: 14, sw: 1.3, rot: 38, start: 90, end: 126, reach: 7, arch: 2, shutD: 'M24.7 111.6 Q31.7 107.6 38.7 111.6', shutW: 1.3 },
+        { key: 'near', cx: 77.5, cy: 127, irx: 21.8, iry: 21.8, lrx: 24, lry: 24, pcx: 80, pcy: 126.5, prx: 17, pry: 17, gx: 87.5, gy: 120.3, gr: 3, maxX: 6, maxY: 6, srx: 19, sry: 19, sw: 2.6, rot: 22, start: 103, end: 151, reach: 24, arch: 6, shutD: 'M53.5 131.8 Q77.5 119.8 101.5 131.8', shutW: 2.2 }
+      ]
+    },
+    {
+      name: 'white', img: 'img/avatar-cat-white.png', label: 'LaySay white cat',
+      bg: '#04b6f9', ring: '#fdac01', shadow: 0.22,
+      gaze: '136 117', stars: '100 60 34 9', zzz: '128 66', hearts: '6 80',
+      tail: { d: 'M42 200 C14 178 18 122 45 113.5', base: '42 200', pose: '14 178 18 122 45 113.5', width: 13.5, color: '#fff' },
+      iris: '#72e6e0', pupil: '#0b0f11', glint: '#fff', lid: '#fff', shut: '#2b3a40',
+      eyes: [
+        { key: 'far', cx: 159.4, cy: 108.1, irx: 8, iry: 16.7, lrx: 9.3, lry: 18.2, pcx: 159.5, pcy: 107.8, prx: 4.9, pry: 11.9, gx: 159.4, gy: 101.7, gr: 2.1, maxX: 2, maxY: 4, srx: 7.2, sry: 15, sw: 1.3, rot: -38, start: 89.9, end: 126.3, reach: 9.3, arch: 2, shutD: 'M150.1 111.7 Q159.4 107.7 168.7 111.7', shutW: 1.3 },
+        { key: 'near', cx: 112.8, cy: 125.9, irx: 22.3, iry: 22.3, lrx: 24.5, lry: 24.5, pcx: 111.3, pcy: 124.9, prx: 16.1, pry: 16.5, gx: 105, gy: 117.6, gr: 3.8, maxX: 6, maxY: 6, srx: 19.5, sry: 19.5, sw: 2.6, rot: -22, start: 101.4, end: 150.4, reach: 26, arch: 6, shutD: 'M86.8 130.8 Q112.8 118.8 138.8 130.8', shutW: 2.2 }
+      ]
+    }
+  ];
+
+mixin catArt(c, first)
+  span.cat-variant(data-cat=c.name, hidden=!first)
+    img.nofancybox(src=url_for(c.img), width='120', height='120', alt=c.label, decoding='async', draggable='false')
+    svg.cat-eyes(viewBox='-24 -48 240 240', aria-hidden='true', focusable='false', data-bg=c.bg, data-ring=c.ring, data-shadow=c.shadow, data-gaze=c.gaze, data-stars=c.stars, data-zzz=c.zzz, data-hearts=c.hearts, data-tail-base=c.tail.base, data-tail-pose=c.tail.pose, data-tail-width=c.tail.width)
+      defs
+        each e in c.eyes
+          clipPath(id='cat-eye-' + e.key + '-' + c.name)
+            ellipse(cx=e.cx, cy=e.cy, rx=e.irx, ry=e.iry)
+          //- Lids reach past the painted rim so a closed eye is fully covered.
+          clipPath(id='cat-lid-' + e.key + '-' + c.name)
+            ellipse(cx=e.cx, cy=e.cy, rx=e.lrx, ry=e.lry)
+        filter(id='cat-soft-' + c.name, x='-20%', y='-20%', width='140%', height='140%')
+          feGaussianBlur(stdDeviation='1.3')
+      //- The tail's shadow: copies of the tail pushed away from the light by the script.
+      g.cat-tail-shadow(filter='url(#cat-soft-' + c.name + ')')
+        g(opacity='.11')
+          - for (var i = 1; i <= 13; i++)
+            use.cat-tail-shadow-copy(href='#cat-tail-path-' + c.name, data-step=i)
+        g(opacity='.11')
+          - for (var i = 1; i <= 5; i++)
+            use.cat-tail-shadow-copy(href='#cat-tail-path-' + c.name, data-step=i)
+      //- Bristles drawn behind the tail; they show when a fast scroll makes the fur stand up.
+      path.cat-tail-fur(d=c.tail.d, fill='none', stroke=c.tail.color, stroke-width=c.tail.width, stroke-dasharray='1.2 1.5 0.8 2.1 1.6 1.2 1 1.8', opacity='0')
+      path.cat-tail(id='cat-tail-path-' + c.name, d=c.tail.d, fill='none', stroke=c.tail.color, stroke-width=c.tail.width, stroke-linecap='round')
+      each e in c.eyes
+        ellipse(cx=e.cx, cy=e.cy, rx=e.irx, ry=e.iry, fill=c.iris)
+        g(clip-path='url(#cat-eye-' + e.key + '-' + c.name + ')')
+          g.cat-pupil(data-max-x=e.maxX, data-max-y=e.maxY, data-cx=e.pcx, data-cy=e.pcy)
+            ellipse(cx=e.pcx, cy=e.pcy, rx=e.prx, ry=e.pry, fill=c.pupil)
+            circle(cx=e.gx, cy=e.gy, r=e.gr, fill=c.glint)
+          path.cat-spiral(data-cx=e.cx, data-cy=e.cy, data-rx=e.srx, data-ry=e.sry, fill='none', stroke=c.pupil, stroke-width=e.sw, stroke-linecap='round')
+      //- Lids slant like a squint and their edges arch; the script draws them from these numbers.
+      each e in c.eyes
+        g(clip-path='url(#cat-lid-' + e.key + '-' + c.name + ')')
+          g(transform='rotate(' + e.rot + ' ' + e.cx + ' ' + e.cy + ')')
+            path.cat-lid(data-edge='top', data-start=e.start, data-end=e.end, data-cx=e.cx, data-reach=e.reach, data-arch=e.arch, fill=c.lid)
+            path.cat-lid(data-edge='bottom', data-start=e.start, data-end=e.end, data-cx=e.cx, data-reach=e.reach, data-arch=e.arch, fill=c.lid)
+            path.cat-shut(d=e.shutD, fill='none', stroke=c.shut, stroke-width=e.shutW, stroke-linecap='round')
+      g.cat-zzz
+        - for (var z = 0; z < 3; z++)
+          text(x='0', y='0', fill='#fff', font-family='Georgia, serif', font-weight='700', font-size='16', text-anchor='middle') z
+      g.cat-hearts
+        - for (var h = 0; h < 2; h++)
+          path(d='M0 3.2 C-5.5 -0.6 -4.6 -5.6 -1.6 -5.6 C-0.6 -5.6 0 -4.8 0 -4 C0 -4.8 0.6 -5.6 1.6 -5.6 C4.6 -5.6 5.5 -0.6 0 3.2 Z', fill='#ff5d7d')
+      g.cat-stars
+        - for (var star = 0; star < 3; star++)
+          path(d='M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z', fill='#fdfc05')
+
 .widget
   .author-info
-    //- Not a link: the cat is for looking at and petting.
+    //- Not a link: the cat is for looking at and petting. Hold it to swap cats.
     span.info-avatar(role='img', aria-label='LaySay cat')
       span.cat-face
-        span.cat-head
+        //- Fills up while the avatar is held down; when full, the other cat appears.
+        svg.cat-ring(viewBox='0 0 100 100', aria-hidden='true', focusable='false')
+          circle.cat-ring-track(cx='50', cy='50', r='47', fill='none', stroke-width='3')
+          circle.cat-ring-progress(cx='50', cy='50', r='47', fill='none', stroke-width='3', stroke-linecap='round', pathLength='100', stroke-dasharray='100', stroke-dashoffset='100')
+        span.cat-head(data-cat='black')
           span.cat-rig
-            //- The painted tail and its shadow are removed from this copy, and the canvas is
-            //- widened so the cat has room in the circle; the live tail below replaces it.
-            img.nofancybox(src=url_for('img/avatar-cat-live.png'), width="120", height="120", alt="LaySay cat", decoding="async")
-            //- Live parts drawn over the picture. Coordinates are the original 192px artwork's,
-            //- which sits at (24, 48) inside the 240px canvas, hence the shifted viewBox.
-            svg.cat-eyes(viewBox='-24 -48 240 240', aria-hidden='true', focusable='false')
-              defs
-                clipPath#cat-eye-far
-                  ellipse(cx='31.7', cy='108', rx='4.8', ry='15.2')
-                clipPath#cat-eye-near
-                  circle(cx='77.5', cy='127', r='21.8')
-                //- Lids reach past the painted yellow rim so a closed eye is fully dark.
-                clipPath#cat-lid-far
-                  ellipse(cx='31.7', cy='108', rx='7', ry='18')
-                clipPath#cat-lid-near
-                  circle(cx='77.5', cy='127', r='24')
-                filter#cat-soft(x='-20%', y='-20%', width='140%', height='140%')
-                  feGaussianBlur(stdDeviation='1.3')
-              //- The tail's long shadow: copies of the tail pushed down and right, like the head's.
-              g.cat-tail-shadow(filter='url(#cat-soft)')
-                g(opacity='.11')
-                  - for (var i = 1; i <= 13; i++)
-                    use(href='#cat-tail-path', transform='translate(' + i + ' ' + i + ')')
-                g(opacity='.11')
-                  - for (var i = 1; i <= 5; i++)
-                    use(href='#cat-tail-path', transform='translate(' + i + ' ' + i + ')')
-              //- Bristles drawn behind the tail; they show when a fast scroll makes the fur stand up.
-              path.cat-tail-fur(d='M157 198 C178 176 174 130 148.5 118', fill='none', stroke='#000', stroke-width='11.5', stroke-dasharray='1.2 1.5 0.8 2.1 1.6 1.2 1 1.8', opacity='0')
-              path#cat-tail-path.cat-tail(d='M157 198 C178 176 174 130 148.5 118', fill='none', stroke='#000', stroke-width='11.5', stroke-linecap='round')
-              ellipse(cx='31.7', cy='108', rx='4.8', ry='15.2', fill='#fdfc05')
-              g(clip-path='url(#cat-eye-far)')
-                g.cat-pupil(data-max-x='2', data-max-y='4', data-cx='31.7', data-cy='108')
-                  ellipse(cx='31.7', cy='108', rx='3.6', ry='13.4', fill='#000')
-                  circle(cx='32.4', cy='103', r='1.5', fill='#fdfdfd')
-                path.cat-spiral(data-cx='31.7', data-cy='108', data-rx='4.4', data-ry='14', fill='none', stroke='#000', stroke-width='1.3', stroke-linecap='round')
-              circle(cx='77.5', cy='127', r='21.8', fill='#fdfc05')
-              g(clip-path='url(#cat-eye-near)')
-                g.cat-pupil(data-max-x='6', data-max-y='6', data-cx='80', data-cy='126.5')
-                  circle(cx='80', cy='126.5', r='17', fill='#000')
-                  circle(cx='87.5', cy='120.3', r='3', fill='#fdfdfd')
-                path.cat-spiral(data-cx='77.5', data-cy='127', data-rx='19', data-ry='19', fill='none', stroke='#000', stroke-width='2.6', stroke-linecap='round')
-              //- Lids slant down toward the outer right, like a cat's squint, and their edges arch.
-              //- The script draws each lid from these numbers (eye centre, reach, arch height).
-              g(clip-path='url(#cat-lid-far)')
-                g(transform='rotate(38 31.7 108)')
-                  path.cat-lid(data-edge='top', data-start='90', data-end='126', data-cx='31.7', data-reach='7', data-arch='2', fill='#000')
-                  path.cat-lid(data-edge='bottom', data-start='90', data-end='126', data-cx='31.7', data-reach='7', data-arch='2', fill='#000')
-                  path.cat-shut(d='M24.7 111.6 Q31.7 107.6 38.7 111.6', fill='none', stroke='#fdfc05', stroke-width='1.3', stroke-linecap='round')
-              g(clip-path='url(#cat-lid-near)')
-                g(transform='rotate(22 77.5 127)')
-                  path.cat-lid(data-edge='top', data-start='103', data-end='151', data-cx='77.5', data-reach='24', data-arch='6', fill='#000')
-                  path.cat-lid(data-edge='bottom', data-start='103', data-end='151', data-cx='77.5', data-reach='24', data-arch='6', fill='#000')
-                  path.cat-shut(d='M53.5 131.8 Q77.5 119.8 101.5 131.8', fill='none', stroke='#fdfc05', stroke-width='2.2', stroke-linecap='round')
-              g.cat-zzz
-                - for (var z = 0; z < 3; z++)
-                  text(x='0', y='0', fill='#fff', font-family='Georgia, serif', font-weight='700', font-size='16', text-anchor='middle') z
-              g.cat-hearts
-                - for (var h = 0; h < 2; h++)
-                  path(d='M0 3.2 C-5.5 -0.6 -4.6 -5.6 -1.6 -5.6 C-0.6 -5.6 0 -4.8 0 -4 C0 -4.8 0.6 -5.6 1.6 -5.6 C4.6 -5.6 5.5 -0.6 0 3.2 Z', fill='#ff5d7d')
-              g.cat-stars
-                - for (var star = 0; star < 3; star++)
-                  path(d='M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z', fill='#fdfc05')
+            canvas.cat-shadow(width='240', height='240', aria-hidden='true')
+            each c, index in cats
+              +catArt(c, index === 0)
+      //- Show the cat chosen last time before the first paint.
+      script.
+        (function () {
+          var choice;
+          try { choice = localStorage.getItem('laysay-cat'); } catch (error) {}
+          if (choice !== 'white') return;
+          var head = document.currentScript.parentNode.querySelector('.cat-head');
+          head.dataset.cat = 'white';
+          head.querySelectorAll('.cat-variant').forEach(function (variant) {
+            variant.hidden = variant.dataset.cat !== 'white';
+          });
+        })();
     p!= bilingual_text(theme.info.discription, '成为更好的人。')
     - for (var i in theme.info.outlinkitem)
-      a.info-icon(href=theme.info.outlinkitem[i].outlink, title=theme.info.outlinkitem[i].message, target='_blank', style='margin-inline:5px')  
+      a.info-icon(href=theme.info.outlinkitem[i].outlink, title=theme.info.outlinkitem[i].message, target='_blank', style='margin-inline:5px')
         i.fa(class='fa-' + theme.info.outlinkitem[i].name + '-square', style='margin-inline:5px')

@@ -2,74 +2,173 @@
 // the tail swishes on its own, it blinks now and then, circling the pointer around it
 // fast makes it dizzy, stroking it makes it purr, leaving it alone sends it to sleep,
 // its pupils react when the page gets brighter or darker, and it hangs on tight when the
-// footer moon sends the page whooshing back to the top. It also crouches to pounce when
-// the pointer wiggles slowly nearby, watches the caret while you type a search, nods when
-// you finish reading an article, and puffs up its tail when the page scrolls very fast.
+// footer moon sends the page whooshing back to the top. It also crouches when the pointer
+// wiggles slowly nearby, watches the caret while you type a search, nods when you finish
+// reading an article, and puffs up its tail when the page scrolls very fast.
+// The pointer is its light: the long shadow always falls away from it. Holding the avatar
+// down fills a ring around it and swaps between the black and the white cat.
 (() => {
   const avatar = document.querySelector('.info-avatar');
+  const headEl = avatar?.querySelector('.cat-head');
   const rig = avatar?.querySelector('.cat-rig');
-  const svg = avatar?.querySelector('.cat-eyes');
-  if (!rig || !svg) return;
+  const shadowCanvas = avatar?.querySelector('.cat-shadow');
+  if (!rig || !headEl || !shadowCanvas) return;
 
-  const pupils = [...svg.querySelectorAll('.cat-pupil')].map(node => ({
-    node,
-    maxX: Number(node.dataset.maxX),
-    maxY: Number(node.dataset.maxY),
-    cx: Number(node.dataset.cx),
-    cy: Number(node.dataset.cy),
-    x: 0,
-    y: 0
-  }));
-  // Each eye has a top and a bottom lid that meet a little below the middle. Their edges
-  // arch upward over the eye, and the shapes reach well past it so a slanted edge never shows.
-  const LID_SPARE = 30;
-  const lids = [...svg.querySelectorAll('.cat-lid[data-edge="top"]')].map(top => {
-    const bottom = top.parentNode.querySelector('.cat-lid[data-edge="bottom"]');
-    const start = Number(top.dataset.start);
-    const end = Number(top.dataset.end);
-    return {
-      top,
-      bottom,
-      start,
-      end,
-      height: end - start,
-      cx: Number(top.dataset.cx),
-      reach: Number(top.dataset.reach),
-      arch: Number(top.dataset.arch)
-    };
-  });
-
-  // Edge at height y, raised by `arch` over the middle of the eye; filled toward `away`.
-  function lidPath(eye, y, arch, away) {
-    const left = eye.cx - eye.reach;
-    const right = eye.cx + eye.reach;
-    const outLeft = left - LID_SPARE;
-    const outRight = right + LID_SPARE;
-    return `M${outLeft} ${away} H${outRight} V${y.toFixed(2)} H${right} Q${eye.cx} ${(y - arch * 2).toFixed(2)} ${left} ${y.toFixed(2)} H${outLeft} Z`;
-  }
-  const shut = [...svg.querySelectorAll('.cat-shut')];
-  const hearts = [...svg.querySelectorAll('.cat-hearts path')];
-  const zees = [...svg.querySelectorAll('.cat-zzz text')];
-  const spirals = [...svg.querySelectorAll('.cat-spiral')].map(node => ({
-    node,
-    cx: Number(node.dataset.cx),
-    cy: Number(node.dataset.cy),
-    rx: Number(node.dataset.rx),
-    ry: Number(node.dataset.ry)
-  }));
-  const stars = [...svg.querySelectorAll('.cat-stars path')];
-  const tail = svg.querySelector('.cat-tail');
-  const fur = svg.querySelector('.cat-tail-fur');
   const searchInput = document.querySelector('#bilingual-search input');
   const measure = document.createElement('canvas').getContext('2d');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const ringProgress = avatar.querySelector('.cat-ring-progress');
 
-  // Geometry in the original 192px artwork, which sits at (24, 48) in the 240px canvas.
+  // Each picture is a 240-unit canvas with the 192-unit artwork placed at (24, 48).
   const CANVAS = 240;
   const ORIGIN = { x: 24, y: 48 };
-  const gaze = { x: 62, y: 120 }; // between the eyes
-  const tailBase = { x: 157, y: 198 };
-  const tailPose = [{ x: 178, y: 176 }, { x: 174, y: 130 }, { x: 148.5, y: 118 }];
+  const LID_SPARE = 30;
+  const numbers = text => String(text).trim().split(/\s+/).map(Number);
+
+  // ---- The cat on show: every live part is looked up again after a swap.
+  let cat;
+
+  function bindCat() {
+    const variant = headEl.querySelector('.cat-variant:not([hidden])') || headEl.querySelector('.cat-variant');
+    const svg = variant.querySelector('.cat-eyes');
+    const data = svg.dataset;
+    const [gazeX, gazeY] = numbers(data.gaze);
+    const [baseX, baseY] = numbers(data.tailBase);
+    const pose = numbers(data.tailPose);
+    const [starX, starY, starRX, starRY] = numbers(data.stars);
+    const [zzzX, zzzY] = numbers(data.zzz);
+    const [heartX, heartY] = numbers(data.hearts);
+    cat = {
+      name: variant.dataset.cat,
+      img: variant.querySelector('img'),
+      svg,
+      pupils: [...svg.querySelectorAll('.cat-pupil')].map(node => ({
+        node,
+        maxX: Number(node.dataset.maxX),
+        maxY: Number(node.dataset.maxY),
+        cx: Number(node.dataset.cx),
+        cy: Number(node.dataset.cy),
+        x: 0,
+        y: 0
+      })),
+      // Each eye has a top and a bottom lid that meet a little below the middle.
+      lids: [...svg.querySelectorAll('.cat-lid[data-edge="top"]')].map(top => {
+        const start = Number(top.dataset.start);
+        const end = Number(top.dataset.end);
+        return {
+          top,
+          bottom: top.parentNode.querySelector('.cat-lid[data-edge="bottom"]'),
+          start,
+          end,
+          height: end - start,
+          cx: Number(top.dataset.cx),
+          reach: Number(top.dataset.reach),
+          arch: Number(top.dataset.arch)
+        };
+      }),
+      shut: [...svg.querySelectorAll('.cat-shut')],
+      hearts: [...svg.querySelectorAll('.cat-hearts path')],
+      zees: [...svg.querySelectorAll('.cat-zzz text')],
+      stars: [...svg.querySelectorAll('.cat-stars path')],
+      spirals: [...svg.querySelectorAll('.cat-spiral')].map(node => ({
+        node,
+        cx: Number(node.dataset.cx),
+        cy: Number(node.dataset.cy),
+        rx: Number(node.dataset.rx),
+        ry: Number(node.dataset.ry)
+      })),
+      tail: svg.querySelector('.cat-tail'),
+      fur: svg.querySelector('.cat-tail-fur'),
+      tailShadows: [...svg.querySelectorAll('.cat-tail-shadow-copy')].map(node => ({ node, step: Number(node.dataset.step) })),
+      tailWidth: Number(data.tailWidth),
+      gaze: { x: gazeX, y: gazeY },
+      tailBase: { x: baseX, y: baseY },
+      tailPose: [{ x: pose[0], y: pose[1] }, { x: pose[2], y: pose[3] }, { x: pose[4], y: pose[5] }],
+      starOrbit: { x: starX, y: starY, rx: starRX, ry: starRY },
+      zzzFrom: { x: zzzX, y: zzzY },
+      heartsFrom: { x: heartX, y: heartY },
+      shadowOpacity: Number(data.shadow),
+      silhouette: null,
+      centroid: { x: CANVAS / 2, y: CANVAS / 2 }
+    };
+    avatar.style.setProperty('--cat-ring', data.ring);
+    buildSilhouette(cat);
+  }
+
+  // ---- Light and shadow: the pointer is the lamp, so the long shadow falls away from it.
+  const SHADOW_STEPS = 64;
+  const SHADOW_STEP = 1.7;
+  const shadowContext = shadowCanvas.getContext('2d');
+  const work = document.createElement('canvas');
+  work.width = work.height = CANVAS;
+  const workContext = work.getContext('2d');
+  let shadowAngle = Math.PI / 4; // canvas-space direction the shadow points (down-right by default)
+  let lightAngle = Math.PI / 4; // the same, on screen, before undoing the head's tilt
+  let drawnAngle = null;
+
+  // A black copy of the cat's outline, and its middle, for stamping the shadow.
+  function buildSilhouette(target) {
+    const make = () => {
+      const outline = document.createElement('canvas');
+      outline.width = outline.height = CANVAS;
+      const context = outline.getContext('2d');
+      context.drawImage(target.img, 0, 0, CANVAS, CANVAS);
+      const pixels = context.getImageData(0, 0, CANVAS, CANVAS).data;
+      let sumX = 0;
+      let sumY = 0;
+      let count = 0;
+      for (let y = 0; y < CANVAS; y += 2) {
+        for (let x = 0; x < CANVAS; x += 2) {
+          if (pixels[(y * CANVAS + x) * 4 + 3] > 128) {
+            sumX += x;
+            sumY += y;
+            count++;
+          }
+        }
+      }
+      if (count) target.centroid = { x: sumX / count, y: sumY / count };
+      context.globalCompositeOperation = 'source-in';
+      context.fillStyle = '#000';
+      context.fillRect(0, 0, CANVAS, CANVAS);
+      target.silhouette = outline;
+      drawnAngle = null;
+      start();
+    };
+    if (target.img.complete && target.img.naturalWidth) make();
+    else target.img.addEventListener('load', make, { once: true });
+  }
+
+  function drawShadow() {
+    if (!cat.silhouette) return;
+    const ux = Math.cos(shadowAngle);
+    const uy = Math.sin(shadowAngle);
+    workContext.globalCompositeOperation = 'source-over';
+    workContext.clearRect(0, 0, CANVAS, CANVAS);
+    // Stamp the outline again and again along the light's direction: a long flat shadow.
+    for (let i = SHADOW_STEPS; i >= 1; i--) {
+      workContext.drawImage(cat.silhouette, ux * i * SHADOW_STEP, uy * i * SHADOW_STEP);
+    }
+    // Then let it fade out the further it reaches.
+    const near = 30;
+    const far = near + SHADOW_STEPS * SHADOW_STEP;
+    const { x, y } = cat.centroid;
+    const fade = workContext.createLinearGradient(x + ux * near, y + uy * near, x + ux * far, y + uy * far);
+    fade.addColorStop(0, 'rgba(0, 0, 0, 1)');
+    fade.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    workContext.globalCompositeOperation = 'destination-in';
+    workContext.fillStyle = fade;
+    workContext.fillRect(0, 0, CANVAS, CANVAS);
+    shadowContext.clearRect(0, 0, CANVAS, CANVAS);
+    shadowContext.globalAlpha = cat.shadowOpacity;
+    shadowContext.drawImage(work, 0, 0);
+    // The tail's own short shadow points the same way.
+    for (const copy of cat.tailShadows) {
+      copy.node.setAttribute('transform', `translate(${(ux * copy.step).toFixed(2)} ${(uy * copy.step).toFixed(2)})`);
+    }
+    drawnAngle = shadowAngle;
+  }
+
+  const angleGap = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 
   const head = { tilt: 0, shiftX: 0, shiftY: 0 };
   let pointer = null;
@@ -78,7 +177,7 @@
   let rushing = false;
   let rushStarted = 0;
   const landing = { offset: 0, velocity: 0 }; // springy bump when the ride stops
-  // Stalking: a slow wiggle nearby makes it crouch; a sudden dash makes it pounce.
+  // Stalking: a slow wiggle nearby makes it crouch; a sudden dash makes it lunge.
   let pointerSpeed = 0;
   let lastMove = null;
   let stalkTime = 0;
@@ -104,6 +203,10 @@
   let petLean = 0;
   let lastPointer = null;
   let happy = 0; // 0..1, eyes half-closed in contentment
+  // Long press: hold the avatar to fill the ring and swap cats.
+  const HOLD_MS = 1100;
+  let hold = null;
+  let ringShown = 0;
   // Light reflex: steady pupil size follows page brightness; a sudden change overshoots.
   let light = pageLight();
   let reflex = 0; // < 0 just got brighter (squeeze), > 0 just got darker (widen)
@@ -123,6 +226,15 @@
     const dx = point.x - origin.x;
     const dy = point.y - origin.y;
     return { x: origin.x + dx * cos - dy * sin, y: origin.y + dx * sin + dy * cos };
+  }
+
+  // Edge at height y, raised by `arch` over the middle of the eye; filled toward `away`.
+  function lidPath(eye, y, arch, away) {
+    const left = eye.cx - eye.reach;
+    const right = eye.cx + eye.reach;
+    const outLeft = left - LID_SPARE;
+    const outRight = right + LID_SPARE;
+    return `M${outLeft} ${away} H${outRight} V${y.toFixed(2)} H${right} Q${eye.cx} ${(y - arch * 2).toFixed(2)} ${left} ${y.toFixed(2)} H${outLeft} Z`;
   }
 
   // Relative luminance of the page background, 0 (black) .. 1 (white).
@@ -150,7 +262,7 @@
   }
 
   function avatarBox() {
-    const box = svg.getBoundingClientRect();
+    const box = cat.svg.getBoundingClientRect();
     return { box, scale: box.width / CANVAS };
   }
 
@@ -168,8 +280,8 @@
   function aim(target) {
     if (!target) return { x: 0, y: 0, tilt: 0 };
     const { box, scale } = avatarBox();
-    const dx = target.x - (box.left + (gaze.x + ORIGIN.x) * scale);
-    const dy = target.y - (box.top + (gaze.y + ORIGIN.y) * scale);
+    const dx = target.x - (box.left + (cat.gaze.x + ORIGIN.x) * scale);
+    const dy = target.y - (box.top + (cat.gaze.y + ORIGIN.y) * scale);
     const distance = Math.hypot(dx, dy) || 1;
     // Full look once the pointer is about two avatars away; gentler when it is close.
     const reach = Math.min(distance / (box.width * 2), 1);
@@ -230,7 +342,7 @@
   function trackPetting(x, y) {
     const { box } = avatarBox();
     const over = Math.hypot(x - (box.left + box.width / 2), y - (box.top + box.height / 2)) < box.width * 0.48;
-    if (over && lastPointer) {
+    if (over && lastPointer && !hold) {
       const dx = x - lastPointer.x;
       const dy = y - lastPointer.y;
       pet = Math.min(pet + Math.min(Math.hypot(dx, dy) / 90, 0.12), 1.6);
@@ -273,28 +385,58 @@
     // While the page shoots upward the tail streams down behind the cat and flutters.
     const streamed = rush * (22 + 3 * Math.sin(t * 18));
     const sway = (6 * Math.sin(t * 0.55) + 3 * Math.sin(t * 1.25 + 1.1) + flick.angle * 0.35) * limp * content * (1 - rush) + dizzy * 10 + streamed;
-    // Crouched to pounce, only the tip twitches, quick and uneven.
+    // Crouched, only the tip twitches, quick and uneven.
     const twitch = stalk * (7 * Math.sin(t * 13) + 4 * Math.sin(t * 23 + 1));
     const curl = (11 * Math.sin(t * 0.8 + 0.4) + 5 * Math.sin(t * 1.5 + 2) + flick.angle * 0.6) * limp * content + twitch;
     return { sway, curl };
   }
 
   function drawTail(now, dt, still) {
-    if (!tail) return;
+    if (!cat.tail) return;
     const { sway, curl } = still ? { sway: 0, curl: 0 } : tailAngles(now, dt);
     // The whole tail swings from its root, and the upper half curls a little more.
-    const [a, b, c] = tailPose.map(point => rotate(point, tailBase, sway * 0.6));
+    const [a, b, c] = cat.tailPose.map(point => rotate(point, cat.tailBase, sway * 0.6));
     const bend = rotate(b, a, curl * 0.4);
     const tip = rotate(rotate(c, a, curl * 0.4), bend, curl);
-    const d = `M${tailBase.x} ${tailBase.y} C${a.x.toFixed(2)} ${a.y.toFixed(2)} ${bend.x.toFixed(2)} ${bend.y.toFixed(2)} ${tip.x.toFixed(2)} ${tip.y.toFixed(2)}`;
-    tail.setAttribute('d', d);
+    const d = `M${cat.tailBase.x} ${cat.tailBase.y} C${a.x.toFixed(2)} ${a.y.toFixed(2)} ${bend.x.toFixed(2)} ${bend.y.toFixed(2)} ${tip.x.toFixed(2)} ${tip.y.toFixed(2)}`;
+    cat.tail.setAttribute('d', d);
     // A puffed tail is thicker, with bristles standing out all along it.
-    tail.setAttribute('stroke-width', (11.5 + puff * 4).toFixed(2));
-    if (fur) {
-      fur.setAttribute('d', d);
-      fur.setAttribute('stroke-width', (11.5 + puff * 13).toFixed(2));
-      fur.setAttribute('opacity', puff.toFixed(3));
+    cat.tail.setAttribute('stroke-width', (cat.tailWidth + puff * 4).toFixed(2));
+    if (cat.fur) {
+      cat.fur.setAttribute('d', d);
+      cat.fur.setAttribute('stroke-width', (cat.tailWidth + puff * 13).toFixed(2));
+      cat.fur.setAttribute('opacity', puff.toFixed(3));
     }
+  }
+
+  // Swap to the other cat with a little spin of the circle, and remember the choice.
+  function swapCat() {
+    const next = cat.name === 'black' ? 'white' : 'black';
+    try {
+      localStorage.setItem('laysay-cat', next);
+    } catch {
+      // Private windows may refuse storage; the swap still works for this visit.
+    }
+    const show = () => {
+      headEl.querySelectorAll('.cat-variant').forEach(variant => {
+        variant.hidden = variant.dataset.cat !== next;
+      });
+      headEl.dataset.cat = next;
+      bindCat();
+      startled = 0.6;
+      lastActive = performance.now();
+    };
+    if (reduceMotion.matches || !headEl.animate) {
+      show();
+      return;
+    }
+    headEl.animate([
+      { transform: 'scale(1) rotate(0)' },
+      { transform: 'scale(.82) rotate(-12deg)', offset: 0.4 },
+      { transform: 'scale(1.06) rotate(4deg)', offset: 0.75 },
+      { transform: 'scale(1) rotate(0)' }
+    ], { duration: 520, easing: 'ease-in-out' });
+    setTimeout(show, 210);
   }
 
   function step(now) {
@@ -305,6 +447,26 @@
     const wantDizzy = !still && now < dizzyUntil ? 1 : 0;
     dizzy = ease(dizzy, wantDizzy, 0.08 * dt);
     if (Math.abs(dizzy - wantDizzy) < 0.01) dizzy = wantDizzy;
+
+    // Long press: the ring fills while held, then the cats swap.
+    if (hold) {
+      const progress = clamp((now - hold.start) / HOLD_MS, 0, 1);
+      ringShown = progress;
+      lastActive = now;
+      if (progress >= 1) {
+        hold = null;
+        avatar.classList.remove('is-holding');
+        swapCat();
+      }
+    } else {
+      ringShown = ease(ringShown, 0, 0.18 * dt);
+      if (ringShown < 0.005) ringShown = 0;
+    }
+    if (ringProgress) {
+      ringProgress.setAttribute('stroke-dashoffset', (100 - ringShown * 100).toFixed(2));
+      // A round cap would leave a dot at the top of an empty ring.
+      ringProgress.style.opacity = ringShown > 0.004 ? '1' : '0';
+    }
 
     if (dizzy > 0) lastActive = now;
     pet = ease(pet, 0, 0.025 * dt);
@@ -325,7 +487,7 @@
     const slowBlink = happy > 0.5 && slowPhase < 0.9 ? Math.sin((slowPhase / 0.9) * Math.PI) * happy : 0;
     const nodLid = nodStart >= 0 ? Math.sin(Math.PI * clamp((now - nodStart) / 900, 0, 1)) * 0.5 : 0;
     const lid = Math.max(clamp(sleep * 1.15, 0, 1), slowBlink, nodLid, dizzy ? 0 : blinkShape(now)) * (1 - startled);
-    for (const eye of lids) {
+    for (const eye of cat.lids) {
       const topShut = Math.max(lid, 0.8 * happy * (1 - startled), glare);
       const bottomShut = Math.max(lid, 0.4 * happy * (1 - startled), glare * 0.5);
       const topEdge = eye.start + eye.height * 0.6 * topShut;
@@ -336,7 +498,7 @@
     }
     // Asleep, a thin line marks each closed eye.
     const shutOpacity = clamp((sleep - 0.75) * 4, 0, 1) * (1 - startled) * (1 - happy);
-    for (const line of shut) line.style.opacity = shutOpacity.toFixed(3);
+    for (const line of cat.shut) line.style.opacity = shutOpacity.toFixed(3);
     const heartOpacity = clamp((happy - 0.6) * 3, 0, 1) * (1 - startled);
 
     // The ride: hold on while the page scrolls up, then a small bump at the top.
@@ -401,7 +563,7 @@
     const wantY = clamp(steadyY + reflex * 0.12 + startled * 0.18 + stalk * 0.1, 0.85, 1.22);
     iris.x = ease(iris.x, wantX, 0.12 * dt);
     iris.y = ease(iris.y, wantY, 0.12 * dt);
-    for (const pupil of pupils) {
+    for (const pupil of cat.pupils) {
       const free = (1 - dizzy) * awake * (1 - happy);
       pupil.x = ease(pupil.x, look.x * pupil.maxX * free, 0.25 * dt);
       pupil.y = ease(pupil.y, look.y * pupil.maxY * free, 0.25 * dt);
@@ -409,35 +571,36 @@
       pupil.node.style.opacity = (1 - dizzy).toFixed(3);
     }
 
-    for (const spiral of spirals) {
+    for (const spiral of cat.spirals) {
       spiral.node.style.opacity = dizzy.toFixed(3);
       if (dizzy > 0) spiral.node.setAttribute('d', spiralPath(spiral, t * 9));
     }
-    stars.forEach((star, index) => {
+    const orbit = cat.starOrbit;
+    cat.stars.forEach((star, index) => {
       star.style.opacity = dizzy.toFixed(3);
       if (!dizzy) return;
-      const angle = t * 3.2 + (index * Math.PI * 2) / stars.length;
-      const x = 82 + Math.cos(angle) * 34;
-      const y = 62 + Math.sin(angle) * 9;
+      const angle = t * 3.2 + (index * Math.PI * 2) / cat.stars.length;
+      const x = orbit.x + Math.cos(angle) * orbit.rx;
+      const y = orbit.y + Math.sin(angle) * orbit.ry;
       const size = 0.7 + 0.3 * Math.sin(angle);
       star.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${size.toFixed(2)}) rotate(${(t * 140).toFixed(1)})`);
     });
 
     // Zs drift up from beside the head while asleep.
-    zees.forEach((zee, index) => {
-      const cycle = ((t / 2.4 + index / zees.length) % 1);
-      const x = 118 + cycle * 22 + Math.sin(cycle * Math.PI * 2) * 3;
-      const y = 74 - cycle * 52;
+    cat.zees.forEach((zee, index) => {
+      const cycle = ((t / 2.4 + index / cat.zees.length) % 1);
+      const x = cat.zzzFrom.x + cycle * 22 + Math.sin(cycle * Math.PI * 2) * 3;
+      const y = cat.zzzFrom.y - cycle * 52;
       const size = 0.55 + cycle * 0.7;
       zee.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${size.toFixed(2)})`);
       zee.style.opacity = (clamp((sleep - 0.8) * 5, 0, 1) * Math.sin(cycle * Math.PI) * 0.95).toFixed(3);
     });
 
     // Little hearts rise while it is being petted.
-    hearts.forEach((heart, index) => {
-      const cycle = ((t / 1.8 + index / hearts.length) % 1);
-      const x = 8 + index * 16 + Math.sin(cycle * Math.PI * 3 + index) * 3;
-      const y = 78 - cycle * 46;
+    cat.hearts.forEach((heart, index) => {
+      const cycle = ((t / 1.8 + index / cat.hearts.length) % 1);
+      const x = cat.heartsFrom.x + index * 16 + Math.sin(cycle * Math.PI * 3 + index) * 3;
+      const y = cat.heartsFrom.y - cycle * 46;
       heart.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(0.8 + cycle * 0.5).toFixed(2)})`);
       heart.style.opacity = (heartOpacity * Math.sin(cycle * Math.PI)).toFixed(3);
     });
@@ -456,10 +619,23 @@
     head.shiftY = ease(head.shiftY, (look.y * (1 - dizzy) * awake * (1 - rush) + sleep * 2.5 + rush * 4 + stalk * 3.5 + nod * 4) * sway + breath - startled * 2 * (1 - rush), 0.12 * dt);
     const orbitX = dizzy * 1.5 * Math.cos(t * 5.5);
     const orbitY = dizzy * Math.sin(t * 11);
-    // Crouching flattens it a little, like a cat lowering itself before a pounce.
+    // Crouching flattens it a little, like a cat lowering itself.
     const squashX = 1 + (rush * 0.035 + stalk * 0.025) * sway;
     const squashY = 1 - (rush * 0.045 + stalk * 0.035) * sway;
-    rig.style.transform = `translate(${(head.shiftX + orbitX + purr + lunge.x * sway).toFixed(2)}px, ${(head.shiftY + orbitY + landing.offset * sway + lunge.y * sway).toFixed(2)}px) rotate(${(head.tilt + wobble).toFixed(2)}deg) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`;
+    const turn = head.tilt + wobble;
+    rig.style.transform = `translate(${(head.shiftX + orbitX + purr + lunge.x * sway).toFixed(2)}px, ${(head.shiftY + orbitY + landing.offset * sway + lunge.y * sway).toFixed(2)}px) rotate(${turn.toFixed(2)}deg) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`;
+
+    // The shadow falls away from the pointer on screen. The cat's own tilt is undone, so
+    // the shadow keeps its direction however the head moves.
+    if (pointer) {
+      const circle = headEl.getBoundingClientRect();
+      const dx = circle.left + circle.width / 2 - pointer.x;
+      const dy = circle.top + circle.height / 2 - pointer.y;
+      if (Math.hypot(dx, dy) > circle.width * 0.3) lightAngle = Math.atan2(dy, dx);
+    }
+    const wantShadow = lightAngle - (turn * Math.PI) / 180;
+    shadowAngle += angleGap(shadowAngle, wantShadow) * Math.min(0.2 * dt, 1);
+    if (drawnAngle === null || Math.abs(angleGap(drawnAngle, shadowAngle)) > 0.004) drawShadow();
 
     drawTail(now, dt, still);
     if (visible && !document.hidden) frame = requestAnimationFrame(step);
@@ -472,12 +648,15 @@
     }
   }
 
+  bindCat();
+
   window.addEventListener('pointermove', event => {
     const now = performance.now();
+    if (hold && Math.hypot(event.clientX - hold.x, event.clientY - hold.y) > 12) cancelHold();
     if (lastMove && pointer) {
       const speed = (Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) / Math.max(now - lastMove, 8)) * 1000;
       pointerSpeed = pointerSpeed * 0.8 + speed * 0.2;
-      // A sudden dash while it is crouched: pounce toward the pointer.
+      // A sudden dash while it is crouched: a quick lunge toward the pointer.
       if (stalk > 0.6 && speed > 1500 && !reduceMotion.matches) {
         const { box } = avatarBox();
         const dx = event.clientX - (box.left + box.width / 2);
@@ -496,6 +675,7 @@
     poke(performance.now());
     trackPetting(event.clientX, event.clientY);
     if (!reduceMotion.matches) trackCircling(event.clientX, event.clientY, performance.now());
+    start();
   }, { passive: true });
   // Relax back to the painted pose when the pointer leaves the page.
   document.documentElement.addEventListener('pointerleave', () => {
@@ -505,6 +685,25 @@
   for (const type of ['scroll', 'keydown', 'pointerdown', 'wheel', 'touchstart']) {
     window.addEventListener(type, () => poke(performance.now()), { passive: true });
   }
+
+  // Long press on the avatar: the ring fills, then the other cat takes its place.
+  function cancelHold() {
+    if (!hold) return;
+    hold = null;
+    avatar.classList.remove('is-holding');
+    start();
+  }
+  avatar.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    hold = { start: performance.now(), x: event.clientX, y: event.clientY };
+    avatar.classList.add('is-holding');
+    start();
+  });
+  window.addEventListener('pointerup', cancelHold);
+  window.addEventListener('pointercancel', cancelHold);
+  window.addEventListener('blur', cancelHold);
+  avatar.addEventListener('contextmenu', event => event.preventDefault());
+
   document.addEventListener('visibilitychange', start);
   window.addEventListener('scroll', () => {
     const now = performance.now();
@@ -546,7 +745,7 @@
   new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
     start();
-  }).observe(svg);
+  }).observe(headEl);
   reduceMotion.addEventListener?.('change', start);
   // The footer moon sends the page back to the top; the cat goes along for the ride.
   window.addEventListener('backtotop', () => {

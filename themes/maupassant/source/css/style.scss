@@ -272,8 +272,14 @@ div {
                 border-radius: 50%;
                 line-height: 0;
                 -webkit-tap-highlight-color: transparent;
+                // Holding the avatar swaps cats, so no text selection or image menu.
+                -webkit-user-select: none;
+                user-select: none;
+                -webkit-touch-callout: none;
+                touch-action: manipulation;
 
                 .cat-face {
+                    position: relative;
                     display: block;
                     padding: 4px;
                     border-radius: 50%;
@@ -288,8 +294,13 @@ div {
                     height: 112px;
                     border-radius: 50%;
                     overflow: hidden;
-                    // The picture's own orange, so tilting the head never reveals white at the rim.
+                    // Each cat's own background colour; the cut-out cats sit on top of it.
                     background: #fdac01;
+                    transition: background-color .25s ease;
+
+                    &[data-cat="white"] {
+                        background: #04b6f9;
+                    }
                     // Keeps the circular clip crisp while the content inside rotates.
                     isolation: isolate;
                 }
@@ -301,7 +312,17 @@ div {
                     will-change: transform;
                 }
 
+                .cat-variant {
+                    position: absolute;
+                    inset: 0;
+
+                    &[hidden] {
+                        display: none;
+                    }
+                }
+
                 img,
+                .cat-shadow,
                 .cat-eyes {
                     position: absolute;
                     inset: 0;
@@ -313,8 +334,38 @@ div {
                     box-shadow: none;
                 }
 
-                .cat-eyes {
+                .cat-eyes,
+                .cat-shadow {
                     pointer-events: none;
+                }
+
+                img {
+                    -webkit-user-drag: none;
+                }
+
+                // The ring around the avatar that fills while it is held down.
+                .cat-ring {
+                    position: absolute;
+                    inset: -7px;
+                    width: calc(100% + 14px);
+                    height: calc(100% + 14px);
+                    transform: rotate(-90deg);
+                    pointer-events: none;
+                    overflow: visible;
+                }
+
+                .cat-ring-track {
+                    stroke: rgba(127, 127, 127, .18);
+                    opacity: 0;
+                    transition: opacity .2s ease;
+                }
+
+                .cat-ring-progress {
+                    stroke: var(--cat-ring, #04b6f9);
+                }
+
+                &.is-holding .cat-ring-track {
+                    opacity: 1;
                 }
 
                 // Shown only while the cat is dizzy.
