@@ -1,6 +1,7 @@
 // The sidebar cat is alive: pupils follow the pointer, the head sways toward it,
 // the tail swishes on its own, it blinks now and then, circling the pointer around it
-// fast makes it dizzy, stroking it makes it purr, and leaving it alone sends it to sleep.
+// fast makes it dizzy, stroking it makes it purr, leaving it alone sends it to sleep,
+// and its pupils narrow or widen when the page gets brighter or darker.
 (() => {
   const avatar = document.querySelector('.info-avatar');
   const rig = avatar?.querySelector('.cat-rig');
@@ -16,15 +17,33 @@
     x: 0,
     y: 0
   }));
-  // Each eye has a top and a bottom lid that meet a little below the middle. The lid
-  // rects reach 30 units past the eye so their tilted edges never show inside it.
+  // Each eye has a top and a bottom lid that meet a little below the middle. Their edges
+  // arch upward over the eye, and the shapes reach well past it so a slanted edge never shows.
   const LID_SPARE = 30;
   const lids = [...svg.querySelectorAll('.cat-lid[data-edge="top"]')].map(top => {
     const bottom = top.parentNode.querySelector('.cat-lid[data-edge="bottom"]');
     const start = Number(top.dataset.start);
-    const end = Number(bottom.dataset.end);
-    return { top, bottom, start, end, height: end - start };
+    const end = Number(top.dataset.end);
+    return {
+      top,
+      bottom,
+      start,
+      end,
+      height: end - start,
+      cx: Number(top.dataset.cx),
+      reach: Number(top.dataset.reach),
+      arch: Number(top.dataset.arch)
+    };
   });
+
+  // Edge at height y, raised by `arch` over the middle of the eye; filled toward `away`.
+  function lidPath(eye, y, arch, away) {
+    const left = eye.cx - eye.reach;
+    const right = eye.cx + eye.reach;
+    const outLeft = left - LID_SPARE;
+    const outRight = right + LID_SPARE;
+    return `M${outLeft} ${away} H${outRight} V${y.toFixed(2)} H${right} Q${eye.cx} ${(y - arch * 2).toFixed(2)} ${left} ${y.toFixed(2)} H${outLeft} Z`;
+  }
   const shut = [...svg.querySelectorAll('.cat-shut')];
   const hearts = [...svg.querySelectorAll('.cat-hearts path')];
   const zees = [...svg.querySelectorAll('.cat-zzz text')];
@@ -61,7 +80,12 @@
   let pet = 0; // builds up while the pointer strokes the cat
   let petLean = 0;
   let lastPointer = null;
-  let happy = 0; // 0..1, eyes squeezed shut in contentment
+  let happy = 0; // 0..1, eyes half-closed in contentment
+  // Light reflex: steady pupil size follows page brightness; a sudden change overshoots.
+  let light = pageLight();
+  let reflex = 0; // < 0 just got brighter (squeeze), > 0 just got darker (widen)
+  let glare = 0; // brief squint when the page suddenly brightens
+  const iris = { x: 1.12 - 0.34 * light, y: 1.06 - 0.06 * light };
   let visible = true;
   let frame = 0;
   let last = performance.now();
@@ -76,6 +100,30 @@
     const dx = point.x - origin.x;
     const dy = point.y - origin.y;
     return { x: origin.x + dx * cos - dy * sin, y: origin.y + dx * sin + dy * cos };
+  }
+
+  // Relative luminance of the page background, 0 (black) .. 1 (white).
+  function pageLight() {
+    const match = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);
+    if (!match) return 1;
+    const [r, g, b, a = 1] = match.map(Number);
+    if (a === 0) return 1;
+    const channel = value => {
+      const c = value / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+  }
+
+  function checkLight() {
+    const next = pageLight();
+    const change = next - light;
+    if (Math.abs(change) > 0.02) {
+      reflex = clamp(reflex - change * 1.6, -1, 1);
+      if (change > 0.1) glare = Math.min(1, change * 0.9);
+      light = next;
+      start();
+    }
   }
 
   function avatarBox() {
@@ -231,11 +279,13 @@
     const slowBlink = happy > 0.5 && slowPhase < 0.9 ? Math.sin((slowPhase / 0.9) * Math.PI) * happy : 0;
     const lid = Math.max(clamp(sleep * 1.15, 0, 1), slowBlink, dizzy ? 0 : blinkShape(now)) * (1 - startled);
     for (const eye of lids) {
-      const topHeight = eye.height * Math.max(0.6 * lid, 0.48 * happy * (1 - startled));
-      const bottomHeight = eye.height * Math.max(0.4 * lid, 0.16 * happy * (1 - startled));
-      eye.top.setAttribute('height', (LID_SPARE + topHeight).toFixed(2));
-      eye.bottom.setAttribute('y', (eye.end - bottomHeight).toFixed(2));
-      eye.bottom.setAttribute('height', (LID_SPARE + bottomHeight).toFixed(2));
+      const topShut = Math.max(lid, 0.8 * happy * (1 - startled), glare);
+      const bottomShut = Math.max(lid, 0.4 * happy * (1 - startled), glare * 0.5);
+      const topEdge = eye.start + eye.height * 0.6 * topShut;
+      const bottomEdge = eye.end - eye.height * 0.4 * bottomShut;
+      eye.top.setAttribute('d', lidPath(eye, topEdge, eye.arch, eye.start - LID_SPARE));
+      // The lower lid only arches as it rises, so an open eye keeps its round bottom.
+      eye.bottom.setAttribute('d', lidPath(eye, bottomEdge, eye.arch * bottomShut, eye.end + LID_SPARE));
     }
     // Asleep, a thin line marks each closed eye.
     const shutOpacity = clamp((sleep - 0.75) * 4, 0, 1) * (1 - startled) * (1 - happy);
@@ -244,12 +294,20 @@
 
     const look = aim();
     const awake = 1 - sleep;
-    const dilate = 1 + startled * 0.18;
+    // Bright pages narrow the pupils toward a slit; dark pages open them wide.
+    reflex = ease(reflex, 0, 0.022 * dt);
+    glare = ease(glare, 0, 0.04 * dt);
+    const steadyX = 1.12 - 0.34 * light;
+    const steadyY = 1.06 - 0.06 * light;
+    const wantX = clamp(steadyX + reflex * 0.55 + startled * 0.18, 0.32, 1.25);
+    const wantY = clamp(steadyY + reflex * 0.12 + startled * 0.18, 0.85, 1.22);
+    iris.x = ease(iris.x, wantX, 0.12 * dt);
+    iris.y = ease(iris.y, wantY, 0.12 * dt);
     for (const pupil of pupils) {
       const free = (1 - dizzy) * awake * (1 - happy);
       pupil.x = ease(pupil.x, look.x * pupil.maxX * free, 0.25 * dt);
       pupil.y = ease(pupil.y, look.y * pupil.maxY * free, 0.25 * dt);
-      pupil.node.setAttribute('transform', `translate(${(pupil.x + pupil.cx).toFixed(2)} ${(pupil.y + pupil.cy).toFixed(2)}) scale(${dilate.toFixed(3)}) translate(${-pupil.cx} ${-pupil.cy})`);
+      pupil.node.setAttribute('transform', `translate(${(pupil.x + pupil.cx).toFixed(2)} ${(pupil.y + pupil.cy).toFixed(2)}) scale(${iris.x.toFixed(3)} ${iris.y.toFixed(3)}) translate(${-pupil.cx} ${-pupil.cy})`);
       pupil.node.style.opacity = (1 - dizzy).toFixed(3);
     }
 
@@ -333,5 +391,14 @@
     start();
   }).observe(svg);
   reduceMotion.addEventListener?.('change', start);
+  // Theme switches change the page colours; look again once their transitions settle.
+  const watchLight = () => {
+    checkLight();
+    setTimeout(checkLight, 120);
+    setTimeout(checkLight, 500);
+  };
+  new MutationObserver(watchLight).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-moon-theme', 'style'] });
+  new MutationObserver(watchLight).observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', watchLight);
   start();
 })();

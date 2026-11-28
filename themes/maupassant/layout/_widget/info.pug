@@ -1,6 +1,7 @@
 .widget
   .author-info
-    a.info-avatar(href='/about/', aria-label= __('about'))
+    //- Not a link: the cat is for looking at and petting.
+    span.info-avatar(role='img', aria-label='LaySay cat')
       span.cat-face
         span.cat-head
           span.cat-rig
@@ -43,19 +44,18 @@
                   circle(cx='80', cy='126.5', r='17', fill='#000')
                   circle(cx='87.5', cy='120.3', r='3', fill='#fdfdfd')
                 path.cat-spiral(data-cx='77.5', data-cy='127', data-rx='19', data-ry='19', fill='none', stroke='#000', stroke-width='2.6', stroke-linecap='round')
-              //- Lids are tilted per eye: each eye's outer corner sits higher than its inner one.
+              //- Lids slant down toward the outer right, like a cat's squint, and their edges arch.
+              //- The script draws each lid from these numbers (eye centre, reach, arch height).
               g(clip-path='url(#cat-lid-far)')
-                g(transform='rotate(16 31.7 108)')
-                  rect.cat-lid(data-edge='top', data-start='90', x='-8', y='60', width='80', height='30', fill='#000')
-                  rect.cat-lid(data-edge='bottom', data-end='126', x='-8', y='126', width='80', height='30', fill='#000')
+                g(transform='rotate(38 31.7 108)')
+                  path.cat-lid(data-edge='top', data-start='90', data-end='126', data-cx='31.7', data-reach='7', data-arch='2', fill='#000')
+                  path.cat-lid(data-edge='bottom', data-start='90', data-end='126', data-cx='31.7', data-reach='7', data-arch='2', fill='#000')
+                  path.cat-shut(d='M24.7 111.6 Q31.7 107.6 38.7 111.6', fill='none', stroke='#fdfc05', stroke-width='1.3', stroke-linecap='round')
               g(clip-path='url(#cat-lid-near)')
-                g(transform='rotate(-14 77.5 127)')
-                  rect.cat-lid(data-edge='top', data-start='103', x='37', y='73', width='80', height='30', fill='#000')
-                  rect.cat-lid(data-edge='bottom', data-end='151', x='37', y='151', width='80', height='30', fill='#000')
-              g(transform='rotate(16 31.7 108)')
-                path.cat-shut(d='M27.4 111.6 Q31.7 113 36 111.6', fill='none', stroke='#fdfc05', stroke-width='1.4', stroke-linecap='round')
-              g(transform='rotate(-14 77.5 127)')
-                path.cat-shut(d='M61 131.8 Q77.5 135 94 131.8', fill='none', stroke='#fdfc05', stroke-width='2.4', stroke-linecap='round')
+                g(transform='rotate(22 77.5 127)')
+                  path.cat-lid(data-edge='top', data-start='103', data-end='151', data-cx='77.5', data-reach='24', data-arch='6', fill='#000')
+                  path.cat-lid(data-edge='bottom', data-start='103', data-end='151', data-cx='77.5', data-reach='24', data-arch='6', fill='#000')
+                  path.cat-shut(d='M53.5 131.8 Q77.5 119.8 101.5 131.8', fill='none', stroke='#fdfc05', stroke-width='2.2', stroke-linecap='round')
               g.cat-zzz
                 - for (var z = 0; z < 3; z++)
                   text(x='0', y='0', fill='#fff', font-family='Georgia, serif', font-weight='700', font-size='16', text-anchor='middle') z

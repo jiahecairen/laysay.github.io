@@ -267,7 +267,7 @@ div {
             // Room for the avatar shadow inside the scrolling sidebar.
             padding-top: 18px;
 
-            a.info-avatar {
+            .info-avatar {
                 display: inline-block;
                 border-radius: 50%;
                 line-height: 0;
@@ -3369,7 +3369,7 @@ html[data-moon-theme] body .page-navigator > a:focus-visible {
 
 
 @media (prefers-reduced-motion: reduce) {
-    #sidebar .widget .author-info a.info-avatar .cat-face {
+    #sidebar .widget .author-info .info-avatar .cat-face {
         transition: box-shadow .2s ease;
         transform: none !important;
     }
