@@ -288,6 +288,8 @@ div {
                     height: 112px;
                     border-radius: 50%;
                     overflow: hidden;
+                    // The picture's own orange, so tilting the head never reveals white at the rim.
+                    background: #fdac01;
                     // Keeps the circular clip crisp while the content inside rotates.
                     isolation: isolate;
                 }
