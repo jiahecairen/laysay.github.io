@@ -1,7 +1,8 @@
 // The sidebar cat is alive: pupils follow the pointer, the head sways toward it,
 // the tail swishes on its own, it blinks now and then, circling the pointer around it
 // fast makes it dizzy, stroking it makes it purr, leaving it alone sends it to sleep,
-// and its pupils narrow or widen when the page gets brighter or darker.
+// its pupils react when the page gets brighter or darker, and it watches the footer
+// moon fly back up to the logo.
 (() => {
   const avatar = document.querySelector('.info-avatar');
   const rig = avatar?.querySelector('.cat-rig');
@@ -66,7 +67,9 @@
   const tailPose = [{ x: 178, y: 176 }, { x: 174, y: 130 }, { x: 148.5, y: 118 }];
 
   const head = { tilt: 0, shiftX: 0, shiftY: 0 };
-  let target = null;
+  let pointer = null;
+  let moonFlight = null; // where the flying footer moon is, while it flies
+  let moonPassed = false;
   let dizzy = 0; // 0..1, how dizzy the cat is right now
   let dizzyUntil = 0;
   let turns = [];
@@ -85,7 +88,7 @@
   let light = pageLight();
   let reflex = 0; // < 0 just got brighter (squeeze), > 0 just got darker (widen)
   let glare = 0; // brief squint when the page suddenly brightens
-  const iris = { x: 1.12 - 0.34 * light, y: 1.06 - 0.06 * light };
+  const iris = { x: 1 + 0.12 * (1 - light), y: 1 + 0.06 * (1 - light) };
   let visible = true;
   let frame = 0;
   let last = performance.now();
@@ -132,6 +135,7 @@
   }
 
   function aim() {
+    const target = moonFlight || pointer;
     if (!target) return { x: 0, y: 0, tilt: 0 };
     const { box, scale } = avatarBox();
     const dx = target.x - (box.left + (gaze.x + ORIGIN.x) * scale);
@@ -297,8 +301,10 @@
     // Bright pages narrow the pupils toward a slit; dark pages open them wide.
     reflex = ease(reflex, 0, 0.022 * dt);
     glare = ease(glare, 0, 0.04 * dt);
-    const steadyX = 1.12 - 0.34 * light;
-    const steadyY = 1.06 - 0.06 * light;
+    // Steady size is the painted size on a bright page and a little wider on a dark one;
+    // only the brief reflex after a sudden brightening narrows them.
+    const steadyX = 1 + 0.12 * (1 - light);
+    const steadyY = 1 + 0.06 * (1 - light);
     const wantX = clamp(steadyX + reflex * 0.55 + startled * 0.18, 0.32, 1.25);
     const wantY = clamp(steadyY + reflex * 0.12 + startled * 0.18, 0.85, 1.22);
     iris.x = ease(iris.x, wantX, 0.12 * dt);
@@ -371,14 +377,14 @@
   }
 
   window.addEventListener('pointermove', event => {
-    target = { x: event.clientX, y: event.clientY };
+    pointer = { x: event.clientX, y: event.clientY };
     poke(performance.now());
     trackPetting(event.clientX, event.clientY);
     if (!reduceMotion.matches) trackCircling(event.clientX, event.clientY, performance.now());
   }, { passive: true });
   // Relax back to the painted pose when the pointer leaves the page.
   document.documentElement.addEventListener('pointerleave', () => {
-    target = null;
+    pointer = null;
     lastPointer = null;
   });
   for (const type of ['scroll', 'keydown', 'pointerdown', 'wheel', 'touchstart']) {
@@ -391,6 +397,33 @@
     start();
   }).observe(svg);
   reduceMotion.addEventListener?.('change', start);
+  // The footer moon flies home to the logo: the cat perks up, follows it with its eyes,
+  // flicks its tail as it zips past, and looks pleased once it lands.
+  window.addEventListener('moonflight', event => {
+    const { x, y, done } = event.detail;
+    const now = performance.now();
+    lastActive = now;
+    if (done) {
+      moonFlight = null;
+      pet = Math.max(pet, 1.1);
+      start();
+      return;
+    }
+    if (!moonFlight) {
+      moonPassed = false;
+      if (sleep > 0.2) poke(now);
+      startled = Math.max(startled, 0.6);
+    }
+    moonFlight = { x, y };
+    const { box } = avatarBox();
+    const near = Math.hypot(x - (box.left + box.width / 2), y - (box.top + box.height / 2)) < box.width;
+    if (near && !moonPassed) {
+      moonPassed = true;
+      flick.velocity += 120;
+      startled = 1;
+    }
+    start();
+  });
   // Theme switches change the page colours; look again once their transitions settle.
   const watchLight = () => {
     checkLight();

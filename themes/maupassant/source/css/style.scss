@@ -2774,6 +2774,29 @@ html[data-dark='true'] {
     margin: 0 2px;
 }
 
+// The footer moon on its way back up to the logo.
+.moon-flight {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    line-height: 1;
+    pointer-events: none;
+    will-change: transform;
+    filter: drop-shadow(0 0 6px rgba(255, 214, 102, .7));
+}
+
+// The logo moon catches it with a little bounce.
+.moon-toggle.moon-landed {
+    animation: moon-landed .55s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes moon-landed {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.45) rotate(-12deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
 html.dark-mode body {
     background-color: #333;
     color: #ddd;

@@ -129,9 +129,61 @@
     });
   }
 
+  // The footer moon flies back up to the moon in the logo while the page scrolls home.
+  // It arcs past the sidebar cat, and each frame is announced as a `moonflight` event.
+  function flyHome() {
+    const start = footerMoon.getBoundingClientRect();
+    const from = { x: start.left + start.width / 2, y: start.top + start.height / 2 };
+    const ghost = document.createElement('span');
+    ghost.className = 'moon-flight';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.textContent = footerMoon.textContent;
+    ghost.style.fontSize = getComputedStyle(footerMoon).fontSize;
+    document.body.append(ghost);
+    footerMoon.style.visibility = 'hidden';
+
+    const cat = document.querySelector('.info-avatar');
+    const duration = 1400;
+    const began = performance.now();
+    const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+    const announce = detail => window.dispatchEvent(new CustomEvent('moonflight', { detail }));
+
+    function frame(now) {
+      const t = Math.min((now - began) / duration, 1);
+      const home = moonToggle.getBoundingClientRect();
+      const to = { x: home.left + home.width / 2, y: home.top + home.height / 2 };
+      // Bend the path so its middle passes just beside the cat when the cat is on screen.
+      let bend = { x: Math.max(from.x, to.x) + innerWidth * 0.15, y: (from.y + to.y) / 2 };
+      const seat = cat?.getBoundingClientRect();
+      if (seat && seat.width && seat.bottom > 0 && seat.top < innerHeight) {
+        const pass = { x: seat.left - seat.width * 0.35, y: seat.top + seat.height / 2 };
+        bend = { x: 2 * pass.x - (from.x + to.x) / 2, y: 2 * pass.y - (from.y + to.y) / 2 };
+      }
+      bend.x = Math.min(Math.max(bend.x, 20), innerWidth - 20);
+      const k = ease(t);
+      const x = (1 - k) ** 2 * from.x + 2 * (1 - k) * k * bend.x + k * k * to.x;
+      const y = (1 - k) ** 2 * from.y + 2 * (1 - k) * k * bend.y + k * k * to.y;
+      const grow = 1 + Math.sin(Math.PI * t) * 0.9;
+      ghost.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${k * 540}deg) scale(${grow})`;
+      if (t < 1) {
+        announce({ x, y, progress: t });
+        requestAnimationFrame(frame);
+        return;
+      }
+      ghost.remove();
+      footerMoon.style.visibility = '';
+      moonToggle.classList.remove('moon-landed');
+      void moonToggle.offsetWidth;
+      moonToggle.classList.add('moon-landed');
+      announce({ done: true });
+    }
+    requestAnimationFrame(frame);
+  }
+
   if (footerMoon) {
     footerMoon.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      if (!reducedMotion.matches && moonToggle && !document.querySelector('.moon-flight')) flyHome();
     });
   }
 })();
