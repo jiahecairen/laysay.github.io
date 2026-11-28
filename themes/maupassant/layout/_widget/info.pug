@@ -1,6 +1,6 @@
 .widget
   .author-info
-    a.info-avatar(href='/about/', title= __('about'))
+    a.info-avatar(href='/about/', aria-label= __('about'))
       span.cat-face
         span.cat-head
           span.cat-rig
@@ -54,10 +54,8 @@
                   rect.cat-lid(data-edge='bottom', data-end='151', x='37', y='151', width='80', height='30', fill='#000')
               g(transform='rotate(16 31.7 108)')
                 path.cat-shut(d='M27.4 111.6 Q31.7 113 36 111.6', fill='none', stroke='#fdfc05', stroke-width='1.4', stroke-linecap='round')
-                path.cat-happy(d='M27.6 113 Q31.7 108.6 35.8 113', fill='none', stroke='#fdfc05', stroke-width='1.5', stroke-linecap='round')
               g(transform='rotate(-14 77.5 127)')
                 path.cat-shut(d='M61 131.8 Q77.5 135 94 131.8', fill='none', stroke='#fdfc05', stroke-width='2.4', stroke-linecap='round')
-                path.cat-happy(d='M63 134 Q77.5 124 92 134', fill='none', stroke='#fdfc05', stroke-width='2.6', stroke-linecap='round')
               g.cat-zzz
                 - for (var z = 0; z < 3; z++)
                   text(x='0', y='0', fill='#fff', font-family='Georgia, serif', font-weight='700', font-size='16', text-anchor='middle') z

@@ -26,7 +26,6 @@
     return { top, bottom, start, end, height: end - start };
   });
   const shut = [...svg.querySelectorAll('.cat-shut')];
-  const happyEyes = [...svg.querySelectorAll('.cat-happy')];
   const hearts = [...svg.querySelectorAll('.cat-hearts path')];
   const zees = [...svg.querySelectorAll('.cat-zzz text')];
   const spirals = [...svg.querySelectorAll('.cat-spiral')].map(node => ({
@@ -226,31 +225,34 @@
     if (startled < 0.01) startled = 0;
 
     // Eyelids: droop with sleep, snap shut for blinks, stay open while startled.
-    const lid = Math.max(clamp(sleep * 1.15, 0, 1), happy, dizzy ? 0 : blinkShape(now)) * (1 - startled);
+    // Petted, the eyes settle half-closed like a content cat's, with a slow blink now and then.
+    const t = now / 1000;
+    const slowPhase = t % 2.8;
+    const slowBlink = happy > 0.5 && slowPhase < 0.9 ? Math.sin((slowPhase / 0.9) * Math.PI) * happy : 0;
+    const lid = Math.max(clamp(sleep * 1.15, 0, 1), slowBlink, dizzy ? 0 : blinkShape(now)) * (1 - startled);
     for (const eye of lids) {
-      const topHeight = eye.height * 0.6 * lid;
-      const bottomHeight = eye.height * 0.4 * lid;
+      const topHeight = eye.height * Math.max(0.6 * lid, 0.48 * happy * (1 - startled));
+      const bottomHeight = eye.height * Math.max(0.4 * lid, 0.16 * happy * (1 - startled));
       eye.top.setAttribute('height', (LID_SPARE + topHeight).toFixed(2));
       eye.bottom.setAttribute('y', (eye.end - bottomHeight).toFixed(2));
       eye.bottom.setAttribute('height', (LID_SPARE + bottomHeight).toFixed(2));
     }
-    // Asleep the closed eyes curve down; petted they squeeze up into happy arcs.
+    // Asleep, a thin line marks each closed eye.
     const shutOpacity = clamp((sleep - 0.75) * 4, 0, 1) * (1 - startled) * (1 - happy);
     for (const line of shut) line.style.opacity = shutOpacity.toFixed(3);
-    const happyOpacity = clamp((happy - 0.6) * 3, 0, 1) * (1 - startled);
-    for (const line of happyEyes) line.style.opacity = happyOpacity.toFixed(3);
+    const heartOpacity = clamp((happy - 0.6) * 3, 0, 1) * (1 - startled);
 
     const look = aim();
     const awake = 1 - sleep;
     const dilate = 1 + startled * 0.18;
     for (const pupil of pupils) {
-      pupil.x = ease(pupil.x, look.x * pupil.maxX * (1 - dizzy) * awake, 0.25 * dt);
-      pupil.y = ease(pupil.y, look.y * pupil.maxY * (1 - dizzy) * awake, 0.25 * dt);
+      const free = (1 - dizzy) * awake * (1 - happy);
+      pupil.x = ease(pupil.x, look.x * pupil.maxX * free, 0.25 * dt);
+      pupil.y = ease(pupil.y, look.y * pupil.maxY * free, 0.25 * dt);
       pupil.node.setAttribute('transform', `translate(${(pupil.x + pupil.cx).toFixed(2)} ${(pupil.y + pupil.cy).toFixed(2)}) scale(${dilate.toFixed(3)}) translate(${-pupil.cx} ${-pupil.cy})`);
       pupil.node.style.opacity = (1 - dizzy).toFixed(3);
     }
 
-    const t = now / 1000;
     for (const spiral of spirals) {
       spiral.node.style.opacity = dizzy.toFixed(3);
       if (dizzy > 0) spiral.node.setAttribute('d', spiralPath(spiral, t * 9));
@@ -281,7 +283,7 @@
       const x = 8 + index * 16 + Math.sin(cycle * Math.PI * 3 + index) * 3;
       const y = 78 - cycle * 46;
       heart.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(0.8 + cycle * 0.5).toFixed(2)})`);
-      heart.style.opacity = (happyOpacity * Math.sin(cycle * Math.PI)).toFixed(3);
+      heart.style.opacity = (heartOpacity * Math.sin(cycle * Math.PI)).toFixed(3);
     });
 
     const sway = still ? 0 : 1;
