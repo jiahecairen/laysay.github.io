@@ -84,6 +84,12 @@
   let stalkTime = 0;
   let stalk = 0;
   const lunge = { x: 0, y: 0, vx: 0, vy: 0 };
+  // The pounce: after crouching, if the pointer goes still nearby, a paw shoots out of the
+  // circle and lands on it, shoulders leaning out after it.
+  const POUNCE = { windUp: 140, strike: 400, hold: 1150, done: 1550 };
+  let pounce = null; // { start, target } while it plays
+  let pounceReadyAt = 0; // cooldown so it does not pounce again straight away
+  let pounceLayer = null;
   // Reading: one nod when the end of an article comes into view.
   let nodStart = -1;
   // Fast scrolling: eyes go wide and the tail fur stands up.
@@ -152,6 +158,100 @@
   function avatarBox() {
     const box = svg.getBoundingClientRect();
     return { box, scale: box.width / CANVAS };
+  }
+
+  // 0..1: how far the paw is out, plus extra crouch during the wind-up.
+  function pounceShape(now) {
+    if (!pounce) return { reach: 0, windUp: 0, pat: 0 };
+    let t = now - pounce.start;
+    // The pointer got away while the paw was down: pull back early, a little startled.
+    if (t > POUNCE.strike && t < POUNCE.hold && pointer && Math.hypot(pointer.x - pounce.target.x, pointer.y - pounce.target.y) > 30) {
+      pounce.start = now - POUNCE.hold;
+      startled = 1;
+      t = POUNCE.hold;
+    }
+    const backOut = x => 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2;
+    if (t < POUNCE.windUp) return { reach: 0, windUp: t / POUNCE.windUp, pat: 0 };
+    if (t < POUNCE.strike) return { reach: backOut((t - POUNCE.windUp) / (POUNCE.strike - POUNCE.windUp)), windUp: 1, pat: 0 };
+    if (t < POUNCE.hold) {
+      // Two little pats on the captured pointer.
+      const pat = Math.max(0, Math.sin(((t - POUNCE.strike) / (POUNCE.hold - POUNCE.strike)) * Math.PI * 4));
+      return { reach: 1, windUp: 0, pat };
+    }
+    if (t < POUNCE.done) {
+      const back = (t - POUNCE.hold) / (POUNCE.done - POUNCE.hold);
+      return { reach: 1 - back * back * (3 - 2 * back), windUp: 0, pat: 0 };
+    }
+    pounce = null;
+    pounceReadyAt = now + 5000;
+    stalk = 0;
+    stalkTime = 0;
+    flick.velocity += 60;
+    return { reach: 0, windUp: 0, pat: 0 };
+  }
+
+  // The paw and shoulders live in a page-wide layer so they can leave the circle.
+  function drawPounce(shape) {
+    if (!pounce && !pounceLayer) return null;
+    if (!pounceLayer) {
+      pounceLayer = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      pounceLayer.setAttribute('class', 'cat-pounce');
+      pounceLayer.setAttribute('aria-hidden', 'true');
+      pounceLayer.innerHTML = '<g class="cat-pounce-body"><path class="torso" fill="none" stroke="#000" stroke-linecap="round"/><ellipse class="shoulders" fill="#000"/>'
+        + '<path class="arm" fill="none" stroke="#000" stroke-linecap="round"/>'
+        + '<ellipse class="paw" fill="#000"/><circle class="toe" fill="#000"/><circle class="toe" fill="#000"/><circle class="toe" fill="#000"/>'
+        + '<path class="claw" fill="#fff8e6"/><path class="claw" fill="#fff8e6"/><path class="claw" fill="#fff8e6"/></g>';
+      document.body.append(pounceLayer);
+    }
+    const body = pounceLayer.firstChild;
+    if (!pounce || shape.reach <= 0.001) {
+      body.style.opacity = '0';
+      return null;
+    }
+    const circle = rig.parentElement.getBoundingClientRect();
+    const radius = circle.width / 2;
+    const centre = { x: circle.left + radius, y: circle.top + radius };
+    const dx = pounce.target.x - centre.x;
+    const dy = pounce.target.y - centre.y;
+    const distance = Math.hypot(dx, dy) || 1;
+    const u = { x: dx / distance, y: dy / distance };
+    const side = { x: -u.y, y: u.x };
+    const k = shape.reach;
+    const at = (from, along, across = 0) => ({ x: from.x + u.x * along + side.x * across, y: from.y + u.y * along + side.y * across });
+    // Shoulders slide out over the rim, further when the pointer is further away, so the
+    // foreleg stays a believable length; the paw travels from the rim to the pointer.
+    const lean = clamp(distance - radius * 2.6, 0, radius * 1.1);
+    const shoulders = at(centre, (radius * (0.72 + 0.4) + lean) * Math.min(k, 1) + radius * 0.72 * (1 - Math.min(k, 1)));
+    const rim = at(centre, radius * 0.8);
+    const reachTo = at(centre, Math.min(distance, radius * 1.12 + lean + radius * 1.6));
+    const lift = shape.pat * radius * 0.12;
+    const paw = { x: rim.x + (reachTo.x - rim.x) * k, y: rim.y + (reachTo.y - rim.y) * k - lift };
+    const angle = (Math.atan2(u.y, u.x) * 180) / Math.PI;
+    const set = (node, attrs) => { for (const key in attrs) node.setAttribute(key, typeof attrs[key] === 'number' ? attrs[key].toFixed(2) : attrs[key]); };
+    const [torso, shoulderShape, arm, pawShape, ...rest] = body.children;
+    // The torso keeps the leaning body joined to the cat inside the circle.
+    const root = at(centre, radius * 0.82);
+    set(torso, { d: `M${root.x.toFixed(1)} ${root.y.toFixed(1)} L${shoulders.x.toFixed(1)} ${shoulders.y.toFixed(1)}`, 'stroke-width': radius * 0.72 });
+    set(shoulderShape, { cx: shoulders.x, cy: shoulders.y, rx: radius * (0.4 + 0.25 * Math.min(k, 1)), ry: radius * 0.5, transform: `rotate(${angle.toFixed(1)} ${shoulders.x.toFixed(1)} ${shoulders.y.toFixed(1)})` });
+    const start = at(shoulders, radius * 0.2, radius * 0.1);
+    const bow = at({ x: (start.x + paw.x) / 2, y: (start.y + paw.y) / 2 }, 0, -radius * 0.18 * k);
+    set(arm, { d: `M${start.x.toFixed(1)} ${start.y.toFixed(1)} Q${bow.x.toFixed(1)} ${bow.y.toFixed(1)} ${paw.x.toFixed(1)} ${paw.y.toFixed(1)}`, 'stroke-width': radius * 0.34 });
+    set(pawShape, { cx: paw.x, cy: paw.y, rx: radius * 0.26, ry: radius * 0.22, transform: `rotate(${angle.toFixed(1)} ${paw.x.toFixed(1)} ${paw.y.toFixed(1)})` });
+    const toes = rest.slice(0, 3);
+    const claws = rest.slice(3);
+    // Claws come out as the paw lands.
+    const clawOut = clamp((k - 0.75) * 4, 0, 1) * (1 - shape.pat * 0.5);
+    [-1, 0, 1].forEach((offset, index) => {
+      const toe = at(paw, radius * 0.2, offset * radius * 0.14);
+      set(toes[index], { cx: toe.x, cy: toe.y, r: radius * 0.095 });
+      const base = at(toe, radius * 0.07);
+      const tip = at(toe, radius * (0.07 + 0.11 * clawOut), offset * radius * 0.025);
+      const left = at(base, 0, -radius * 0.03);
+      const right = at(base, 0, radius * 0.03);
+      set(claws[index], { d: `M${left.x.toFixed(1)} ${left.y.toFixed(1)} L${tip.x.toFixed(1)} ${tip.y.toFixed(1)} L${right.x.toFixed(1)} ${right.y.toFixed(1)} Z`, opacity: clawOut });
+    });
+    body.style.opacity = clamp(k * 4, 0, 1).toFixed(3);
+    return { x: u.x * radius * 0.16 * k, y: u.y * radius * 0.16 * k, tilt: u.x * 6 * k };
   }
 
   // Where the text caret sits in the search box, on screen.
@@ -358,13 +458,20 @@
     if (fast > 0) startled = Math.max(startled, fast * 0.9);
 
     // Stalking: the pointer creeping slowly a little way off, never on the cat itself.
+    // Once crouched, the cat holds still while the pointer holds still, then pounces.
     let stalking = false;
-    if (pointer && lastMove && now - lastMove < 250 && !rushing && !happy && sleep < 0.2 && !dizzy) {
+    let frozen = false;
+    if (pointer && lastMove && !pounce && !rushing && !happy && sleep < 0.2 && !dizzy) {
       const { box } = avatarBox();
       const away = Math.hypot(pointer.x - (box.left + box.width / 2), pointer.y - (box.top + box.height / 2)) / box.width;
-      stalking = away > 0.65 && away < 3.5 && pointerSpeed > 15 && pointerSpeed < 350;
+      const nearby = away > 0.65 && away < 2.6;
+      stalking = nearby && now - lastMove < 250 && pointerSpeed > 15 && pointerSpeed < 350;
+      frozen = nearby && now - lastMove >= 250 && stalk > 0.5;
+      if (frozen && now - lastMove > 450 && now > pounceReadyAt && !reduceMotion.matches) {
+        pounce = { start: now, target: { ...pointer } };
+      }
     }
-    stalkTime = stalking ? stalkTime + dt * 16.7 : Math.max(0, stalkTime - dt * 33);
+    if (!frozen && !pounce) stalkTime = stalking ? stalkTime + dt * 16.7 : Math.max(0, stalkTime - dt * 33);
     stalk = ease(stalk, clamp((stalkTime - 700) / 600, 0, 1), 0.1 * dt);
     if (stalk < 0.01) stalk = 0;
     lunge.vx += (-lunge.x * 0.2 - lunge.vx * 0.25) * dt;
@@ -382,7 +489,7 @@
 
     // While a search is being typed, it watches the caret instead of the pointer.
     const typing = searchInput && document.activeElement === searchInput ? caretPoint() : null;
-    const pointerLook = aim(typing || pointer);
+    const pointerLook = aim(typing || (pounce && pounce.target) || pointer);
     // Mid-ride it stares straight up at where the page is heading.
     const look = {
       x: pointerLook.x * (1 - rush),
@@ -456,10 +563,14 @@
     head.shiftY = ease(head.shiftY, (look.y * (1 - dizzy) * awake * (1 - rush) + sleep * 2.5 + rush * 4 + stalk * 3.5 + nod * 4) * sway + breath - startled * 2 * (1 - rush), 0.12 * dt);
     const orbitX = dizzy * 1.5 * Math.cos(t * 5.5);
     const orbitY = dizzy * Math.sin(t * 11);
+    // The pounce: the cat inside the circle leans after its paw.
+    const shape = pounceShape(now);
+    const leanOut = drawPounce(shape) || { x: 0, y: 0, tilt: 0 };
+    const windUp = shape.windUp;
     // Crouching flattens it a little, like a cat lowering itself before a pounce.
-    const squashX = 1 + (rush * 0.035 + stalk * 0.025) * sway;
-    const squashY = 1 - (rush * 0.045 + stalk * 0.035) * sway;
-    rig.style.transform = `translate(${(head.shiftX + orbitX + purr + lunge.x * sway).toFixed(2)}px, ${(head.shiftY + orbitY + landing.offset * sway + lunge.y * sway).toFixed(2)}px) rotate(${(head.tilt + wobble).toFixed(2)}deg) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`;
+    const squashX = 1 + (rush * 0.035 + stalk * 0.025 + windUp * 0.03) * sway;
+    const squashY = 1 - (rush * 0.045 + stalk * 0.035 + windUp * 0.05) * sway;
+    rig.style.transform = `translate(${(head.shiftX + orbitX + purr + lunge.x * sway + leanOut.x).toFixed(2)}px, ${(head.shiftY + orbitY + landing.offset * sway + lunge.y * sway + leanOut.y + windUp * 2).toFixed(2)}px) rotate(${(head.tilt + wobble + leanOut.tilt).toFixed(2)}deg) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`;
 
     drawTail(now, dt, still);
     if (visible && !document.hidden) frame = requestAnimationFrame(step);
