@@ -296,7 +296,8 @@ div {
                     overflow: hidden;
                     // Each cat's own background colour; the cut-out cats sit on top of it.
                     background: #fdac01;
-                    transition: background-color .25s ease;
+                    // Fades between the two cats' colours while the view pans across.
+                    transition: background-color .7s ease;
 
                     &[data-cat="white"] {
                         background: #04b6f9;

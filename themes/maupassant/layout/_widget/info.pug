@@ -31,6 +31,8 @@
 
 mixin catArt(c, first)
   span.cat-variant(data-cat=c.name, hidden=!first)
+    //- Each cat carries its own shadow, so it slides along with the cat during a swap.
+    canvas.cat-shadow(width='240', height='240', aria-hidden='true')
     img.nofancybox(src=url_for(c.img), width='120', height='120', alt=c.label, decoding='async', draggable='false')
     svg.cat-eyes(viewBox='-24 -48 240 240', aria-hidden='true', focusable='false', data-bg=c.bg, data-ring=c.ring, data-shadow=c.shadow, data-gaze=c.gaze, data-stars=c.stars, data-zzz=c.zzz, data-hearts=c.hearts, data-tail-base=c.tail.base, data-tail-pose=c.tail.pose, data-tail-width=c.tail.width)
       defs
@@ -88,7 +90,6 @@ mixin catArt(c, first)
           circle.cat-ring-progress(cx='50', cy='50', r='47', fill='none', stroke-width='3', stroke-linecap='round', pathLength='100', stroke-dasharray='100', stroke-dashoffset='100')
         span.cat-head(data-cat='black')
           span.cat-rig
-            canvas.cat-shadow(width='240', height='240', aria-hidden='true')
             each c, index in cats
               +catArt(c, index === 0)
       //- Show the cat chosen last time before the first paint.

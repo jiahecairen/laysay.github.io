@@ -11,8 +11,7 @@
   const avatar = document.querySelector('.info-avatar');
   const headEl = avatar?.querySelector('.cat-head');
   const rig = avatar?.querySelector('.cat-rig');
-  const shadowCanvas = avatar?.querySelector('.cat-shadow');
-  if (!rig || !headEl || !shadowCanvas) return;
+  if (!rig || !headEl) return;
 
   const searchInput = document.querySelector('#bilingual-search input');
   const measure = document.createElement('canvas').getContext('2d');
@@ -38,9 +37,12 @@
     const [starX, starY, starRX, starRY] = numbers(data.stars);
     const [zzzX, zzzY] = numbers(data.zzz);
     const [heartX, heartY] = numbers(data.hearts);
+    const shadowCanvas = variant.querySelector('.cat-shadow');
     cat = {
       name: variant.dataset.cat,
+      variant,
       img: variant.querySelector('img'),
+      shadowContext: shadowCanvas.getContext('2d'),
       svg,
       pupils: [...svg.querySelectorAll('.cat-pupil')].map(node => ({
         node,
@@ -100,9 +102,9 @@
   // light) is shaded by how far it is from the cat along the light, fading to nothing,
   // which is the flat long shadow of the original artwork.
   const SHADOW_RES = CANVAS / 2;
-  const SHADOW_REACH = 56; // in half-resolution pixels: about 112 canvas pixels long
-  const DEFAULT_LIGHT = Math.PI / 4; // as painted: light from the top left, shadow down-right
-  const shadowContext = shadowCanvas.getContext('2d');
+  const SHADOW_REACH = 34; // in half-resolution pixels: about 68 canvas pixels long
+  // A high light from the top left: the shadow drops steeply down and to the right.
+  const DEFAULT_LIGHT = (62 * Math.PI) / 180;
   const work = document.createElement('canvas');
   work.width = work.height = SHADOW_RES;
   const workContext = work.getContext('2d');
@@ -157,9 +159,9 @@
       }
     }
     workContext.putImageData(shadowPixels, 0, 0);
-    shadowContext.clearRect(0, 0, CANVAS, CANVAS);
-    shadowContext.imageSmoothingEnabled = true;
-    shadowContext.drawImage(work, 0, 0, CANVAS, CANVAS);
+    cat.shadowContext.clearRect(0, 0, CANVAS, CANVAS);
+    cat.shadowContext.imageSmoothingEnabled = true;
+    cat.shadowContext.drawImage(work, 0, 0, CANVAS, CANVAS);
     // The tail's own short shadow points the same way.
     for (const copy of cat.tailShadows) {
       copy.node.setAttribute('transform', `translate(${(ux * copy.step).toFixed(2)} ${(uy * copy.step).toFixed(2)})`);
@@ -175,9 +177,9 @@
     const circle = headEl.getBoundingClientRect();
     if (!moon.width || !circle.width) return DEFAULT_LIGHT;
     const toward = Math.atan2(circle.top + circle.height / 2 - (moon.top + moon.height / 2), circle.left + circle.width / 2 - (moon.left + moon.width / 2));
-    // The moon hangs high in the sky, so it only nudges the painted 45° shadow toward its side
+    // The moon hangs high in the sky, so it only nudges the steep shadow toward its side
     // instead of laying the shadow flat along the page.
-    return DEFAULT_LIGHT + angleGap(DEFAULT_LIGHT, toward) * 0.35;
+    return DEFAULT_LIGHT + angleGap(DEFAULT_LIGHT, toward) * 0.15;
   }
 
   const angleGap = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
@@ -421,34 +423,38 @@
     }
   }
 
-  // Swap to the other cat with a little spin of the circle, and remember the choice.
+  // Swap to the other cat like a camera panning across: the current cat slides out of the
+  // circle, the other slides in, and the background colour fades between them.
+  let panning = false;
   function swapCat() {
+    if (panning) return;
     const next = cat.name === 'black' ? 'white' : 'black';
     try {
       localStorage.setItem('laysay-cat', next);
     } catch {
       // Private windows may refuse storage; the swap still works for this visit.
     }
-    const show = () => {
-      headEl.querySelectorAll('.cat-variant').forEach(variant => {
-        variant.hidden = variant.dataset.cat !== next;
-      });
-      headEl.dataset.cat = next;
-      bindCat();
-      startled = 0.6;
-      lastActive = performance.now();
-    };
-    if (reduceMotion.matches || !headEl.animate) {
-      show();
+    const outgoing = cat.variant;
+    const incoming = headEl.querySelector(`.cat-variant[data-cat="${next}"]`);
+    // Black to white pans right (the white cat waits to the right); back again pans left.
+    const way = next === 'white' ? -1 : 1;
+    incoming.hidden = false;
+    headEl.dataset.cat = next;
+    bindCat();
+    startled = 0.5;
+    lastActive = performance.now();
+    if (reduceMotion.matches || !incoming.animate) {
+      outgoing.hidden = true;
       return;
     }
-    headEl.animate([
-      { transform: 'scale(1) rotate(0)' },
-      { transform: 'scale(.82) rotate(-12deg)', offset: 0.4 },
-      { transform: 'scale(1.06) rotate(4deg)', offset: 0.75 },
-      { transform: 'scale(1) rotate(0)' }
-    ], { duration: 520, easing: 'ease-in-out' });
-    setTimeout(show, 210);
+    panning = true;
+    const timing = { duration: 720, easing: 'cubic-bezier(.65, 0, .35, 1)' };
+    outgoing.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${way * 100}%)` }], timing);
+    const arrive = incoming.animate([{ transform: `translateX(${-way * 100}%)` }, { transform: 'translateX(0)' }], timing);
+    arrive.onfinish = arrive.oncancel = () => {
+      outgoing.hidden = true;
+      panning = false;
+    };
   }
 
   function step(now) {
