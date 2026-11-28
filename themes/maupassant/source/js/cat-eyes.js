@@ -1,8 +1,8 @@
 // The sidebar cat is alive: pupils follow the pointer, the head sways toward it,
 // the tail swishes on its own, it blinks now and then, circling the pointer around it
 // fast makes it dizzy, stroking it makes it purr, leaving it alone sends it to sleep,
-// its pupils react when the page gets brighter or darker, and it watches the footer
-// moon fly back up to the logo.
+// its pupils react when the page gets brighter or darker, and it hangs on tight when the
+// footer moon sends the page whooshing back to the top.
 (() => {
   const avatar = document.querySelector('.info-avatar');
   const rig = avatar?.querySelector('.cat-rig');
@@ -68,8 +68,11 @@
 
   const head = { tilt: 0, shiftX: 0, shiftY: 0 };
   let pointer = null;
-  let moonFlight = null; // where the flying footer moon is, while it flies
-  let moonPassed = false;
+  // Riding the page back to the top: 0 calm .. 1 holding on for dear life.
+  let rush = 0;
+  let rushing = false;
+  let rushStarted = 0;
+  const landing = { offset: 0, velocity: 0 }; // springy bump when the ride stops
   let dizzy = 0; // 0..1, how dizzy the cat is right now
   let dizzyUntil = 0;
   let turns = [];
@@ -135,7 +138,7 @@
   }
 
   function aim() {
-    const target = moonFlight || pointer;
+    const target = pointer;
     if (!target) return { x: 0, y: 0, tilt: 0 };
     const { box, scale } = avatarBox();
     const dx = target.x - (box.left + (gaze.x + ORIGIN.x) * scale);
@@ -240,7 +243,9 @@
     flick.angle += flick.velocity * 0.016 * dt;
     const limp = (1 - dizzy * 0.7) * (1 - sleep * 0.9);
     const content = 1 + happy * 0.6; // a petted cat swishes a little wider, still slowly
-    const sway = (6 * Math.sin(t * 0.55) + 3 * Math.sin(t * 1.25 + 1.1) + flick.angle * 0.35) * limp * content + dizzy * 10;
+    // While the page shoots upward the tail streams down behind the cat and flutters.
+    const streamed = rush * (22 + 3 * Math.sin(t * 18));
+    const sway = (6 * Math.sin(t * 0.55) + 3 * Math.sin(t * 1.25 + 1.1) + flick.angle * 0.35) * limp * content * (1 - rush) + dizzy * 10 + streamed;
     const curl = (11 * Math.sin(t * 0.8 + 0.4) + 5 * Math.sin(t * 1.5 + 2) + flick.angle * 0.6) * limp * content;
     return { sway, curl };
   }
@@ -296,7 +301,25 @@
     for (const line of shut) line.style.opacity = shutOpacity.toFixed(3);
     const heartOpacity = clamp((happy - 0.6) * 3, 0, 1) * (1 - startled);
 
-    const look = aim();
+    // The ride: hold on while the page scrolls up, then a bump and a dizzy moment at the top.
+    if (rushing && (window.scrollY <= 2 || now - rushStarted > 4000)) {
+      rushing = false;
+      landing.velocity -= 9;
+      dizzyUntil = Math.max(dizzyUntil, now + 1800);
+    }
+    rush = ease(rush, rushing ? 1 : 0, (rushing ? 0.2 : 0.1) * dt);
+    if (rush < 0.01) rush = 0;
+    landing.velocity += (-landing.offset * 0.18 - landing.velocity * 0.16) * dt;
+    landing.offset += landing.velocity * 0.6 * dt;
+    if (rushing) startled = Math.max(startled, 0.9);
+
+    const pointerLook = aim();
+    // Mid-ride it stares straight up at where the page is heading.
+    const look = {
+      x: pointerLook.x * (1 - rush),
+      y: pointerLook.y * (1 - rush) - rush,
+      tilt: pointerLook.tilt * (1 - rush)
+    };
     const awake = 1 - sleep;
     // Bright pages narrow the pupils toward a slit; dark pages open them wide.
     reflex = ease(reflex, 0, 0.022 * dt);
@@ -360,10 +383,13 @@
     const attentive = (1 - dizzy) * awake * (1 - happy);
     head.tilt = ease(head.tilt, (look.tilt * 5 * attentive + sleep * 4) * sway + lean, 0.08 * dt);
     head.shiftX = ease(head.shiftX, look.x * 1.5 * sway * attentive, 0.08 * dt);
-    head.shiftY = ease(head.shiftY, (look.y * (1 - dizzy) * awake + sleep * 2.5) * sway + breath - startled * 2, 0.08 * dt);
+    // The upward rush presses the head down, like a lift starting fast.
+    head.shiftY = ease(head.shiftY, (look.y * (1 - dizzy) * awake * (1 - rush) + sleep * 2.5 + rush * 4) * sway + breath - startled * 2 * (1 - rush), 0.08 * dt);
     const orbitX = dizzy * 1.5 * Math.cos(t * 5.5);
     const orbitY = dizzy * Math.sin(t * 11);
-    rig.style.transform = `translate(${(head.shiftX + orbitX + purr).toFixed(2)}px, ${(head.shiftY + orbitY).toFixed(2)}px) rotate(${(head.tilt + wobble).toFixed(2)}deg)`;
+    const squashX = 1 + rush * 0.035 * sway;
+    const squashY = 1 - rush * 0.045 * sway;
+    rig.style.transform = `translate(${(head.shiftX + orbitX + purr).toFixed(2)}px, ${(head.shiftY + orbitY + landing.offset * sway).toFixed(2)}px) rotate(${(head.tilt + wobble).toFixed(2)}deg) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`;
 
     drawTail(now, dt, still);
     if (visible && !document.hidden) frame = requestAnimationFrame(step);
@@ -397,31 +423,14 @@
     start();
   }).observe(svg);
   reduceMotion.addEventListener?.('change', start);
-  // The footer moon flies home to the logo: the cat perks up, follows it with its eyes,
-  // flicks its tail as it zips past, and looks pleased once it lands.
-  window.addEventListener('moonflight', event => {
-    const { x, y, done } = event.detail;
+  // The footer moon sends the page back to the top; the cat goes along for the ride.
+  window.addEventListener('backtotop', () => {
+    if (reduceMotion.matches || window.scrollY <= 2) return;
     const now = performance.now();
+    if (sleep > 0.2) poke(now);
     lastActive = now;
-    if (done) {
-      moonFlight = null;
-      pet = Math.max(pet, 1.1);
-      start();
-      return;
-    }
-    if (!moonFlight) {
-      moonPassed = false;
-      if (sleep > 0.2) poke(now);
-      startled = Math.max(startled, 0.6);
-    }
-    moonFlight = { x, y };
-    const { box } = avatarBox();
-    const near = Math.hypot(x - (box.left + box.width / 2), y - (box.top + box.height / 2)) < box.width;
-    if (near && !moonPassed) {
-      moonPassed = true;
-      flick.velocity += 120;
-      startled = 1;
-    }
+    rushing = true;
+    rushStarted = now;
     start();
   });
   // Theme switches change the page colours; look again once their transitions settle.
