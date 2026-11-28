@@ -81,6 +81,8 @@ hexo.extend.generator.register('bilingual_search', function (locals) {
     const primaryChinese = post.primary_language === 'zh-CN';
     return {
       path: post.path,
+      tags: post.tags.map(tag => tag.name),
+      categories: post.categories.map(category => category.name),
       en: { title: postTitle(post), text: preview(primaryChinese ? parts.zh || parts.en : parts.en, Infinity) },
       zh: { title: post.title_zh || post.title, text: preview(parts.zh || parts.en, Infinity) }
     };
