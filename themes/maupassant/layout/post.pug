@@ -1,0 +1,60 @@
+extends base
+
+block title
+  title(data-title-zh=(page.title_zh || page.title) + ' | ' + config.title)= site_post_title_text(page) + ' | ' + config.title
+
+block content
+  .post.article-page
+    h1.post-title!= site_post_title(page)
+    .article-meta-row
+      .post-meta= page.date.format(config.date_format)
+        if page.categories.length > 0
+          span= ' | '
+          span.category
+            for category in page.categories.toArray()
+              a(href=url_for(category.path))!= bilingual_text(...site_terms(category.name))
+        if theme.busuanzi == true
+          script(src='https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js', async)
+          span#busuanzi_container_page_pv= ' | '
+            span#busuanzi_value_page_pv
+            span= ' ' + __('Hits')
+        if theme.wordcount == true
+          include _partial/wordcount.pug
+      include _partial/text-size.pug
+    if theme.disqus.enable == true
+      a.disqus-comment-count(data-disqus-identifier=page.path, href=url_for(page.path) + '#disqus_thread')
+    if theme.changyan
+      a.ds-thread-count(href=url_for(page.path) + '#SOHUCS')
+        span#changyan_count_unit(style='font-size: 15px; color: #6E7173;') 0
+        span= ' ' + __('Comment')
+      script(src='https://assets.changyan.sohu.com/upload/plugins/plugins.count.js', async)
+    if theme.valine.enable == true
+      a.disqus-comment-count(href=url_for(page.path) + '#vcomment')
+        span.valine-comment-count(data-xid=url_for(page.path))
+        span= ' ' + __('Comment')
+    if theme.waline.enable == true
+      a.disqus-comment-count(href=url_for(page.path) + '#waline')
+        span.waline-comment-count(id=url_for(page.path))
+        span= ' ' + __('Comment')
+    if page.toc
+      .clear
+        #toc.toc-article
+          .toc-title!= site_label('contents')
+          != toc(page.primary_language === 'zh-CN' ? site_parts(page.content).zh : page.content, {list_number: theme.toc_number})
+    .post-content
+      include _partial/bilingual-content.pug
+    if theme.donate.enable == true && page.donate != false
+      include _widget/donate.pug
+
+    if theme.post_copyright.enable == true && page.copyright != false
+      include _widget/copyright.pug
+
+    if theme.shareto == true
+      script(type='text/javascript', src=url_for(theme.js) + '/share.js' + '?v=' + theme.version, async)
+      a.article-share-link(data-url=page.permalink, data-id=page._id, data-qrcode=qrcode(page.permalink))= __('shareto')
+
+    include _partial/tag.pug
+    include _partial/post_nav.pug
+
+    if page.comments
+      include _partial/comments.pug

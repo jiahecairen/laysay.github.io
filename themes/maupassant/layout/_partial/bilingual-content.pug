@@ -1,0 +1,15 @@
+- const articleParts = site_parts(page.content)
+if page.primary_language === 'zh-CN' && articleParts.zh
+  div(lang='zh-CN')!= articleParts.zh
+  details.site-english-version
+    summary English version
+    div(lang='en')!= articleParts.en
+  != articleParts.tail
+else if articleParts.zh
+  div(lang='en' data-site-lang='en')!= articleParts.en
+  details.site-chinese-version
+    summary Chinese version
+    div(lang='zh-CN')!= articleParts.zh
+  != articleParts.tail
+else
+  != articleParts.en

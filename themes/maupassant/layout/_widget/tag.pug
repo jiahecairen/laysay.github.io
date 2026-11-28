@@ -1,0 +1,7 @@
+.widget
+  .widget-title
+    i.fa.fa-star-o
+    = ' '
+    != site_label('tags')
+  .tagcloud
+    != tagcloud({min_font: 15, max_font: 15, amount: 100, orderby: 'count', transform: name => bilingual_text(...site_terms(name))})

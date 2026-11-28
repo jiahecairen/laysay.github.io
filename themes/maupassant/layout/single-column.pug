@@ -1,0 +1,10 @@
+extends base-without-sidebar
+block title
+  title(data-title-zh=(page.title_zh || page.title) + ' | ' + config.title)= page.title + ' | ' + config.title
+block content
+  .post
+    h1.post-title!= bilingual_text(page.title, page.title_zh)
+    .post-content
+      include _partial/bilingual-content.pug
+  if page.comments
+    include _partial/comments.pug

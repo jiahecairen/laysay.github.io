@@ -1,0 +1,80 @@
+const { escapeHTML, stripHTML, unescapeHTML } = require('hexo-util');
+
+const names = {
+  Cookbook: ['Cookbook', '菜谱'],
+  Diray: ['Diary', '日记'],
+  Thinks: ['Thinks', '随想'],
+  隐秘的角落: ['Hidden Corner', '隐秘的角落'],
+  '烤羊排 菜谱 烤箱': ['Lamb chops, recipes, oven', '烤羊排 菜谱 烤箱'],
+  辣子鸡: ['Chili Chicken', '辣子鸡'],
+  川菜: ['Sichuan Cooking', '川菜'],
+  writing: ['Writing', '写作'],
+  随笔: ['Essays', '随笔'],
+  情感: ['Feelings', '情感'],
+  action: ['Action', '行动'],
+  preparation: ['Preparation', '准备'],
+  energy: ['Energy', '精力'],
+  sleeping: ['Sleep', '睡眠'],
+  公务员: ['Civil Service', '公务员'],
+  永生: ['Living Forever', '永生'],
+  画画: ['Drawing', '画画'],
+  音乐: ['Music', '音乐'],
+  分享: ['Sharing', '分享'],
+  吐槽: ['Rants', '吐槽'],
+  Perfectist: ['Perfectionism', '完美主义']
+};
+
+function bilingual(english, chinese) {
+  const en = escapeHTML(String(english ?? ''));
+  if (!chinese || english === chinese) return en;
+  return `<span lang="en" data-site-lang="en">${en}</span><span lang="zh-CN" data-site-lang="zh-CN">${escapeHTML(String(chinese))}</span>`;
+}
+
+function splitArticle(content) {
+  const html = content || '';
+  const english = /<details>\s*<summary>English version<\/summary>([\s\S]*?)<\/details>(\s*(?:<!--[\s\S]*?-->\s*)*)$/i.exec(html);
+  if (english) return { en: english[1], zh: html.slice(0, english.index), tail: english[2] };
+  const translation = /<details>\s*<summary>Chinese version<\/summary>([\s\S]*?)<\/details>(\s*(?:<!--[\s\S]*?-->\s*)*)$/i.exec(html);
+  return translation
+    ? { en: html.slice(0, translation.index), zh: translation[1], tail: translation[2] }
+    : { en: html, zh: null };
+}
+
+function preview(html, length) {
+  const text = unescapeHTML(stripHTML(html.replace(/<\/(?:p|li|h[1-6])>|<br\s*\/?>/gi, ' ')))
+    .replace(/\s+/g, ' ').trim();
+  return text.length > length ? text.slice(0, length) + '…' : text;
+}
+
+hexo.extend.helper.register('bilingual_text', bilingual);
+hexo.extend.helper.register('site_terms', name => Object.hasOwn(names, name) ? names[name] : [name, name]);
+hexo.extend.helper.register('site_label', function (key, ...args) {
+  return bilingual(hexo.theme.i18n.__('en')(key, ...args), hexo.theme.i18n.__('zh-CN')(key, ...args));
+});
+hexo.extend.helper.register('site_zh_label', (key, ...args) => hexo.theme.i18n.__('zh-CN')(key, ...args));
+hexo.extend.helper.register('site_parts', splitArticle);
+function postTitle(post, language = 'en') {
+  return post.primary_language === 'zh-CN' || language === 'zh-CN' ? post.title_zh || post.title : post.title;
+}
+hexo.extend.helper.register('site_post_title_text', postTitle);
+hexo.extend.helper.register('site_post_title', post => post.primary_language === 'zh-CN'
+  ? escapeHTML(String(postTitle(post))) : bilingual(post.title, post.title_zh));
+hexo.extend.helper.register('site_preview', function (post, length) {
+  const parts = splitArticle(post.content);
+  if (post.primary_language === 'zh-CN' && parts.zh) return escapeHTML(preview(parts.zh, length));
+  const english = post.description || post.excerpt || parts.en;
+  return bilingual(preview(english, length), parts.zh && preview(parts.zh, length));
+});
+
+hexo.extend.generator.register('bilingual_search', function (locals) {
+  const posts = locals.posts.toArray().filter(post => !post.hidden).map(post => {
+    const parts = splitArticle(post.content);
+    const primaryChinese = post.primary_language === 'zh-CN';
+    return {
+      path: post.path,
+      en: { title: postTitle(post), text: preview(primaryChinese ? parts.zh || parts.en : parts.en, Infinity) },
+      zh: { title: post.title_zh || post.title, text: preview(parts.zh || parts.en, Infinity) }
+    };
+  });
+  return { path: 'search-bilingual.json', data: JSON.stringify(posts) };
+});

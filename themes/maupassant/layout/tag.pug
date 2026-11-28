@@ -1,0 +1,7 @@
+extends page
+
+append content
+  ul
+    each tag in site.tags.filter(tag => tag.length).toArray()
+      li
+        a(href=url_for(tag.path))!= bilingual_text(...site_terms(tag.name))

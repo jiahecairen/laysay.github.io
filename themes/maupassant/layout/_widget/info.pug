@@ -1,0 +1,8 @@
+.widget
+  .author-info
+    a.info-avatar(href='/about/', title= __('about'))
+      img.nofancybox(src=url_for(theme.info.avatar), width="96", height="96", alt="LaySay cat", decoding="async")
+    p!= bilingual_text(theme.info.discription, '成为更好的人。')
+    - for (var i in theme.info.outlinkitem)
+      a.info-icon(href=theme.info.outlinkitem[i].outlink, title=theme.info.outlinkitem[i].message, target='_blank', style='margin-inline:5px')  
+        i.fa(class='fa-' + theme.info.outlinkitem[i].name + '-square', style='margin-inline:5px')

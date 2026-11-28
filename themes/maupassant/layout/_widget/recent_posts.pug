@@ -1,0 +1,9 @@
+.widget
+  .widget-title
+    i.fa.fa-file-o
+    = ' '
+    != site_label('recent')
+  ul.post-list
+    each recentPost in site.posts.sort('date', 'desc').limit(10).toArray()
+      li.post-list-item
+        a.post-list-link(href=url_for(recentPost.path))!= site_post_title(recentPost)

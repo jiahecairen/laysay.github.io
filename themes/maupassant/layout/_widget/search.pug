@@ -1,0 +1,5 @@
+.widget
+  form#bilingual-search.search-form(role='search', data-index=url_for('search-bilingual.json'))
+    i.fa.fa-search.search-icon(aria-hidden='true')
+    input(type='search', name='q', placeholder='Search', data-placeholder-zh='搜索', autocomplete='off', aria-label='Search / 搜索')
+  #bilingual-search-results(aria-live='polite')

@@ -1,0 +1,10 @@
+{
+  "new": {"emoji":"🌑","name":"Obsidian Night","nameZh":"玄夜","dark":true,"background":"#101622","surface":"#1c2537","text":"#dce3f0","muted":"#a3b0c8","link":"#b9c5ff","heading":"#f0f2ff","border":"#53617c","accent":"#bdc9ff"},
+  "waxing-crescent": {"emoji":"🌒","name":"Ember Dawn","nameZh":"微曦","dark":true,"background":"#22242e","surface":"#35323c","text":"#ede2d6","muted":"#c5b4ac","link":"#e8bf9b","heading":"#ffe0bd","border":"#786878","accent":"#efc49d"},
+  "first-quarter": {"emoji":"🌓","name":"Blue Hour","nameZh":"蓝调","dark":true,"background":"#253749","surface":"#32495d","text":"#e4edf3","muted":"#b3c7d8","link":"#b3dfec","heading":"#e7f6ff","border":"#738da1","accent":"#b4e3ed"},
+  "waxing-gibbous": {"emoji":"🌔","name":"Amber Evening","nameZh":"琥珀暮色","dark":true,"background":"#514239","surface":"#635044","text":"#fff1db","muted":"#e0cabb","link":"#ffe0ac","heading":"#fff4dc","border":"#b49a7e","accent":"#ffdfa2"},
+  "full": {"emoji":"🌕","name":"Moonlit Ivory","nameZh":"月白","dark":false,"background":"#f8f3e5","surface":"#eee5ce","text":"#3c3931","muted":"#6e6658","link":"#745d22","heading":"#403713","border":"#a89b7d","accent":"#7c6020"},
+  "waning-gibbous": {"emoji":"🌖","name":"Silver Mist","nameZh":"银雾","dark":false,"background":"#dce4ed","surface":"#cbd6e4","text":"#2e3d50","muted":"#4b596a","link":"#365c86","heading":"#273b57","border":"#8292a7","accent":"#355981"},
+  "last-quarter": {"emoji":"🌗","name":"Violet Twilight","nameZh":"紫暮","dark":true,"background":"#302a3d","surface":"#40344c","text":"#eee0d6","muted":"#c9b6c9","link":"#dfbfd3","heading":"#f4d5c2","border":"#92799b","accent":"#f0bd96"},
+  "waning-crescent": {"emoji":"🌘","name":"Pine Shadows","nameZh":"松影","dark":true,"background":"#172e2a","surface":"#233f37","text":"#e0ece4","muted":"#abbdaf","link":"#c1ddb6","heading":"#e6efce","border":"#6d8e80","accent":"#c3ddaa"}
+}

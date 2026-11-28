@@ -1,0 +1,6 @@
+.widget
+  .widget-title
+    i.fa.fa-folder-o
+    = ' '
+    != site_label('categories')
+  != list_categories({show_count: theme.show_category_count, transform: name => bilingual_text(...site_terms(name))})

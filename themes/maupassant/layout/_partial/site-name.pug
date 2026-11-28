@@ -1,0 +1,11 @@
+.site-name
+  h1.hidden= current_title
+  - const titleParts = config.title.split('🌓')
+  a.site-title-link(href=url_for('.'), aria-label=config.title)= titleParts[0].toUpperCase()
+  if titleParts.length > 1
+    button#darkToggle.moon-toggle(type='button', title='Click for day/night · Hold 3s to select this moon theme / 点击切换日夜，长按3秒选择当前月相配色', aria-label='Dark mode', aria-pressed='false') 🌔
+    a.site-title-link(href=url_for('.'), aria-label=config.title)= titleParts.slice(1).join('🌓').toUpperCase()
+  p.description!= bilingual_text(config.subtitle_en, config.subtitle)
+
+
+  span#moon-theme-status.visually-hidden(role="status", aria-live="polite")
