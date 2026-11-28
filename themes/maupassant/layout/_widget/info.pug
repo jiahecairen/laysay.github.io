@@ -4,44 +4,66 @@
       span.cat-face
         span.cat-head
           span.cat-rig
-            //- The painted tail is removed from this copy; the live tail below replaces it.
-            img.nofancybox(src=url_for('img/avatar-cat-tailless.png'), width="96", height="96", alt="LaySay cat", decoding="async")
-            //- Live tail and eyes drawn over the picture, in the avatar's 192px pixel grid.
-            svg.cat-eyes(viewBox='0 0 192 192', aria-hidden='true', focusable='false')
+            //- The painted tail and its shadow are removed from this copy, and the canvas is
+            //- widened so the cat has room in the circle; the live tail below replaces it.
+            img.nofancybox(src=url_for('img/avatar-cat-live.png'), width="120", height="120", alt="LaySay cat", decoding="async")
+            //- Live parts drawn over the picture. Coordinates are the original 192px artwork's,
+            //- which sits at (24, 48) inside the 240px canvas, hence the shifted viewBox.
+            svg.cat-eyes(viewBox='-24 -48 240 240', aria-hidden='true', focusable='false')
               defs
                 clipPath#cat-eye-far
                   ellipse(cx='31.7', cy='108', rx='4.8', ry='15.2')
                 clipPath#cat-eye-near
                   circle(cx='77.5', cy='127', r='21.8')
-                //- Lids reach a little past the painted yellow rim so a closed eye is fully dark.
+                //- Lids reach past the painted yellow rim so a closed eye is fully dark.
                 clipPath#cat-lid-far
-                  ellipse(cx='31.7', cy='108', rx='5.8', ry='16.4')
+                  ellipse(cx='31.7', cy='108', rx='7', ry='18')
                 clipPath#cat-lid-near
-                  circle(cx='77.5', cy='127', r='23.2')
-              path.cat-tail(d='M157 198 C178 176 174 130 148.5 118', fill='none', stroke='#000', stroke-width='11.5', stroke-linecap='round')
+                  circle(cx='77.5', cy='127', r='24')
+                filter#cat-soft(x='-20%', y='-20%', width='140%', height='140%')
+                  feGaussianBlur(stdDeviation='1.3')
+              //- The tail's long shadow: copies of the tail pushed down and right, like the head's.
+              g.cat-tail-shadow(filter='url(#cat-soft)')
+                g(opacity='.11')
+                  - for (var i = 1; i <= 13; i++)
+                    use(href='#cat-tail-path', transform='translate(' + i + ' ' + i + ')')
+                g(opacity='.11')
+                  - for (var i = 1; i <= 5; i++)
+                    use(href='#cat-tail-path', transform='translate(' + i + ' ' + i + ')')
+              path#cat-tail-path.cat-tail(d='M157 198 C178 176 174 130 148.5 118', fill='none', stroke='#000', stroke-width='11.5', stroke-linecap='round')
               ellipse(cx='31.7', cy='108', rx='4.8', ry='15.2', fill='#fdfc05')
               g(clip-path='url(#cat-eye-far)')
-                g.cat-pupil(data-eye='far', data-max-x='2', data-max-y='4', data-cx='31.7', data-cy='108')
+                g.cat-pupil(data-max-x='2', data-max-y='4', data-cx='31.7', data-cy='108')
                   ellipse(cx='31.7', cy='108', rx='3.6', ry='13.4', fill='#000')
                   circle(cx='32.4', cy='103', r='1.5', fill='#fdfdfd')
                 path.cat-spiral(data-cx='31.7', data-cy='108', data-rx='4.4', data-ry='14', fill='none', stroke='#000', stroke-width='1.3', stroke-linecap='round')
               circle(cx='77.5', cy='127', r='21.8', fill='#fdfc05')
               g(clip-path='url(#cat-eye-near)')
-                g.cat-pupil(data-eye='near', data-max-x='6', data-max-y='6', data-cx='80', data-cy='126.5')
+                g.cat-pupil(data-max-x='6', data-max-y='6', data-cx='80', data-cy='126.5')
                   circle(cx='80', cy='126.5', r='17', fill='#000')
                   circle(cx='87.5', cy='120.3', r='3', fill='#fdfdfd')
                 path.cat-spiral(data-cx='77.5', data-cy='127', data-rx='19', data-ry='19', fill='none', stroke='#000', stroke-width='2.6', stroke-linecap='round')
+              //- Lids are tilted per eye: each eye's outer corner sits higher than its inner one.
               g(clip-path='url(#cat-lid-far)')
-                rect.cat-lid(data-edge='top', x='24', y='91.6', width='16', height='0', fill='#000')
-                rect.cat-lid(data-edge='bottom', x='24', y='124.4', width='16', height='0', fill='#000', data-bottom='124.4')
+                g(transform='rotate(16 31.7 108)')
+                  rect.cat-lid(data-edge='top', data-start='90', x='-8', y='60', width='80', height='30', fill='#000')
+                  rect.cat-lid(data-edge='bottom', data-end='126', x='-8', y='126', width='80', height='30', fill='#000')
               g(clip-path='url(#cat-lid-near)')
-                rect.cat-lid(data-edge='top', x='52', y='103.8', width='52', height='0', fill='#000')
-                rect.cat-lid(data-edge='bottom', x='52', y='150.2', width='52', height='0', fill='#000', data-bottom='150.2')
-              path.cat-shut(d='M27.6 110.2 Q31.7 114 35.8 110.2', fill='none', stroke='#fdfc05', stroke-width='1.4', stroke-linecap='round')
-              path.cat-shut(d='M62 127 Q77.5 135 93 127', fill='none', stroke='#fdfc05', stroke-width='2.4', stroke-linecap='round')
+                g(transform='rotate(-14 77.5 127)')
+                  rect.cat-lid(data-edge='top', data-start='103', x='37', y='73', width='80', height='30', fill='#000')
+                  rect.cat-lid(data-edge='bottom', data-end='151', x='37', y='151', width='80', height='30', fill='#000')
+              g(transform='rotate(16 31.7 108)')
+                path.cat-shut(d='M27.6 110.4 Q31.7 114.4 35.8 110.4', fill='none', stroke='#fdfc05', stroke-width='1.4', stroke-linecap='round')
+                path.cat-happy(d='M27.6 113 Q31.7 108.6 35.8 113', fill='none', stroke='#fdfc05', stroke-width='1.5', stroke-linecap='round')
+              g(transform='rotate(-14 77.5 127)')
+                path.cat-shut(d='M63 129 Q77.5 137 92 129', fill='none', stroke='#fdfc05', stroke-width='2.4', stroke-linecap='round')
+                path.cat-happy(d='M63 134 Q77.5 124 92 134', fill='none', stroke='#fdfc05', stroke-width='2.6', stroke-linecap='round')
               g.cat-zzz
                 - for (var z = 0; z < 3; z++)
                   text(x='0', y='0', fill='#fff', font-family='Georgia, serif', font-weight='700', font-size='16', text-anchor='middle') z
+              g.cat-hearts
+                - for (var h = 0; h < 2; h++)
+                  path(d='M0 3.2 C-5.5 -0.6 -4.6 -5.6 -1.6 -5.6 C-0.6 -5.6 0 -4.8 0 -4 C0 -4.8 0.6 -5.6 1.6 -5.6 C4.6 -5.6 5.5 -0.6 0 3.2 Z', fill='#ff5d7d')
               g.cat-stars
                 - for (var star = 0; star < 3; star++)
                   path(d='M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z', fill='#fdfc05')

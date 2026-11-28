@@ -1,6 +1,6 @@
 // The sidebar cat is alive: pupils follow the pointer, the head sways toward it,
 // the tail swishes on its own, it blinks now and then, circling the pointer around it
-// fast makes it dizzy, and leaving it alone for a while sends it to sleep.
+// fast makes it dizzy, stroking it makes it purr, and leaving it alone sends it to sleep.
 (() => {
   const avatar = document.querySelector('.info-avatar');
   const rig = avatar?.querySelector('.cat-rig');
@@ -16,14 +16,18 @@
     x: 0,
     y: 0
   }));
-  // Each eye has a top and a bottom lid that meet a little below the middle.
+  // Each eye has a top and a bottom lid that meet a little below the middle. The lid
+  // rects reach 30 units past the eye so their tilted edges never show inside it.
+  const LID_SPARE = 30;
   const lids = [...svg.querySelectorAll('.cat-lid[data-edge="top"]')].map(top => {
     const bottom = top.parentNode.querySelector('.cat-lid[data-edge="bottom"]');
-    const start = Number(top.getAttribute('y'));
-    const end = Number(bottom.dataset.bottom);
+    const start = Number(top.dataset.start);
+    const end = Number(bottom.dataset.end);
     return { top, bottom, start, end, height: end - start };
   });
   const shut = [...svg.querySelectorAll('.cat-shut')];
+  const happyEyes = [...svg.querySelectorAll('.cat-happy')];
+  const hearts = [...svg.querySelectorAll('.cat-hearts path')];
   const zees = [...svg.querySelectorAll('.cat-zzz text')];
   const spirals = [...svg.querySelectorAll('.cat-spiral')].map(node => ({
     node,
@@ -36,7 +40,9 @@
   const tail = svg.querySelector('.cat-tail');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Geometry in the avatar's 192px grid.
+  // Geometry in the original 192px artwork, which sits at (24, 48) in the 240px canvas.
+  const CANVAS = 240;
+  const ORIGIN = { x: 24, y: 48 };
   const gaze = { x: 62, y: 120 }; // between the eyes
   const tailBase = { x: 157, y: 198 };
   const tailPose = [{ x: 178, y: 176 }, { x: 174, y: 130 }, { x: 148.5, y: 118 }];
@@ -53,6 +59,10 @@
   let startled = 0; // brief wide-eyed jolt when woken
   let blinkAt = performance.now() + 1500;
   let blinkQueue = [];
+  let pet = 0; // builds up while the pointer strokes the cat
+  let petLean = 0;
+  let lastPointer = null;
+  let happy = 0; // 0..1, eyes squeezed shut in contentment
   let visible = true;
   let frame = 0;
   let last = performance.now();
@@ -71,14 +81,14 @@
 
   function avatarBox() {
     const box = svg.getBoundingClientRect();
-    return { box, scale: box.width / 192 };
+    return { box, scale: box.width / CANVAS };
   }
 
   function aim() {
     if (!target) return { x: 0, y: 0, tilt: 0 };
     const { box, scale } = avatarBox();
-    const dx = target.x - (box.left + gaze.x * scale);
-    const dy = target.y - (box.top + gaze.y * scale);
+    const dx = target.x - (box.left + (gaze.x + ORIGIN.x) * scale);
+    const dy = target.y - (box.top + (gaze.y + ORIGIN.y) * scale);
     const distance = Math.hypot(dx, dy) || 1;
     // Full look once the pointer is about two avatars away; gentler when it is close.
     const reach = Math.min(distance / (box.width * 2), 1);
@@ -90,10 +100,13 @@
     const { box } = avatarBox();
     const cx = box.left + box.width / 2;
     const cy = box.top + box.height / 2;
-    if (Math.hypot(x - cx, y - cy) > Math.max(box.width * 4, 360)) {
+    const distance = Math.hypot(x - cx, y - cy);
+    if (distance > Math.max(box.width * 4, 360)) {
       turns = [];
       return;
     }
+    // Stroking on top of the cat is petting, not circling.
+    if (distance < box.width * 0.6) return;
     const angle = Math.atan2(y - cy, x - cx);
     const previous = turns[turns.length - 1];
     let total = angle;
@@ -132,6 +145,19 @@
     }
   }
 
+  // Moving the pointer across the cat strokes it; the faster the stroke, the more it likes it.
+  function trackPetting(x, y) {
+    const { box } = avatarBox();
+    const over = Math.hypot(x - (box.left + box.width / 2), y - (box.top + box.height / 2)) < box.width * 0.48;
+    if (over && lastPointer) {
+      const dx = x - lastPointer.x;
+      const dy = y - lastPointer.y;
+      pet = Math.min(pet + Math.min(Math.hypot(dx, dy) / 90, 0.12), 1.6);
+      petLean = clamp(petLean + dx / 25, -1, 1);
+    }
+    lastPointer = { x, y };
+  }
+
   // 0 open .. 1 shut, for a quick blink that started at `since`.
   function blinkShape(now) {
     if (now >= blinkAt && !blinkQueue.length) {
@@ -155,14 +181,16 @@
   function tailAngles(now, dt) {
     const t = now / 1000;
     if (now > flick.next) {
-      flick.velocity += (Math.random() < 0.5 ? -1 : 1) * (60 + Math.random() * 70);
-      flick.next = now + 1800 + Math.random() * 4200;
+      flick.velocity += (Math.random() < 0.5 ? -1 : 1) * (35 + Math.random() * 40);
+      flick.next = now + 3500 + Math.random() * 5000;
     }
-    flick.velocity += (-flick.angle * 0.9 - flick.velocity * 0.12) * dt;
+    // A soft, slow spring so a flick eases out instead of snapping back.
+    flick.velocity += (-flick.angle * 0.25 - flick.velocity * 0.07) * dt;
     flick.angle += flick.velocity * 0.016 * dt;
     const limp = (1 - dizzy * 0.7) * (1 - sleep * 0.9);
-    const sway = (6 * Math.sin(t * 1.3) + 3.5 * Math.sin(t * 2.9 + 1.1) + flick.angle * 0.35) * limp + dizzy * 10;
-    const curl = (12 * Math.sin(t * 2.1 + 0.4) + 6 * Math.sin(t * 3.7 + 2) + flick.angle * 0.6) * limp;
+    const content = 1 + happy * 0.6; // a petted cat swishes a little wider, still slowly
+    const sway = (6 * Math.sin(t * 0.55) + 3 * Math.sin(t * 1.25 + 1.1) + flick.angle * 0.35) * limp * content + dizzy * 10;
+    const curl = (11 * Math.sin(t * 0.8 + 0.4) + 5 * Math.sin(t * 1.5 + 2) + flick.angle * 0.6) * limp * content;
     return { sway, curl };
   }
 
@@ -186,6 +214,10 @@
     if (Math.abs(dizzy - wantDizzy) < 0.01) dizzy = wantDizzy;
 
     if (dizzy > 0) lastActive = now;
+    pet = ease(pet, 0, 0.025 * dt);
+    petLean = ease(petLean, 0, 0.03 * dt);
+    happy = ease(happy, dizzy ? 0 : clamp((pet - 0.3) * 1.6, 0, 1), 0.12 * dt);
+    if (happy < 0.01) happy = 0;
     const wantSleep = now - lastActive > SLEEP_AFTER ? 1 : 0;
     // Drift off slowly; wake up at once.
     sleep = wantSleep ? ease(sleep, 1, 0.012 * dt) : ease(sleep, 0, 0.35 * dt);
@@ -194,16 +226,19 @@
     if (startled < 0.01) startled = 0;
 
     // Eyelids: droop with sleep, snap shut for blinks, stay open while startled.
-    const lid = Math.max(clamp(sleep * 1.15, 0, 1), dizzy ? 0 : blinkShape(now)) * (1 - startled);
+    const lid = Math.max(clamp(sleep * 1.15, 0, 1), happy, dizzy ? 0 : blinkShape(now)) * (1 - startled);
     for (const eye of lids) {
       const topHeight = eye.height * 0.6 * lid;
       const bottomHeight = eye.height * 0.4 * lid;
-      eye.top.setAttribute('height', topHeight.toFixed(2));
+      eye.top.setAttribute('height', (LID_SPARE + topHeight).toFixed(2));
       eye.bottom.setAttribute('y', (eye.end - bottomHeight).toFixed(2));
-      eye.bottom.setAttribute('height', bottomHeight.toFixed(2));
+      eye.bottom.setAttribute('height', (LID_SPARE + bottomHeight).toFixed(2));
     }
-    const shutOpacity = clamp((sleep - 0.75) * 4, 0, 1) * (1 - startled);
+    // Asleep the closed eyes curve down; petted they squeeze up into happy arcs.
+    const shutOpacity = clamp((sleep - 0.75) * 4, 0, 1) * (1 - startled) * (1 - happy);
     for (const line of shut) line.style.opacity = shutOpacity.toFixed(3);
+    const happyOpacity = clamp((happy - 0.6) * 3, 0, 1) * (1 - startled);
+    for (const line of happyEyes) line.style.opacity = happyOpacity.toFixed(3);
 
     const look = aim();
     const awake = 1 - sleep;
@@ -240,16 +275,29 @@
       zee.style.opacity = (clamp((sleep - 0.8) * 5, 0, 1) * Math.sin(cycle * Math.PI) * 0.95).toFixed(3);
     });
 
+    // Little hearts rise while it is being petted.
+    hearts.forEach((heart, index) => {
+      const cycle = ((t / 1.8 + index / hearts.length) % 1);
+      const x = 8 + index * 16 + Math.sin(cycle * Math.PI * 3 + index) * 3;
+      const y = 78 - cycle * 46;
+      heart.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(0.8 + cycle * 0.5).toFixed(2)})`);
+      heart.style.opacity = (happyOpacity * Math.sin(cycle * Math.PI)).toFixed(3);
+    });
+
     const sway = still ? 0 : 1;
     const wobble = dizzy * 7 * Math.sin(t * 5.5);
+    // Petted, it leans into the hand and purrs with a tiny shiver.
+    const purr = still ? 0 : happy * 0.3 * Math.sin(t * 75);
+    const lean = petLean * 5 * happy * sway;
     // Asleep, the head sinks a little and rises with slow breaths.
     const breath = still ? 0 : sleep * 0.6 * Math.sin(t * 1.6);
-    head.tilt = ease(head.tilt, (look.tilt * 5 * (1 - dizzy) * awake + sleep * 4) * sway, 0.08 * dt);
-    head.shiftX = ease(head.shiftX, look.x * 1.5 * sway * (1 - dizzy) * awake, 0.08 * dt);
+    const attentive = (1 - dizzy) * awake * (1 - happy);
+    head.tilt = ease(head.tilt, (look.tilt * 5 * attentive + sleep * 4) * sway + lean, 0.08 * dt);
+    head.shiftX = ease(head.shiftX, look.x * 1.5 * sway * attentive, 0.08 * dt);
     head.shiftY = ease(head.shiftY, (look.y * (1 - dizzy) * awake + sleep * 2.5) * sway + breath - startled * 2, 0.08 * dt);
     const orbitX = dizzy * 1.5 * Math.cos(t * 5.5);
     const orbitY = dizzy * Math.sin(t * 11);
-    rig.style.transform = `translate(${(head.shiftX + orbitX).toFixed(2)}px, ${(head.shiftY + orbitY).toFixed(2)}px) rotate(${(head.tilt + wobble).toFixed(2)}deg)`;
+    rig.style.transform = `translate(${(head.shiftX + orbitX + purr).toFixed(2)}px, ${(head.shiftY + orbitY).toFixed(2)}px) rotate(${(head.tilt + wobble).toFixed(2)}deg)`;
 
     drawTail(now, dt, still);
     if (visible && !document.hidden) frame = requestAnimationFrame(step);
@@ -265,10 +313,14 @@
   window.addEventListener('pointermove', event => {
     target = { x: event.clientX, y: event.clientY };
     poke(performance.now());
+    trackPetting(event.clientX, event.clientY);
     if (!reduceMotion.matches) trackCircling(event.clientX, event.clientY, performance.now());
   }, { passive: true });
   // Relax back to the painted pose when the pointer leaves the page.
-  document.documentElement.addEventListener('pointerleave', () => { target = null; });
+  document.documentElement.addEventListener('pointerleave', () => {
+    target = null;
+    lastPointer = null;
+  });
   for (const type of ['scroll', 'keydown', 'pointerdown', 'wheel', 'touchstart']) {
     window.addEventListener(type, () => poke(performance.now()), { passive: true });
   }
