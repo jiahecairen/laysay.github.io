@@ -31,6 +31,8 @@
                 g(opacity='.11')
                   - for (var i = 1; i <= 5; i++)
                     use(href='#cat-tail-path', transform='translate(' + i + ' ' + i + ')')
+              //- Bristles drawn behind the tail; they show when a fast scroll makes the fur stand up.
+              path.cat-tail-fur(d='M157 198 C178 176 174 130 148.5 118', fill='none', stroke='#000', stroke-width='11.5', stroke-dasharray='1.2 1.5 0.8 2.1 1.6 1.2 1 1.8', opacity='0')
               path#cat-tail-path.cat-tail(d='M157 198 C178 176 174 130 148.5 118', fill='none', stroke='#000', stroke-width='11.5', stroke-linecap='round')
               ellipse(cx='31.7', cy='108', rx='4.8', ry='15.2', fill='#fdfc05')
               g(clip-path='url(#cat-eye-far)')

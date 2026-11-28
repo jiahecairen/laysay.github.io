@@ -2,7 +2,9 @@
 // the tail swishes on its own, it blinks now and then, circling the pointer around it
 // fast makes it dizzy, stroking it makes it purr, leaving it alone sends it to sleep,
 // its pupils react when the page gets brighter or darker, and it hangs on tight when the
-// footer moon sends the page whooshing back to the top.
+// footer moon sends the page whooshing back to the top. It also crouches to pounce when
+// the pointer wiggles slowly nearby, watches the caret while you type a search, nods when
+// you finish reading an article, and puffs up its tail when the page scrolls very fast.
 (() => {
   const avatar = document.querySelector('.info-avatar');
   const rig = avatar?.querySelector('.cat-rig');
@@ -57,6 +59,9 @@
   }));
   const stars = [...svg.querySelectorAll('.cat-stars path')];
   const tail = svg.querySelector('.cat-tail');
+  const fur = svg.querySelector('.cat-tail-fur');
+  const searchInput = document.querySelector('#bilingual-search input');
+  const measure = document.createElement('canvas').getContext('2d');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Geometry in the original 192px artwork, which sits at (24, 48) in the 240px canvas.
@@ -73,6 +78,18 @@
   let rushing = false;
   let rushStarted = 0;
   const landing = { offset: 0, velocity: 0 }; // springy bump when the ride stops
+  // Stalking: a slow wiggle nearby makes it crouch; a sudden dash makes it pounce.
+  let pointerSpeed = 0;
+  let lastMove = null;
+  let stalkTime = 0;
+  let stalk = 0;
+  const lunge = { x: 0, y: 0, vx: 0, vy: 0 };
+  // Reading: one nod when the end of an article comes into view.
+  let nodStart = -1;
+  // Fast scrolling: eyes go wide and the tail fur stands up.
+  let scrollSpeed = 0;
+  let lastScroll = { y: window.scrollY, time: performance.now() };
+  let puff = 0;
   let dizzy = 0; // 0..1, how dizzy the cat is right now
   let dizzyUntil = 0;
   let turns = [];
@@ -137,8 +154,18 @@
     return { box, scale: box.width / CANVAS };
   }
 
-  function aim() {
-    const target = pointer;
+  // Where the text caret sits in the search box, on screen.
+  function caretPoint() {
+    const rect = searchInput.getBoundingClientRect();
+    if (!rect.width) return null;
+    const style = getComputedStyle(searchInput);
+    measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const before = searchInput.value.slice(0, searchInput.selectionStart ?? searchInput.value.length);
+    const x = rect.left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth) + measure.measureText(before).width - searchInput.scrollLeft;
+    return { x: Math.min(x, rect.right - 8), y: rect.top + rect.height / 2 };
+  }
+
+  function aim(target) {
     if (!target) return { x: 0, y: 0, tilt: 0 };
     const { box, scale } = avatarBox();
     const dx = target.x - (box.left + (gaze.x + ORIGIN.x) * scale);
@@ -241,12 +268,14 @@
     // A soft, slow spring so a flick eases out instead of snapping back.
     flick.velocity += (-flick.angle * 0.25 - flick.velocity * 0.07) * dt;
     flick.angle += flick.velocity * 0.016 * dt;
-    const limp = (1 - dizzy * 0.7) * (1 - sleep * 0.9);
+    const limp = (1 - dizzy * 0.7) * (1 - sleep * 0.9) * (1 - stalk * 0.85);
     const content = 1 + happy * 0.6; // a petted cat swishes a little wider, still slowly
     // While the page shoots upward the tail streams down behind the cat and flutters.
     const streamed = rush * (22 + 3 * Math.sin(t * 18));
     const sway = (6 * Math.sin(t * 0.55) + 3 * Math.sin(t * 1.25 + 1.1) + flick.angle * 0.35) * limp * content * (1 - rush) + dizzy * 10 + streamed;
-    const curl = (11 * Math.sin(t * 0.8 + 0.4) + 5 * Math.sin(t * 1.5 + 2) + flick.angle * 0.6) * limp * content;
+    // Crouched to pounce, only the tip twitches, quick and uneven.
+    const twitch = stalk * (7 * Math.sin(t * 13) + 4 * Math.sin(t * 23 + 1));
+    const curl = (11 * Math.sin(t * 0.8 + 0.4) + 5 * Math.sin(t * 1.5 + 2) + flick.angle * 0.6) * limp * content + twitch;
     return { sway, curl };
   }
 
@@ -257,7 +286,15 @@
     const [a, b, c] = tailPose.map(point => rotate(point, tailBase, sway * 0.6));
     const bend = rotate(b, a, curl * 0.4);
     const tip = rotate(rotate(c, a, curl * 0.4), bend, curl);
-    tail.setAttribute('d', `M${tailBase.x} ${tailBase.y} C${a.x.toFixed(2)} ${a.y.toFixed(2)} ${bend.x.toFixed(2)} ${bend.y.toFixed(2)} ${tip.x.toFixed(2)} ${tip.y.toFixed(2)}`);
+    const d = `M${tailBase.x} ${tailBase.y} C${a.x.toFixed(2)} ${a.y.toFixed(2)} ${bend.x.toFixed(2)} ${bend.y.toFixed(2)} ${tip.x.toFixed(2)} ${tip.y.toFixed(2)}`;
+    tail.setAttribute('d', d);
+    // A puffed tail is thicker, with bristles standing out all along it.
+    tail.setAttribute('stroke-width', (11.5 + puff * 4).toFixed(2));
+    if (fur) {
+      fur.setAttribute('d', d);
+      fur.setAttribute('stroke-width', (11.5 + puff * 13).toFixed(2));
+      fur.setAttribute('opacity', puff.toFixed(3));
+    }
   }
 
   function step(now) {
@@ -286,7 +323,8 @@
     const t = now / 1000;
     const slowPhase = t % 2.8;
     const slowBlink = happy > 0.5 && slowPhase < 0.9 ? Math.sin((slowPhase / 0.9) * Math.PI) * happy : 0;
-    const lid = Math.max(clamp(sleep * 1.15, 0, 1), slowBlink, dizzy ? 0 : blinkShape(now)) * (1 - startled);
+    const nodLid = nodStart >= 0 ? Math.sin(Math.PI * clamp((now - nodStart) / 900, 0, 1)) * 0.5 : 0;
+    const lid = Math.max(clamp(sleep * 1.15, 0, 1), slowBlink, nodLid, dizzy ? 0 : blinkShape(now)) * (1 - startled);
     for (const eye of lids) {
       const topShut = Math.max(lid, 0.8 * happy * (1 - startled), glare);
       const bottomShut = Math.max(lid, 0.4 * happy * (1 - startled), glare * 0.5);
@@ -312,7 +350,39 @@
     landing.offset += landing.velocity * 0.6 * dt;
     if (rushing) startled = Math.max(startled, 0.9);
 
-    const pointerLook = aim();
+    // Fast scrolling: wide eyes and a puffed tail that settles slowly afterwards.
+    scrollSpeed = ease(scrollSpeed, 0, 0.12 * dt);
+    const fast = rushing ? 0 : clamp((scrollSpeed - 2500) / 3000, 0, 1);
+    puff = fast > puff ? ease(puff, fast, 0.3 * dt) : ease(puff, 0, 0.015 * dt);
+    if (puff < 0.01) puff = 0;
+    if (fast > 0) startled = Math.max(startled, fast * 0.9);
+
+    // Stalking: the pointer creeping slowly a little way off, never on the cat itself.
+    let stalking = false;
+    if (pointer && lastMove && now - lastMove < 250 && !rushing && !happy && sleep < 0.2 && !dizzy) {
+      const { box } = avatarBox();
+      const away = Math.hypot(pointer.x - (box.left + box.width / 2), pointer.y - (box.top + box.height / 2)) / box.width;
+      stalking = away > 0.65 && away < 3.5 && pointerSpeed > 15 && pointerSpeed < 350;
+    }
+    stalkTime = stalking ? stalkTime + dt * 16.7 : Math.max(0, stalkTime - dt * 33);
+    stalk = ease(stalk, clamp((stalkTime - 700) / 600, 0, 1), 0.1 * dt);
+    if (stalk < 0.01) stalk = 0;
+    lunge.vx += (-lunge.x * 0.2 - lunge.vx * 0.25) * dt;
+    lunge.vy += (-lunge.y * 0.2 - lunge.vy * 0.25) * dt;
+    lunge.x += lunge.vx * dt;
+    lunge.y += lunge.vy * dt;
+
+    // Reading done: one slow nod, eyes softening at the bottom of it.
+    let nod = 0;
+    if (nodStart >= 0) {
+      const progress = (now - nodStart) / 900;
+      if (progress < 1) nod = Math.sin(Math.PI * progress);
+      else nodStart = -1;
+    }
+
+    // While a search is being typed, it watches the caret instead of the pointer.
+    const typing = searchInput && document.activeElement === searchInput ? caretPoint() : null;
+    const pointerLook = aim(typing || pointer);
     // Mid-ride it stares straight up at where the page is heading.
     const look = {
       x: pointerLook.x * (1 - rush),
@@ -327,8 +397,8 @@
     // only the brief reflex after a sudden brightening narrows them.
     const steadyX = 1 + 0.12 * (1 - light);
     const steadyY = 1 + 0.06 * (1 - light);
-    const wantX = clamp(steadyX + reflex * 0.55 + startled * 0.18, 0.32, 1.25);
-    const wantY = clamp(steadyY + reflex * 0.12 + startled * 0.18, 0.85, 1.22);
+    const wantX = clamp(steadyX + reflex * 0.55 + startled * 0.18 + stalk * 0.1, 0.32, 1.25);
+    const wantY = clamp(steadyY + reflex * 0.12 + startled * 0.18 + stalk * 0.1, 0.85, 1.22);
     iris.x = ease(iris.x, wantX, 0.12 * dt);
     iris.y = ease(iris.y, wantY, 0.12 * dt);
     for (const pupil of pupils) {
@@ -380,15 +450,16 @@
     // Asleep, the head sinks a little and rises with slow breaths.
     const breath = still ? 0 : sleep * 0.6 * Math.sin(t * 1.6);
     const attentive = (1 - dizzy) * awake * (1 - happy);
-    head.tilt = ease(head.tilt, (look.tilt * 5 * attentive + sleep * 4) * sway + lean, 0.08 * dt);
+    head.tilt = ease(head.tilt, (look.tilt * 5 * attentive + sleep * 4 - nod * 5) * sway + lean, 0.08 * dt);
     head.shiftX = ease(head.shiftX, look.x * 1.5 * sway * attentive, 0.08 * dt);
     // The upward rush presses the head down, like a lift starting fast.
-    head.shiftY = ease(head.shiftY, (look.y * (1 - dizzy) * awake * (1 - rush) + sleep * 2.5 + rush * 4) * sway + breath - startled * 2 * (1 - rush), 0.08 * dt);
+    head.shiftY = ease(head.shiftY, (look.y * (1 - dizzy) * awake * (1 - rush) + sleep * 2.5 + rush * 4 + stalk * 3.5 + nod * 4) * sway + breath - startled * 2 * (1 - rush), 0.12 * dt);
     const orbitX = dizzy * 1.5 * Math.cos(t * 5.5);
     const orbitY = dizzy * Math.sin(t * 11);
-    const squashX = 1 + rush * 0.035 * sway;
-    const squashY = 1 - rush * 0.045 * sway;
-    rig.style.transform = `translate(${(head.shiftX + orbitX + purr).toFixed(2)}px, ${(head.shiftY + orbitY + landing.offset * sway).toFixed(2)}px) rotate(${(head.tilt + wobble).toFixed(2)}deg) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`;
+    // Crouching flattens it a little, like a cat lowering itself before a pounce.
+    const squashX = 1 + (rush * 0.035 + stalk * 0.025) * sway;
+    const squashY = 1 - (rush * 0.045 + stalk * 0.035) * sway;
+    rig.style.transform = `translate(${(head.shiftX + orbitX + purr + lunge.x * sway).toFixed(2)}px, ${(head.shiftY + orbitY + landing.offset * sway + lunge.y * sway).toFixed(2)}px) rotate(${(head.tilt + wobble).toFixed(2)}deg) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`;
 
     drawTail(now, dt, still);
     if (visible && !document.hidden) frame = requestAnimationFrame(step);
@@ -402,6 +473,25 @@
   }
 
   window.addEventListener('pointermove', event => {
+    const now = performance.now();
+    if (lastMove && pointer) {
+      const speed = (Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) / Math.max(now - lastMove, 8)) * 1000;
+      pointerSpeed = pointerSpeed * 0.8 + speed * 0.2;
+      // A sudden dash while it is crouched: pounce toward the pointer.
+      if (stalk > 0.6 && speed > 1500 && !reduceMotion.matches) {
+        const { box } = avatarBox();
+        const dx = event.clientX - (box.left + box.width / 2);
+        const dy = event.clientY - (box.top + box.height / 2);
+        const distance = Math.hypot(dx, dy) || 1;
+        lunge.vx += (dx / distance) * 3.2;
+        lunge.vy += (dy / distance) * 3.2 - 1;
+        flick.velocity += 90;
+        startled = 1;
+        stalk = 0;
+        stalkTime = 0;
+      }
+    }
+    lastMove = now;
     pointer = { x: event.clientX, y: event.clientY };
     poke(performance.now());
     trackPetting(event.clientX, event.clientY);
@@ -416,6 +506,42 @@
     window.addEventListener(type, () => poke(performance.now()), { passive: true });
   }
   document.addEventListener('visibilitychange', start);
+  window.addEventListener('scroll', () => {
+    const now = performance.now();
+    const elapsed = Math.max(now - lastScroll.time, 8);
+    const speed = (Math.abs(window.scrollY - lastScroll.y) / elapsed) * 1000;
+    // Ignore the first event after a long pause; its distance is not a speed.
+    if (elapsed < 200) scrollSpeed = Math.max(scrollSpeed * 0.7, speed);
+    lastScroll = { y: window.scrollY, time: now };
+    start();
+  }, { passive: true });
+  // Typing in the search box wakes it up and keeps it watching.
+  if (searchInput) {
+    for (const type of ['focus', 'input', 'keyup', 'click']) {
+      searchInput.addEventListener(type, () => {
+        poke(performance.now());
+        start();
+      });
+    }
+  }
+  // One nod when you reach the end of an article, after actually scrolling through it.
+  const article = document.querySelector('.article-page > .post-content');
+  if (article && 'IntersectionObserver' in window) {
+    const end = document.createElement('div');
+    end.className = 'cat-read-end';
+    end.setAttribute('aria-hidden', 'true');
+    end.style.height = '1px';
+    article.after(end);
+    const reader = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting || rushing || window.scrollY < window.innerHeight * 0.4) return;
+      reader.disconnect();
+      if (reduceMotion.matches) return;
+      nodStart = performance.now();
+      poke(nodStart);
+      start();
+    });
+    reader.observe(end);
+  }
   // Only animate while the cat is on screen.
   new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
