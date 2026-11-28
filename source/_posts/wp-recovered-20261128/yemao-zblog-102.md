@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 102
 recovery_source_url: "http://sqc.im/post/102.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 **一、微表情与人的沟通**

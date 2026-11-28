@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 70
 recovery_source_url: "http://sqc.im/post/70.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 在北京选址实在是一个麻烦事，每个做转让的店家都会想方设法向你推销他们的店，但是如果店真的有价值、能盈利，他们为什么会转让呢？

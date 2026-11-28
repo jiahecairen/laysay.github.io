@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 85
 recovery_source_url: "http://sqc.im/post/85.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 人类的表情千变万化，读不懂别人的表情会在一些特定的时机给我们造成不必要的损失。那么，哪些面部的肌肉能告诉我们别人表现出了厌恶跟蔑视呢？先拿一张没有表情的照片来做对比。

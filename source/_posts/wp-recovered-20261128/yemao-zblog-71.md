@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 71
 recovery_source_url: "http://sqc.im/post/71.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 如果你在与店家磋商，那么首先不要相信任何转让的理由，因为天底下没有免费的午餐，哪会有一个店赚钱却有人打算把他转出去的？如果有，那一定是个天价，能让转店者满意到愿意放弃一个赚钱机器的天价；如果是让我相信的理由，那个理由一定是因为太赔钱了或者前景不好。

@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 112
 recovery_source_url: "http://sqc.im/post/112.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 后会无期里，其实江河就是电台里四猫换一狗，最后自杀的人，浩汉死在沙漠，结局其实是江河自杀前写的旅行者的剧情。

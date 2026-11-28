@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 108
 recovery_source_url: "http://sqc.im/post/108.html"
 recovery_source_status: "0"
+recovery_authorship_status: "review"
+recovery_authorship_confidence: "low"
+recovery_authorship_reason: "No conclusive repost evidence; kept published for manual review rather than hidden automatically."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 一个成功的广告，除了本身产品质量要过关过硬以外，如何让用户产生共鸣惊喜才是关键。下面这支在地铁的广告牌广告，除了和乘客产生了互动，而且最后有了神展开。本以为是洗发水广告，没想到结局是这样子的……

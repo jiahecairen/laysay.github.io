@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 76
 recovery_source_url: "http://sqc.im/post/76.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 在选址时我发现，不少店家转让时都是本可以及时转出去的店，但就偏偏那么固执，最后还是把价格放到了市场上应有的位置甚至打对折级转的，这种都是因为侥幸和贪婪的心理在作怪，就是因为这两种心理，不知多少人被时间狠狠地抽了个耳光。在选址的时候如何把转让费看清楚尤为重要，因为也许你死就死在转让费上面去了。

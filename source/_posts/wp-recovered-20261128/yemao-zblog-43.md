@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 43
 recovery_source_url: "http://sqc.im/post/43.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 不要妄自菲薄，说自己木讷听不出声音好坏，咱们和那些专家的耳道结构没有什么不同。诸葛亮有句名言：什么都略懂一点，人生才能丰富一些嘛。本期就是面向广大“木耳”的朋友，叫醒你的耳朵，不要错过一个可能带给你巨大愉悦的精神乐园，当然，也因此，本文是一篇非常初级、狭义的入门听音指南，不聊专业，只正三观。

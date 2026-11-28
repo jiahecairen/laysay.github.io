@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 5
 recovery_source_url: "http://sqc.im/post/5.html"
 recovery_source_status: "0"
+recovery_authorship_status: "review"
+recovery_authorship_confidence: "low"
+recovery_authorship_reason: "No conclusive repost evidence; kept published for manual review rather than hidden automatically."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 **随着信息时代的发展，邪教出现在CCAV里面的次数越来越多了，下面小编给大家展示一段‘飞碟说’出品的《邪教如何给人洗脑》的微教学视频给大家结束一下。[](http://sqc.im/index.php/post/5.html)**

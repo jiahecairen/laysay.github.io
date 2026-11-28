@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 27
 recovery_source_url: "http://sqc.im/post/27.html"
 recovery_source_status: "0"
+recovery_authorship_status: "review"
+recovery_authorship_confidence: "low"
+recovery_authorship_reason: "No conclusive repost evidence; kept published for manual review rather than hidden automatically."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 长发公主是一部能让我念念不忘，催熟广大小学生的迪斯尼浪漫动画，结果我无意中发现了这个！[](http://sqc.im/index.php/post/27.html)

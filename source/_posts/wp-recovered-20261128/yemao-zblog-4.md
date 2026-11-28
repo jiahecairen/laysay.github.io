@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 4
 recovery_source_url: "http://sqc.im/post/4.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 都说国产山寨强大，但老夫向来不以为然，然而在发现这部国产山寨“神作”之后，老夫的世界观从此彻底颠覆了！这是一本中西合璧、国产动漫与FC游戏完美结合的漫画书，书中包含了大家所熟知的“葫芦娃”和“魂斗罗”。除了那犀利的画风、彪悍的剧情以外，葫芦娃似乎还不只7个，而魂斗罗主机比尔也被改名叫里尔拉，如果你想刷新一次你的童年记忆，那么就鼓起勇气把它看完吧！

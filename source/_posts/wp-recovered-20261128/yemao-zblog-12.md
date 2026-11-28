@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 12
 recovery_source_url: "http://sqc.im/post/12.html"
 recovery_source_status: "0"
+recovery_authorship_status: "review"
+recovery_authorship_confidence: "low"
+recovery_authorship_reason: "No conclusive repost evidence; kept published for manual review rather than hidden automatically."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 这个视频应该是MinuteEarth频道的一个特别节目。视频中请到了YouTube教育频道各大Po主(包括从未并仍未露脸的CGP Grey)、大学生以及各地的农民，通过一封写给食物的情书点出了今日世界粮食浪费的现状。[](http://sqc.im/index.php/post/12.html)

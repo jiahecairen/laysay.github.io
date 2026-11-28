@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 26
 recovery_source_url: "http://sqc.im/post/26.html"
 recovery_source_status: "0"
+recovery_authorship_status: "review"
+recovery_authorship_confidence: "low"
+recovery_authorship_reason: "No conclusive repost evidence; kept published for manual review rather than hidden automatically."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 作为一群让你既爱又恨，到点就期待他的出现的人，快递员恐怕排的上是你最经常打交道的陌生人了。而不管是快递员还是客户，大多时候很和蔼，但遇见限时取件、豆干被吃、被要求背300公斤爬7楼种种，还是会忍不住发飙吧，集体大吐槽，一起发泄一下啦！

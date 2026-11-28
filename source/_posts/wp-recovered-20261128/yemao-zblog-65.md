@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 65
 recovery_source_url: "http://sqc.im/post/65.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 在7月16日我发表的一篇名为[《保罗·艾克曼《说谎》,《情绪的解析》系列与“微表情训练系统”》](http://sqc.im/index.php/post/48.html#cmt4)的文章中，很多人可能都不知道如何应对压缩包中的不可执行的文件吧。  

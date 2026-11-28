@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 9
 recovery_source_url: "http://sqc.im/post/9.html"
 recovery_source_status: "0"
+recovery_authorship_status: "review"
+recovery_authorship_confidence: "low"
+recovery_authorship_reason: "No conclusive repost evidence; kept published for manual review rather than hidden automatically."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 这个火箭大赛出自于泰国的一个传统节目，村民们用塑料管、竹子或木头等简易材料做成火箭，然后进行发射火箭的比赛，以此来祈求天空降雨，使他们的庄稼的丰收和生活的幸福。[](http://sqc.im/index.php/post/9.html)

@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 6
 recovery_source_url: "http://sqc.im/post/6.html"
 recovery_source_status: "0"
+recovery_authorship_status: "review"
+recovery_authorship_confidence: "low"
+recovery_authorship_reason: "No conclusive repost evidence; kept published for manual review rather than hidden automatically."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 **世界杯来了，看世界杯是一个标准男人的正当需求，但是那些恋爱中的男人要怎样看世界杯并且能做到让你的女人宽恕你呢？[](http://sqc.im/index.php/post/6.html)**

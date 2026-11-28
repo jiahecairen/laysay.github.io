@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 52
 recovery_source_url: "http://sqc.im/post/52.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 从小到大，我们的生活中都充斥着这样一种神奇的生物——别人家的孩子，他不聊QQ，不玩游戏，可以九门功课同步学，可以琴棋书画样样通，他能考清华，望北大，可以成为团员、党员、公务员，他可以干得好事业，顾得好家庭，开得起好车，买得起洋房，似乎在父母眼中，别人家的孩子一切都是好的，别人家的孩子才是最符合自己胃口的孩子，别人家的孩子才最听话，然而真的是别人家的孩子更胜一筹吗？

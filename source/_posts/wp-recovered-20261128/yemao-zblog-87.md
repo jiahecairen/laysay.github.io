@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 87
 recovery_source_url: "http://sqc.im/post/87.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 想必来到这里的一定是站长，欢迎光临，由于腾讯的'qq邮件列表'无法申请了，而在网上搜索到的教程多半不是收费就是吊人胃口的各种加QQ加群的私聊，丝毫不爽快。英雄相惜，如果所有人都抱着这种心态，那么互联网的发展一定也变的自私。所以，我抱着大无畏的幌子（其实这理由我也不信，其实我是为了写点独有的原创文章赚点流量而已）把所谓“绝密的方法”告诉大家吧！

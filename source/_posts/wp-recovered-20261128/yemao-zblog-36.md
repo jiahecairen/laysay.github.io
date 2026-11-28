@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 36
 recovery_source_url: "http://sqc.im/post/36.html"
 recovery_source_status: "0"
+recovery_authorship_status: "review"
+recovery_authorship_confidence: "low"
+recovery_authorship_reason: "No conclusive repost evidence; kept published for manual review rather than hidden automatically."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 极限运动的项目许多都是近几十年刚诞生的、方兴未艾的体育项目，根据季节可分为夏季和冬季两大类，运动领域涉及“海、陆、空”多维空间。

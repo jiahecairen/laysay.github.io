@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 59
 recovery_source_url: "http://sqc.im/post/59.html"
 recovery_source_status: "0"
+recovery_authorship_status: "original_or_personal"
+recovery_authorship_confidence: "high"
+recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 继[《死飞动作大集锦——单车还可以这样玩？》](http://sqc.im/index.php/post/25.html)后，老夫我又发现了很多有看点的视频，现在也没那么多废话，直接看视频吧：

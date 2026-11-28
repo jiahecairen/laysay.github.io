@@ -13,6 +13,10 @@ recovery_source_sql: "sqlxunlei (1).sql"
 recovery_source_id: 8
 recovery_source_url: "http://sqc.im/post/8.html"
 recovery_source_status: "0"
+recovery_authorship_status: "review"
+recovery_authorship_confidence: "low"
+recovery_authorship_reason: "No conclusive repost evidence; kept published for manual review rather than hidden automatically."
+recovery_authorship_reviewed_at: "2026-11-28"
 ---
 
 此款游戏名字叫做《我的世界》，是一款自由度极其高的乐高风格的diy类型游戏，可以从一个荒岛挖掘各种材料制作一个玩家自己的世界，这里所展示的便是玩家制作出来的场景，十分精彩！**[](http://sqc.im/index.php/post/8.html)**
