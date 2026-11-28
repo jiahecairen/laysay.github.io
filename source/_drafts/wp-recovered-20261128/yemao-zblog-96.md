@@ -3,7 +3,7 @@ title: "技术分析三国《舌战群儒》策略"
 title_zh: "技术分析三国《舌战群儒》策略"
 date: "2014-10-08 00:25:38"
 permalink: "wp-recovered/yemao/96/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","诸葛亮舌战群儒","三国演义舌战群儒","舌战群儒是真的么","舌战群儒原版"]
 primary_language: "zh-CN"
 comments: false

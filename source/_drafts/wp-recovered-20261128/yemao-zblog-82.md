@@ -3,7 +3,7 @@ title: "人为什么喜欢说脏话？"
 title_zh: "人为什么喜欢说脏话？"
 date: "2014-10-06 07:51:41"
 permalink: "wp-recovered/yemao/82/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","为什么骂人","为什么说脏话"]
 primary_language: "zh-CN"
 comments: false

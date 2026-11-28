@@ -3,7 +3,7 @@ title: "别让博客博而不精"
 title_zh: "别让博客博而不精"
 date: "2014-11-23 00:23:52"
 permalink: "wp-recovered/wordpress/165/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["闲扯"]
 tags: ["wp恢复", "WordPress恢复", "博客建设"]
 primary_language: "zh-CN"
 comments: false

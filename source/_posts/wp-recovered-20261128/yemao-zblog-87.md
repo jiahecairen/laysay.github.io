@@ -3,7 +3,7 @@ title: "QQ邮件列表没法申请了？最新腾讯QQ邮件列表申请教程"
 title_zh: "QQ邮件列表没法申请了？最新腾讯QQ邮件列表申请教程"
 date: "2014-11-12 02:51:49"
 permalink: "wp-recovered/yemao/87/"
-categories: ["夜猫公社恢复","脚印"]
+categories: ["分享"]
 tags: ["wp恢复","qq邮件列表不能用了","如何申请qq邮件列表","腾讯qq邮件列表申请","qq邮件列表申请","qq邮件列表怎么申请","qq邮件列表不能申请","qq邮件列表申请不了","qq邮件列表无法申请"]
 primary_language: "zh-CN"
 comments: false

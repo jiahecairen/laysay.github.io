@@ -3,7 +3,7 @@ title: "巴西世界杯上的智能科技"
 title_zh: "巴西世界杯上的智能科技"
 date: "2014-06-26 13:43:01"
 permalink: "wp-recovered/yemao/10/"
-categories: ["夜猫公社恢复","杂烩"]
+categories: ["百科"]
 tags: ["wp恢复","足球","世界杯","科技","体育"]
 primary_language: "zh-CN"
 comments: false

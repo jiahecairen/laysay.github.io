@@ -3,7 +3,7 @@ title: "夜鸦公社，我没有忘记你"
 title_zh: "夜鸦公社，我没有忘记你"
 date: "2014-08-21 14:40:35"
 permalink: "wp-recovered/yemao/69/"
-categories: ["夜猫公社恢复","脚印"]
+categories: ["闲扯"]
 tags: ["wp恢复","夜鸦公社"]
 primary_language: "zh-CN"
 comments: false

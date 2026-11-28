@@ -3,7 +3,7 @@ title: "多巴胺决定了我们的行动？"
 title_zh: "多巴胺决定了我们的行动？"
 date: "2014-10-14 17:45:30"
 permalink: "wp-recovered/yemao/106/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","多巴胺是什么","欲望是有什么决定的","多巴胺有什么用"]
 primary_language: "zh-CN"
 comments: false

@@ -3,7 +3,7 @@ title: "上课咋就不能玩手机？！"
 title_zh: "上课咋就不能玩手机？！"
 date: "2014-06-26 16:44:39"
 permalink: "wp-recovered/yemao/16/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","课堂","上课玩手机"]
 primary_language: "zh-CN"
 comments: false

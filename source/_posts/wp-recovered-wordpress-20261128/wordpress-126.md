@@ -3,7 +3,7 @@ title: "SEO!又™是SEO！"
 title_zh: "SEO!又™是SEO！"
 date: "2014-11-16 21:21:43"
 permalink: "wp-recovered/wordpress/126/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["闲扯"]
 tags: ["wp恢复", "WordPress恢复", "SEO的副作用"]
 primary_language: "zh-CN"
 comments: false

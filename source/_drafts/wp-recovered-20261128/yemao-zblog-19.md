@@ -3,7 +3,7 @@ title: "好莱坞大片——《刺杀金正恩》，朝鲜反应强烈"
 title_zh: "好莱坞大片——《刺杀金正恩》，朝鲜反应强烈"
 date: "2014-06-27 06:57:34"
 permalink: "wp-recovered/yemao/19/"
-categories: ["夜猫公社恢复","杂烩"]
+categories: ["文艺"]
 tags: ["wp恢复","刺杀金正恩","好莱坞电影","搞笑"]
 primary_language: "zh-CN"
 comments: false

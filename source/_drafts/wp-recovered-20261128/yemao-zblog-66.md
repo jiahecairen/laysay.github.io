@@ -3,7 +3,7 @@ title: "纹身解锁手机：摩托罗拉纹身密码"
 title_zh: "纹身解锁手机：摩托罗拉纹身密码"
 date: "2014-07-30 23:47:40"
 permalink: "wp-recovered/yemao/66/"
-categories: ["夜猫公社恢复","杂烩"]
+categories: ["百科"]
 tags: ["wp恢复","摩托罗拉纹身解锁手机","摩托罗拉概念手机","纹身解锁手机","摩托罗拉纹身"]
 primary_language: "zh-CN"
 comments: false

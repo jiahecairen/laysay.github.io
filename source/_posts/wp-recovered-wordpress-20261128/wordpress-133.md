@@ -3,7 +3,7 @@ title: "《落魄大厨》——来自餐车的考验"
 title_zh: "《落魄大厨》——来自餐车的考验"
 date: "2014-11-20 22:06:05"
 permalink: "wp-recovered/wordpress/133/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["文艺"]
 tags: ["wp恢复", "WordPress恢复", "落魄大厨的启示"]
 primary_language: "zh-CN"
 comments: false

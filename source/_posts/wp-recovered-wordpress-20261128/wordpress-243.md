@@ -3,7 +3,7 @@ title: "桑心……赚钱的机器，丢了"
 title_zh: "桑心……赚钱的机器，丢了"
 date: "2014-12-01 11:42:21"
 permalink: "wp-recovered/wordpress/243/"
-categories: ["夜猫公社 WordPress恢复", "创业"]
+categories: ["创业"]
 tags: ["wp恢复", "WordPress恢复", "优柔寡断的教训"]
 primary_language: "zh-CN"
 comments: false

@@ -3,7 +3,7 @@ title: "辛的征程"
 title_zh: "辛的征程"
 date: "2015-03-17 01:57:08"
 permalink: "wp-recovered/wordpress/528/"
-categories: ["夜猫公社 WordPress恢复", "创业"]
+categories: ["创业"]
 tags: ["wp恢复", "WordPress恢复", "新店开张"]
 primary_language: "zh-CN"
 comments: false

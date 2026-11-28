@@ -3,7 +3,7 @@ title: "《微表情测试系统》的安装说明及使用方法"
 title_zh: "《微表情测试系统》的安装说明及使用方法"
 date: "2014-07-30 23:16:41"
 permalink: "wp-recovered/yemao/65/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","说谎","情绪的解析","心理学家的面相术：解读情绪的密码","心理学","保罗艾克曼","微表情训练系统","Paul Ekman SETT","Paul Ekman METT","Paul Ekman FACS","别对我说谎的","别对我说谎是真的么","别对我说谎的卡尔莱特曼"]
 primary_language: "zh-CN"
 comments: false

@@ -3,7 +3,7 @@ title: "第三代 Kindle 来了！中国是首发！"
 title_zh: "第三代 Kindle 来了！中国是首发！"
 date: "2014-10-07 07:22:28"
 permalink: "wp-recovered/yemao/88/"
-categories: ["夜猫公社恢复","杂烩"]
+categories: ["百科"]
 tags: ["wp恢复","Kindle","Kindle Voyage","Kindle3","亚马逊电子书"]
 primary_language: "zh-CN"
 comments: false

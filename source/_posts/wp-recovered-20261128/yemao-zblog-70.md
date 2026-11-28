@@ -3,7 +3,7 @@ title: "电话询问转让店铺需要注意的事项"
 title_zh: "电话询问转让店铺需要注意的事项"
 date: "2014-08-22 23:36:30"
 permalink: "wp-recovered/yemao/70/"
-categories: ["夜猫公社恢复","脚印"]
+categories: ["创业"]
 tags: ["wp恢复","电话选址","选址注意事项","开店注意事项","转让注意事项"]
 primary_language: "zh-CN"
 comments: false

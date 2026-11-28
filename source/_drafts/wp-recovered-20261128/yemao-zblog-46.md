@@ -3,7 +3,7 @@ title: "你会讲价么？砍价技巧大全！"
 title_zh: "你会讲价么？砍价技巧大全！"
 date: "2014-07-14 23:10:08"
 permalink: "wp-recovered/yemao/46/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","砍价技巧","沙加技巧","讲价技巧"]
 primary_language: "zh-CN"
 comments: false

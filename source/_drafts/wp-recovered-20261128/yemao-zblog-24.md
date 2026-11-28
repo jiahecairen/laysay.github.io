@@ -3,7 +3,7 @@ title: "B格教程——“手冲咖啡”"
 title_zh: "B格教程——“手冲咖啡”"
 date: "2014-06-29 08:30:24"
 permalink: "wp-recovered/yemao/24/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","手冲咖啡"]
 primary_language: "zh-CN"
 comments: false

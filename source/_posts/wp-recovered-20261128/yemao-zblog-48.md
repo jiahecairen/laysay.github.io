@@ -3,7 +3,7 @@ title: "保罗·艾克曼《说谎》,《情绪的解析》系列与“微表情
 title_zh: "保罗·艾克曼《说谎》,《情绪的解析》系列与“微表情训练系统”"
 date: "2014-07-16 22:24:07"
 permalink: "wp-recovered/yemao/48/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","说谎","情绪的解析","心理学家的面相术：解读情绪的密码","心理学","保罗艾克曼","微表情训练系统","Paul Ekman SETT","Paul Ekman METT","Paul Ekman FACS","别对我说谎的","别对我说谎是真的么","别对我说谎的卡尔莱特曼"]
 primary_language: "zh-CN"
 comments: false

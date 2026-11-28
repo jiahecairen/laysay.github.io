@@ -3,7 +3,7 @@ title: "开店创业都是怎么死的"
 title_zh: "开店创业都是怎么死的"
 date: "2014-12-21 04:10:09"
 permalink: "wp-recovered/wordpress/301/"
-categories: ["夜猫公社 WordPress恢复", "创业"]
+categories: ["创业"]
 tags: ["wp恢复", "WordPress恢复", "创业经验", "开店技巧", "选址经验", "饭店经营经验"]
 primary_language: "zh-CN"
 comments: false

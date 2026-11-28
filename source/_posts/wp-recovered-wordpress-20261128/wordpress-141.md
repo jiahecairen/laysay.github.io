@@ -3,7 +3,7 @@ title: "错位经营死得快"
 title_zh: "错位经营死得快"
 date: "2014-11-19 05:26:51"
 permalink: "wp-recovered/wordpress/141/"
-categories: ["夜猫公社 WordPress恢复", "创业"]
+categories: ["创业"]
 tags: ["wp恢复", "WordPress恢复", "经营错位的后果"]
 primary_language: "zh-CN"
 comments: false

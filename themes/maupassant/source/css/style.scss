@@ -646,12 +646,14 @@ div {
 }
 
 .category-archive-link {
-    flex: 1 1 auto;
+    display: inline-block;
+    flex: 0 1 auto;
     min-width: 0;
 }
 
 .category-archive-count {
     flex: 0 0 auto;
+    margin-left: auto;
     min-width: 1.8em;
     padding: 1px 7px;
     border-radius: 999px;

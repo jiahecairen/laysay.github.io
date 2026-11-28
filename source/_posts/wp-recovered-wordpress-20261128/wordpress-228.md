@@ -3,7 +3,7 @@ title: "WiFi能载舟，亦能覆舟"
 title_zh: "WiFi能载舟，亦能覆舟"
 date: "2014-11-28 22:56:27"
 permalink: "wp-recovered/wordpress/228/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["百科"]
 tags: ["wp恢复", "WordPress恢复"]
 primary_language: "zh-CN"
 comments: false

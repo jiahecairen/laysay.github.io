@@ -4,7 +4,7 @@ title_zh: "丹麦不是我的菜"
 author: "Feiyin Wang"
 date: "2015-01-06 08:47:24"
 permalink: "wp-recovered/wordpress/408/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["闲扯"]
 tags: ["wp恢复", "WordPress恢复", "丹麦留学", "出国打工", "出国留学"]
 primary_language: "zh-CN"
 comments: false

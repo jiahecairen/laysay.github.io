@@ -3,7 +3,7 @@ title: "公交车骗子3分钟骗160元，重现电视购物版推销"
 title_zh: "公交车骗子3分钟骗160元，重现电视购物版推销"
 date: "2014-07-28 23:11:39"
 permalink: "wp-recovered/yemao/64/"
-categories: ["夜猫公社恢复","杂烩"]
+categories: ["杂烩"]
 tags: ["wp恢复","玉丽珠宝","公交车骗术","电视购物骗术","公交车电视购物"]
 primary_language: "zh-CN"
 comments: false

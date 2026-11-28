@@ -3,7 +3,7 @@ title: "在美华人医生严重的中国医疗现状"
 title_zh: "在美华人医生严重的中国医疗现状"
 date: "2014-10-07 05:11:19"
 permalink: "wp-recovered/yemao/86/"
-categories: ["夜猫公社恢复","偏见"]
+categories: ["偏见"]
 tags: ["wp恢复","中国医生","黑心医生","医药回扣"]
 primary_language: "zh-CN"
 comments: false

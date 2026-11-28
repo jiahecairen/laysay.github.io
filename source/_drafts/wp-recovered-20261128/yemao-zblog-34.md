@@ -3,7 +3,7 @@ title: "听说人类的大脑只开发了10%是真的吗？"
 title_zh: "听说人类的大脑只开发了10%是真的吗？"
 date: "2014-07-09 11:52:50"
 permalink: "wp-recovered/yemao/34/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","人的大脑只用了10%","大脑开发"]
 primary_language: "zh-CN"
 comments: false

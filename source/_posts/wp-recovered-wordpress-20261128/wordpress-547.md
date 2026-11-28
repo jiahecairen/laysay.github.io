@@ -3,7 +3,7 @@ title: "不能只有广告"
 title_zh: "不能只有广告"
 date: "2015-04-26 01:13:06"
 permalink: "wp-recovered/wordpress/547/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["创业"]
 tags: ["wp恢复", "WordPress恢复"]
 primary_language: "zh-CN"
 comments: false

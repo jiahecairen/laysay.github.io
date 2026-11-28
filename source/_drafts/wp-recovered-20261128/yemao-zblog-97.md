@@ -3,7 +3,7 @@ title: "那些欺骗你眼睛的幻象图"
 title_zh: "那些欺骗你眼睛的幻象图"
 date: "2014-10-08 00:45:56"
 permalink: "wp-recovered/yemao/97/"
-categories: ["夜猫公社恢复","杂烩"]
+categories: ["百科"]
 tags: ["wp恢复","视觉幻象图","眼睛欺骗","视觉欺骗"]
 primary_language: "zh-CN"
 comments: false

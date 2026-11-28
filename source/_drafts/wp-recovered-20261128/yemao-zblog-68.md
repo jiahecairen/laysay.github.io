@@ -3,7 +3,7 @@ title: "看看人类对科技都做了什么贡献？PC的进化缩影"
 title_zh: "看看人类对科技都做了什么贡献？PC的进化缩影"
 date: "2014-07-31 14:46:04"
 permalink: "wp-recovered/yemao/68/"
-categories: ["夜猫公社恢复","杂烩"]
+categories: ["百科"]
 tags: ["wp恢复","PC进化","硬盘进化","科技进化"]
 primary_language: "zh-CN"
 comments: false

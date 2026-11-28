@@ -3,7 +3,7 @@ title: "长安居大不易——至戴月披星的北漂一族"
 title_zh: "长安居大不易——至戴月披星的北漂一族"
 date: "2014-12-23 18:39:02"
 permalink: "wp-recovered/wordpress/324/"
-categories: ["夜猫公社 WordPress恢复", "创业", "闲扯"]
+categories: ["闲扯"]
 tags: ["wp恢复", "WordPress恢复", "创业风险", "北京创业", "北漂一族", "开店创业"]
 primary_language: "zh-CN"
 comments: false

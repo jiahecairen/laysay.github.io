@@ -3,7 +3,7 @@ title: "章鱼触手为何不会打结？"
 title_zh: "章鱼触手为何不会打结？"
 date: "2014-10-08 01:17:14"
 permalink: "wp-recovered/yemao/100/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复"]
 primary_language: "zh-CN"
 comments: false

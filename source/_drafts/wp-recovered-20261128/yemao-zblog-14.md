@@ -3,7 +3,7 @@ title: "给你25000美元，你会辞掉现在的工作么？"
 title_zh: "给你25000美元，你会辞掉现在的工作么？"
 date: "2014-06-26 16:30:08"
 permalink: "wp-recovered/yemao/14/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","跳槽","工作"]
 primary_language: "zh-CN"
 comments: false

@@ -3,7 +3,7 @@ title: "什么叫做“非军用子弹”，如何区分“军用子弹”与“
 title_zh: "什么叫做“非军用子弹”，如何区分“军用子弹”与“非军用子弹”？"
 date: "2014-10-08 00:01:34"
 permalink: "wp-recovered/yemao/92/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","手枪子弹","开花子弹","达姆弹","警用子弹"]
 primary_language: "zh-CN"
 comments: false

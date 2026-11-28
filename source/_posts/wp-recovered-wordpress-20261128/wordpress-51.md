@@ -4,7 +4,7 @@ title_zh: "我所看到的移民生活"
 author: "Feiyin Wang"
 date: "2014-11-14 23:38:23"
 permalink: "wp-recovered/wordpress/51/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["闲扯"]
 tags: ["wp恢复", "WordPress恢复", "移民后的生活"]
 primary_language: "zh-CN"
 comments: false

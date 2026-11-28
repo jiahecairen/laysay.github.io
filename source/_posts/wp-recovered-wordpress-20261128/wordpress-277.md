@@ -3,7 +3,7 @@ title: "友情链接，你坏坏~"
 title_zh: "友情链接，你坏坏~"
 date: "2014-12-06 10:02:41"
 permalink: "wp-recovered/wordpress/277/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["闲扯"]
 tags: ["wp恢复", "WordPress恢复", "SEO", "友情链接陷阱"]
 primary_language: "zh-CN"
 comments: false

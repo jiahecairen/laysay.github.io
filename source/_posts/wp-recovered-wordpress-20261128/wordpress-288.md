@@ -4,7 +4,7 @@ title_zh: "近期健身的心得"
 author: "Feiyin Wang"
 date: "2014-12-10 17:32:28"
 permalink: "wp-recovered/wordpress/288/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["闲扯"]
 tags: ["wp恢复", "WordPress恢复", "健身心得"]
 primary_language: "zh-CN"
 comments: false

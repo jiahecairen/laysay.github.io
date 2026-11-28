@@ -3,7 +3,7 @@ title: "让心理学家教你如何把妹"
 title_zh: "让心理学家教你如何把妹"
 date: "2014-07-09 12:16:20"
 permalink: "wp-recovered/yemao/35/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","怎么找对象","教你找对象","如何谈恋爱","怎么把妹","如何找对象","如何把妹","教你谈恋爱","教你把妹"]
 primary_language: "zh-CN"
 comments: false

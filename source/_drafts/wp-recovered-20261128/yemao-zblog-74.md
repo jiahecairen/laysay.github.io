@@ -3,7 +3,7 @@ title: "超人的实力到底有多强"
 title_zh: "超人的实力到底有多强"
 date: "2014-09-17 18:53:14"
 permalink: "wp-recovered/yemao/74/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","超人的一拳有多少杀伤力","超人大战蝙蝠侠","超人和蝙蝠侠谁厉害","超人的实力到底有多强"]
 primary_language: "zh-CN"
 comments: false

@@ -3,7 +3,7 @@ title: "主公，欢迎回家"
 title_zh: "主公，欢迎回家"
 date: "2015-01-24 22:09:27"
 permalink: "wp-recovered/wordpress/444/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["闲扯"]
 tags: ["wp恢复", "WordPress恢复", "猫咪巡回", "猫咪开门", "猫咪捡东西", "猫咪用马桶", "训练猫咪"]
 primary_language: "zh-CN"
 comments: false

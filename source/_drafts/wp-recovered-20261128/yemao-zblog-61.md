@@ -3,7 +3,7 @@ title: "防碰瓷宝典，代表女司机消灭它们"
 title_zh: "防碰瓷宝典，代表女司机消灭它们"
 date: "2014-07-25 21:22:12"
 permalink: "wp-recovered/yemao/61/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","遇到碰瓷怎么办","如何预防碰瓷","怎么防碰瓷","女司机压死碰瓷"]
 primary_language: "zh-CN"
 comments: false

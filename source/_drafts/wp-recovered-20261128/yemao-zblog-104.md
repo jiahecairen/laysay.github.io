@@ -3,7 +3,7 @@ title: "成功励志地对着镜子说“你能行”管用么？"
 title_zh: "成功励志地对着镜子说“你能行”管用么？"
 date: "2014-10-14 17:31:43"
 permalink: "wp-recovered/yemao/104/"
-categories: ["夜猫公社恢复","偏见"]
+categories: ["偏见"]
 tags: ["wp恢复","成功学是精神鸦片","励志书有用么","成功学是骗人的么","成功学的书是骗人的么"]
 primary_language: "zh-CN"
 comments: false

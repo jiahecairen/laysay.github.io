@@ -3,7 +3,7 @@ title: "谣言止于智者——掰指关节会导致关节炎吗？"
 title_zh: "谣言止于智者——掰指关节会导致关节炎吗？"
 date: "2014-09-23 13:17:35"
 permalink: "wp-recovered/yemao/75/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","关节炎","流言终结者","谣言粉碎机","掰指关节会引发关节炎吗","压指会导致关节炎么"]
 primary_language: "zh-CN"
 comments: false

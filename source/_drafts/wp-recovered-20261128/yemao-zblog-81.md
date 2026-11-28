@@ -3,7 +3,7 @@ title: "怎么才算伪娘?"
 title_zh: "怎么才算伪娘?"
 date: "2014-10-06 07:42:21"
 permalink: "wp-recovered/yemao/81/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","娘炮","伪娘","什么行为最娘","怎么才算伪娘","伪娘是什么"]
 primary_language: "zh-CN"
 comments: false

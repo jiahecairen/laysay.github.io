@@ -3,7 +3,7 @@ title: "逼死强迫症：大脑里的神秘声音，到底是什么？"
 title_zh: "逼死强迫症：大脑里的神秘声音，到底是什么？"
 date: "2014-07-18 14:54:34"
 permalink: "wp-recovered/yemao/51/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","听到幻觉","幻听","头脑里面的声音","总是听到奇怪的声音"]
 primary_language: "zh-CN"
 comments: false

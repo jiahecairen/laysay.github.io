@@ -3,7 +3,7 @@ title: "全世界的钱加一起有多少？"
 title_zh: "全世界的钱加一起有多少？"
 date: "2014-10-07 23:54:39"
 permalink: "wp-recovered/yemao/91/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","全世界有多少钱","世界上一共有多少钱"]
 primary_language: "zh-CN"
 comments: false

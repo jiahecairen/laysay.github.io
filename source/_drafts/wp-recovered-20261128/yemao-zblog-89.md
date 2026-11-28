@@ -3,7 +3,7 @@ title: "为什么微波炉加热某些食物会爆炸？"
 title_zh: "为什么微波炉加热某些食物会爆炸？"
 date: "2014-10-07 23:45:10"
 permalink: "wp-recovered/yemao/89/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","微波炉","危险电器","电器危机","微波炉会爆炸么","微波炉爆炸"]
 primary_language: "zh-CN"
 comments: false

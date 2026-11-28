@@ -3,7 +3,7 @@ title: "猫主人比狗主人更聪明？"
 title_zh: "猫主人比狗主人更聪明？"
 date: "2014-10-08 00:54:47"
 permalink: "wp-recovered/yemao/99/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","养猫的人","养狗的人","猫和狗哪个好","养猫好还是养狗好","养狗好还是养猫好","狗和猫哪个好","养狗还是养猫"]
 primary_language: "zh-CN"
 comments: false

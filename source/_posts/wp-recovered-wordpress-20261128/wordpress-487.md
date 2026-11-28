@@ -3,7 +3,7 @@ title: "文章怎么写更养眼"
 title_zh: "文章怎么写更养眼"
 date: "2015-02-12 18:52:31"
 permalink: "wp-recovered/wordpress/487/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["百科"]
 tags: ["wp恢复", "WordPress恢复", "博客SEO", "博客建设", "怎么写博客"]
 primary_language: "zh-CN"
 comments: false

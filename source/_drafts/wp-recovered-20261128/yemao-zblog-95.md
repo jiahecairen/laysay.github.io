@@ -3,7 +3,7 @@ title: "为什么短信诈骗信息这么弱智？"
 title_zh: "为什么短信诈骗信息这么弱智？"
 date: "2014-10-08 00:15:22"
 permalink: "wp-recovered/yemao/95/"
-categories: ["夜猫公社恢复","杂烩"]
+categories: ["杂烩"]
 tags: ["wp恢复","短信诈骗","手机短信诈骗","短信诈骗信息","手机诈骗"]
 primary_language: "zh-CN"
 comments: false

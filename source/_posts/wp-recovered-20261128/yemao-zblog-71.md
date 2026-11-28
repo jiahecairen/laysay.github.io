@@ -3,7 +3,7 @@ title: "饭店转让注意事项之【人流量】"
 title_zh: "饭店转让注意事项之【人流量】"
 date: "2014-08-25 23:16:47"
 permalink: "wp-recovered/yemao/71/"
-categories: ["夜猫公社恢复","脚印"]
+categories: ["创业"]
 tags: ["wp恢复","店铺转让","饭店转让注意事项","饭店转让需要注意什么","转让店铺需要注意什么"]
 primary_language: "zh-CN"
 comments: false

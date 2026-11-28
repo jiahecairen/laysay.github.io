@@ -3,7 +3,7 @@ title: "叔叔教你做坏事~教你偷电！"
 title_zh: "叔叔教你做坏事~教你偷电！"
 date: "2014-07-20 23:41:04"
 permalink: "wp-recovered/yemao/54/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","怎么偷电","如何偷电","怎么偷电才不被发现","如何改电表","怎么改电表才能不被发现"]
 primary_language: "zh-CN"
 comments: false

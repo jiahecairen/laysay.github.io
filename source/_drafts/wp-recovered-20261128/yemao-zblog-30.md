@@ -3,7 +3,7 @@ title: "3招教你在梦境中清醒地控制自己"
 title_zh: "3招教你在梦境中清醒地控制自己"
 date: "2014-06-30 13:50:18"
 permalink: "wp-recovered/yemao/30/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","清醒梦境"]
 primary_language: "zh-CN"
 comments: false

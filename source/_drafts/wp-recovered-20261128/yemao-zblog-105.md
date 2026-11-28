@@ -3,7 +3,7 @@ title: "人类的进化导致身体对身体的疼痛更加敏感么？"
 title_zh: "人类的进化导致身体对身体的疼痛更加敏感么？"
 date: "2014-10-14 17:40:49"
 permalink: "wp-recovered/yemao/105/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","人类的进化","人类进化之后"]
 primary_language: "zh-CN"
 comments: false

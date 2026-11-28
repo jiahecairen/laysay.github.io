@@ -3,7 +3,7 @@ title: "为啥外向的人更喜欢孤独？"
 title_zh: "为啥外向的人更喜欢孤独？"
 date: "2014-10-06 07:55:46"
 permalink: "wp-recovered/yemao/83/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","心理学","外向的人喜欢孤独"]
 primary_language: "zh-CN"
 comments: false

@@ -3,7 +3,7 @@ title: "为什么中彩票的人都爱Cosplay"
 title_zh: "为什么中彩票的人都爱Cosplay"
 date: "2014-10-16 11:49:58"
 permalink: "wp-recovered/yemao/107/"
-categories: ["夜猫公社恢复","偏见"]
+categories: ["杂烩"]
 tags: ["wp恢复","中彩票了怎么办","为什么中彩票的","中彩票的为什么"]
 primary_language: "zh-CN"
 comments: false

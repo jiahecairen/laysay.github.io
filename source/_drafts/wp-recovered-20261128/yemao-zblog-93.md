@@ -3,7 +3,7 @@ title: "钱真的有“铜臭”味么？"
 title_zh: "钱真的有“铜臭”味么？"
 date: "2014-10-08 00:04:29"
 permalink: "wp-recovered/yemao/93/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","铜臭味","为什么说钱有铜臭","铜臭是怎么来的"]
 primary_language: "zh-CN"
 comments: false

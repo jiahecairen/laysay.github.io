@@ -3,7 +3,7 @@ title: "看看餐馆菜单中有哪些吸金的小窍门？"
 title_zh: "看看餐馆菜单中有哪些吸金的小窍门？"
 date: "2014-07-23 03:23:43"
 permalink: "wp-recovered/yemao/60/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","菜单消费心理学","菜单心理学","饭店怎么才能赚钱"]
 primary_language: "zh-CN"
 comments: false

@@ -3,7 +3,7 @@ title: "心浮气躁"
 title_zh: "心浮气躁"
 date: "2014-11-18 00:24:44"
 permalink: "wp-recovered/wordpress/135/"
-categories: ["夜猫公社 WordPress恢复", "闲扯"]
+categories: ["闲扯"]
 tags: ["wp恢复", "WordPress恢复", "心浮气躁"]
 primary_language: "zh-CN"
 comments: false

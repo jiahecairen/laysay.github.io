@@ -3,7 +3,7 @@ title: "“对不起”其实不代表对不起"
 title_zh: "“对不起”其实不代表对不起"
 date: "2014-06-26 16:39:08"
 permalink: "wp-recovered/yemao/15/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","对不起","心理学"]
 primary_language: "zh-CN"
 comments: false

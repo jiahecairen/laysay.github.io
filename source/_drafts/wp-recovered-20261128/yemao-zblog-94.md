@@ -3,7 +3,7 @@ title: "想吃什么？用3D打印出来！"
 title_zh: "想吃什么？用3D打印出来！"
 date: "2014-10-08 00:06:02"
 permalink: "wp-recovered/yemao/94/"
-categories: ["夜猫公社恢复","杂烩"]
+categories: ["百科"]
 tags: ["wp恢复","3d打印机","用3d打印机做饭"]
 primary_language: "zh-CN"
 comments: false

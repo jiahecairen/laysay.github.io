@@ -3,7 +3,7 @@ title: "将死之人，负固不服也枉然"
 title_zh: "将死之人，负固不服也枉然"
 date: "2015-02-02 00:40:39"
 permalink: "wp-recovered/wordpress/462/"
-categories: ["夜猫公社 WordPress恢复", "创业"]
+categories: ["创业"]
 tags: ["wp恢复", "WordPress恢复", "转让费", "选址经验", "面香小厨"]
 primary_language: "zh-CN"
 comments: false

@@ -3,7 +3,7 @@ title: "欧逸文：中国进入“个人主义”时代"
 title_zh: "欧逸文：中国进入“个人主义”时代"
 date: "2014-06-27 05:10:19"
 permalink: "wp-recovered/yemao/18/"
-categories: ["夜猫公社恢复","偏见"]
+categories: ["偏见"]
 tags: ["wp恢复","中国特色","有色眼镜","欧逸文","个人主义","人权"]
 primary_language: "zh-CN"
 comments: false

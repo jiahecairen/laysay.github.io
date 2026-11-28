@@ -3,7 +3,7 @@ title: "7个关于脱发的谣言"
 title_zh: "7个关于脱发的谣言"
 date: "2014-10-12 23:42:30"
 permalink: "wp-recovered/yemao/103/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","脱发","生发","会脱发么","掉头发"]
 primary_language: "zh-CN"
 comments: false

@@ -3,7 +3,7 @@ title: "如何用飞机和云作画？"
 title_zh: "如何用飞机和云作画？"
 date: "2014-10-06 07:29:24"
 permalink: "wp-recovered/yemao/80/"
-categories: ["夜猫公社恢复","百科"]
+categories: ["百科"]
 tags: ["wp恢复","飞机云","什么是飞机云","飞机云是什么"]
 primary_language: "zh-CN"
 comments: false
