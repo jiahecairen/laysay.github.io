@@ -1,8 +1,8 @@
 - const articleTocSource = page.primary_language === 'zh-CN' ? site_parts(page.content).zh : page.content
 - const articleHasHeadings = is_post() && /<h[1-6](?:\s|>)/i.test(articleTocSource || '')
 if articleHasHeadings
-  .widget.article-toc-widget
-    .widget-title
+  details.widget.article-toc-widget.sidebar-collapsible(open)
+    summary.widget-title
       i.fa.fa-list-ul
       = ' '
       != site_label('contents')

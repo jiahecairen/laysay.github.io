@@ -2,6 +2,8 @@
   const root = document.documentElement;
   const header = document.getElementById('header');
   const sidebarColumn = document.querySelector('.sidebar-column');
+  const sidebar = document.getElementById('sidebar');
+  let initialSidebarStateApplied = false;
 
   if (!header) return;
 
@@ -17,7 +19,19 @@
     root.classList.add('sticky-layout-ready');
   };
 
+  const applyInitialSidebarState = () => {
+    if (initialSidebarStateApplied || !sidebar) return;
+    initialSidebarStateApplied = true;
+
+    if (sidebar.scrollHeight > sidebar.clientHeight + 1) {
+      sidebar.querySelectorAll('.sidebar-collapsible').forEach((section) => {
+        section.open = false;
+      });
+    }
+  };
+
   updateStickyLayout();
+  applyInitialSidebarState();
   window.addEventListener('resize', updateStickyLayout, { passive: true });
 
   if ('ResizeObserver' in window) {
