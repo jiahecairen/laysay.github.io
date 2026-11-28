@@ -14,6 +14,8 @@ recovery_source_id: "126"
 recovery_source_export: "看seo是如何让我走火入魔的.md"
 recovery_source_url: "http://sqc.im/index.php/archives/126"
 ---
+<!-- wp-recovery-image: chronology-20261128; confidence: high -->
+![SEO](/images/wp-recovered/yemao-chronology-20261128/2014/11/SEO.jpg)
 
 回忆之前的日子，每次搞网站几乎接触的不是中文，而是一段段让头变大变沉的代码。真想对之前被我荒废的时间说声对不起，也顺便破口大骂过去虚度光阴的自己！
 

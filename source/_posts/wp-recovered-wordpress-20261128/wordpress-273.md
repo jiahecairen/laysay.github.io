@@ -14,6 +14,8 @@ recovery_source_id: "273"
 recovery_source_export: "写博客的三点坏处.md"
 recovery_source_url: "http://sqc.im/index.php/archives/273"
 ---
+<!-- wp-recovery-image: chronology-20261128; confidence: high -->
+![做博客的坏处](/images/wp-recovered/yemao-chronology-20261128/2014/12/zuobokedehuaichu.jpg)
 
 我喜欢做博客，原因在[《夜猫公社》](http://sqc.im/index.php/sample-page "夜猫公社")文中有所提及就不重复了。 如题，开博客的坏处在哪里，以便在即将荒废的青春面前能明哲保身不被为迷茫绊脚石。
 

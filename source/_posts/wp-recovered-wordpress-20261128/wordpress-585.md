@@ -14,6 +14,8 @@ recovery_source_id: "585"
 recovery_source_export: "恶人谷，棋死.md"
 recovery_source_url: "http://sqc.im/index.php/archives/585"
 ---
+<!-- wp-recovery-image: chronology-20261128; confidence: high -->
+![闭店](/images/wp-recovered/yemao-chronology-20261128/2015/09/bidian.jpg)
 
 还是坦白地说下最近夜猫公社空白的半年里我都做了些啥比较好吧。 我北京潘家园开了家烧烤店——《恶人谷炭火烤羊腿》，这个就不多介绍了，翻翻以前的文章有详细的解释，它从今年4月份经营到了7月份，然后就黄了…… 我总结倒闭的主要原因有五条：
 

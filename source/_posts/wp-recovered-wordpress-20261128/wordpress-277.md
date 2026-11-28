@@ -14,6 +14,8 @@ recovery_source_id: "277"
 recovery_source_export: "换友情链接需要注意什么.md"
 recovery_source_url: "http://sqc.im/index.php/archives/277"
 ---
+<!-- wp-recovery-image: chronology-20261128; confidence: high -->
+![友情链接](/images/wp-recovered/yemao-chronology-20261128/2014/12/youqinglianjie.jpg)
 
 新站开张最该做的三件事：设计页面、做内容、换友情链接。 刚起步时比起设计布局和写文，交换链接更能直接地优化你的网站的SEO，不过有时候你诚恳地和别家站长换链接，若别人耍点小心眼你有可能会看不出来啊！
 

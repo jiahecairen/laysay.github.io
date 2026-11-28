@@ -14,6 +14,8 @@ recovery_source_id: "288"
 recovery_source_export: "健身技巧.md"
 recovery_source_url: "http://sqc.im/index.php/archives/288"
 ---
+<!-- wp-recovery-image: chronology-20261128; confidence: high -->
+![近期健身心得](/images/wp-recovered/yemao-chronology-20261128/2014/12/jinqijianshenxinde.jpg)
 
 出国之后瘦了15斤。不过想写的不是膳食，只是最近自己健身时的思考。 健身房的器材很多，我第一次进去是我朋友Timmy和søren带我一起去的，当时进去之后，他们就跟我说，从最小的重量开始练习，不要贪多，不要跟别人比，有一个简单的开始，比一切都要好，因为坚持下去才是最重要的。基本上我现在养成了固定健身习惯。
 

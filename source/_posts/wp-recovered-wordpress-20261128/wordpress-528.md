@@ -14,5 +14,7 @@ recovery_source_id: "528"
 recovery_source_export: "新店开张.md"
 recovery_source_url: "http://sqc.im/index.php/archives/528"
 ---
+<!-- wp-recovery-image: chronology-20261128; confidence: high -->
+![新店开张](/images/wp-recovered/yemao-chronology-20261128/2015/03/mkzjt.jpg)
 
 大概4个小时前，也就是昨天晚上，终于结束了近十个月的选址任务。 店家开价26万，废了好大的力气终于以20万的价格盘了下来。 计划在4月中旬左右的时间开始试营业，到现在烧烤店（烤羊腿）的店名还没想好，包括即将开始的UI设计、未来的营销路线…… 这只是个开始。
