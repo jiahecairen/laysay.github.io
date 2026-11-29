@@ -1,0 +1,130 @@
+// One button swaps a post between English and Chinese. Like the mottos under the cats, the old
+// words drift away letter by letter, bobbing as they go, while the new ones gather in. Only
+// what is on screen is animated; the rest of the post simply changes.
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const MAX_LETTERS = 1400;
+  const busy = new WeakSet();
+
+  const shownLanguage = box => box.dataset.show
+    || (box.dataset.primary === 'zh-CN' || document.documentElement.lang === 'zh-CN' ? 'zh-CN' : 'en');
+
+  const onScreen = rect => rect.width && rect.bottom > 0 && rect.top < window.innerHeight;
+
+  // Wrap the letters of the text on screen. English words stay whole so lines do not reflow;
+  // Chinese can break after any character, as usual.
+  function split(body) {
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
+      acceptNode: node => !node.textContent.trim() || node.parentElement.closest('pre, code, script, style, svg, mjx-container')
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    const range = document.createRange();
+    const nodes = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      range.selectNodeContents(node);
+      if (onScreen(range.getBoundingClientRect())) nodes.push(node);
+    }
+    const letters = [];
+    const undo = [];
+    for (const node of nodes) {
+      if (letters.length >= MAX_LETTERS) break;
+      const holder = document.createElement('span');
+      const words = node.textContent.match(/\s+|[\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]|[^\s\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]+/g) || [];
+      for (const word of words) {
+        if (/^\s+$/.test(word)) {
+          holder.append(word);
+          continue;
+        }
+        const group = document.createElement('span');
+        group.className = 'motto-word';
+        for (const character of Array.from(word)) {
+          const letter = document.createElement('span');
+          letter.className = 'motto-char';
+          letter.textContent = character;
+          group.append(letter);
+          letters.push(letter);
+        }
+        holder.append(group);
+      }
+      node.replaceWith(holder);
+      undo.push(() => holder.replaceWith(node));
+    }
+    return { letters, restore: () => undo.forEach(step => step()) };
+  }
+
+  // Pictures and other blocks that are not made of letters.
+  const blocks = body => [...body.querySelectorAll('img, video, iframe, table, pre, hr')].filter(el => onScreen(el.getBoundingClientRect()));
+
+  function swap(box) {
+    if (busy.has(box)) return;
+    const current = shownLanguage(box);
+    const next = current === 'en' ? 'zh-CN' : 'en';
+    const from = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${current}"]`);
+    const to = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${next}"]`);
+    if (reduceMotion.matches || !from.animate) {
+      box.dataset.show = next;
+      return;
+    }
+    busy.add(box);
+    // To Chinese the words leave to the left, back to English they leave to the right.
+    const way = current === 'en' ? -1 : 1;
+    const area = from.getBoundingClientRect();
+    // The side being left toward goes last: leftward starts at the right-hand end.
+    const wave = rect => {
+      const across = Math.min(Math.max((rect.left - area.left) / (area.width || 1), 0), 1);
+      return (way < 0 ? 1 - across : across) * 380 + Math.min(Math.max(rect.top, 0) / window.innerHeight, 1) * 120;
+    };
+
+    const old = split(from);
+    const delays = old.letters.map(letter => wave(letter.getBoundingClientRect()) + Math.random() * 60);
+    const oldBlocks = blocks(from);
+    // Lift the old text out of the flow, exactly where it was, so the new can form beneath.
+    from.classList.add('is-leaving');
+    box.dataset.show = next;
+    old.letters.forEach((letter, index) => {
+      const drift = way * (36 + Math.random() * 28);
+      const bob = (index % 2 ? 1 : -1) * (5 + Math.random() * 5);
+      letter.animate([
+        { transform: 'translate(0, 0)', opacity: 1 },
+        { transform: `translate(${drift * 0.35}px, ${bob}px)`, opacity: 0.7, offset: 0.35 },
+        { transform: `translate(${drift * 0.7}px, ${-bob * 0.8}px)`, opacity: 0.3, offset: 0.7 },
+        { transform: `translate(${drift}px, ${bob * 0.5}px)`, opacity: 0 }
+      ], { duration: 620, delay: delays[index], easing: 'ease-in', fill: 'forwards' });
+    });
+    for (const block of oldBlocks) {
+      block.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${way * 40}px)` }],
+        { duration: 520, delay: 120, easing: 'ease-in', fill: 'forwards' });
+    }
+
+    const fresh = split(to);
+    const runs = fresh.letters.map((letter, index) => letter.animate([
+      { transform: `translate(${-way * 16}px, ${index % 2 ? 5 : -5}px)`, opacity: 0 },
+      { transform: 'translate(0, 0)', opacity: 1 }
+    ], { duration: 420, delay: 300 + wave(letter.getBoundingClientRect()), easing: 'ease-out', fill: 'backwards' }));
+    for (const block of blocks(to)) {
+      block.animate([{ opacity: 0, transform: `translateX(${-way * 40}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: 520, delay: 380, easing: 'ease-out', fill: 'backwards' });
+    }
+
+    setTimeout(() => {
+      from.classList.remove('is-leaving');
+      for (const block of oldBlocks) block.getAnimations().forEach(animation => animation.cancel());
+      runs.forEach(animation => animation.cancel());
+      old.restore();
+      fresh.restore();
+      busy.delete(box);
+    }, 1350);
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest?.('.article-lang-toggle');
+    if (button) swap(button.closest('.article-lang'));
+  });
+  // Changing the whole site's language starts every post afresh in that language.
+  let siteLanguage = document.documentElement.lang;
+  new MutationObserver(() => {
+    if (document.documentElement.lang === siteLanguage) return;
+    siteLanguage = document.documentElement.lang;
+    document.querySelectorAll('.article-lang[data-show]').forEach(box => delete box.dataset.show);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();

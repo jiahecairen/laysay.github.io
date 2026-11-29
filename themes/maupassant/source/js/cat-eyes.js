@@ -532,6 +532,67 @@
     }, total + 50);
   }
 
+  // The full ring bursts: a shockwave, a flick of the avatar and sparks flung off the rim,
+  // carried along the way the ring was filling. Drawn on the page itself so the sidebar's
+  // edges never clip it.
+  function burstRing() {
+    const ring = avatar.querySelector('.cat-ring');
+    if (!ring || reduceMotion.matches || !ring.animate) return;
+    const box = ring.getBoundingClientRect();
+    const colour = getComputedStyle(avatar).getPropertyValue('--cat-ring').trim() || '#ffd24a';
+    const radius = box.width * 0.47;
+    const turn = cat.name === 'white' ? -1 : 1; // black fills clockwise, white the other way
+    const burst = document.createElement('div');
+    burst.className = 'cat-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    burst.style.left = `${box.left + box.width / 2}px`;
+    burst.style.top = `${box.top + box.height / 2}px`;
+    burst.style.setProperty('--burst-colour', colour);
+    document.body.append(burst);
+
+    const wave = document.createElement('i');
+    wave.className = 'cat-burst-wave';
+    wave.style.width = wave.style.height = `${radius * 2}px`;
+    burst.append(wave);
+    wave.animate([
+      { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, borderWidth: '5px' },
+      { transform: 'translate(-50%, -50%) scale(1.42)', opacity: 0, borderWidth: '1px' }
+    ], { duration: 520, easing: 'cubic-bezier(.15, .7, .3, 1)', fill: 'forwards' });
+
+    const colours = [colour, '#ffd24a', '#ff8a3d', '#ffe98a', colour];
+    const count = 44;
+    for (let i = 0; i < count; i++) {
+      const angle = (i / count) * Math.PI * 2 + Math.random() * 0.2;
+      const out = 18 + Math.random() * 46;
+      const swirl = turn * (6 + Math.random() * 24);
+      const from = { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
+      const to = {
+        x: from.x + Math.cos(angle) * out - Math.sin(angle) * swirl,
+        y: from.y + Math.sin(angle) * out + Math.cos(angle) * swirl
+      };
+      const heading = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
+      const spark = document.createElement('i');
+      spark.className = 'cat-burst-spark';
+      const dot = Math.random() < 0.3;
+      spark.style.width = `${dot ? 4 : 7 + Math.random() * 9}px`;
+      spark.style.height = `${dot ? 4 : 2 + Math.random()}px`;
+      spark.style.background = colours[i % colours.length];
+      burst.append(spark);
+      const at = (x, y, size) => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) rotate(${heading.toFixed(0)}deg) scale(${size})`;
+      spark.animate([
+        { transform: at(from.x, from.y, 1), opacity: 1 },
+        { transform: at(to.x, to.y, 1), opacity: 1, offset: 0.62 },
+        // The last of it sags as it burns out.
+        { transform: at(to.x + (to.x - from.x) * 0.15, to.y + 14 + Math.random() * 10, 0.2), opacity: 0 }
+      ], { duration: 480 + Math.random() * 380, easing: 'cubic-bezier(.1, .7, .35, 1)', fill: 'forwards' });
+    }
+    avatar.querySelector('.cat-face')?.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(1.09)', offset: 0.35 }, { transform: 'scale(1)' }],
+      { duration: 340, easing: 'ease-out' }
+    );
+    setTimeout(() => burst.remove(), 1000);
+  }
+
   // Swap to the other cat like a camera panning across: the current cat slides out of the
   // circle, the other slides in, and the background colour fades between them.
   let panning = false;
@@ -588,6 +649,9 @@
       if (progress >= 1) {
         hold = null;
         avatar.classList.remove('is-holding');
+        // Full: it pops in a shower of sparks instead of winding back.
+        ringShown = 0;
+        burstRing();
         swapCat();
       }
     } else {
@@ -861,6 +925,7 @@
   avatar.addEventListener('pointerdown', event => {
     if (event.button !== 0) return;
     hold = { start: performance.now(), x: event.clientX, y: event.clientY };
+    avatar.dataset.holdCat = cat.name; // decides which way the ring fills
     avatar.classList.add('is-holding');
     start();
   });

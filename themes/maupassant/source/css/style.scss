@@ -371,6 +371,11 @@ div {
                     stroke: var(--cat-ring, #04b6f9);
                 }
 
+                // The white cat's ring fills anticlockwise, the black cat's clockwise.
+                &[data-hold-cat="white"] .cat-ring {
+                    transform: rotate(-90deg) scaleY(-1);
+                }
+
                 &.is-holding .cat-ring-track {
                     opacity: 1;
                 }
@@ -3597,4 +3602,120 @@ html[data-theme-shift="dawn"] {
 
 @keyframes moon-theme-hold {
     from, to { opacity: 1; }
+}
+
+// Sparks when the avatar's ring fills (cat-eyes.js).
+.cat-burst {
+    position: fixed;
+    z-index: 1000;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+
+    i {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+    }
+
+    .cat-burst-wave {
+        box-sizing: border-box;
+        border: 5px solid var(--burst-colour, #ffd24a);
+        border-radius: 50%;
+        box-shadow: 0 0 14px var(--burst-colour, #ffd24a), inset 0 0 10px var(--burst-colour, #ffd24a);
+    }
+
+    .cat-burst-spark {
+        border-radius: 3px;
+        box-shadow: 0 0 5px rgba(255, 190, 60, .8);
+    }
+}
+
+// A post's two languages (article-language.js). One shows at a time. Before any choice:
+// posts written in Chinese show Chinese, others follow the site's language.
+.article-lang-switch {
+    margin: 0 0 1em;
+}
+
+.article-lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border: 1px solid var(--moon-border, rgba(127, 127, 127, .4));
+    border-radius: 999px;
+    background: transparent;
+    color: var(--moon-muted, #777);
+    font: inherit;
+    font-size: .85em;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, transform .15s ease;
+
+    &:hover {
+        color: var(--moon-link, #356b9b);
+        border-color: currentColor;
+    }
+
+    &:active {
+        transform: scale(.96);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--moon-accent, #356b9b);
+        outline-offset: 2px;
+    }
+}
+
+.article-lang-stage {
+    position: relative;
+}
+
+// The old language, lifted over the new one while its letters drift off.
+.article-lang-stage > .article-lang-body.is-leaving {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+.article-lang-body .motto-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.article-lang-body .motto-char {
+    display: inline-block;
+}
+
+.article-lang {
+    .article-lang-body,
+    .article-lang-label {
+        display: none;
+    }
+}
+
+// The language on show, for the body and for the button's label.
+@mixin article-language($lang) {
+    .article-lang-stage > .article-lang-body[data-article-lang="#{$lang}"] {
+        display: block;
+    }
+
+    .article-lang-label[data-for="#{$lang}"] {
+        display: inline;
+    }
+}
+
+html[lang="en"] .article-lang[data-primary="en"]:not([data-show]),
+.article-lang[data-show="en"] {
+    @include article-language("en");
+}
+
+html[lang="zh-CN"] .article-lang:not([data-show]),
+.article-lang[data-primary="zh-CN"]:not([data-show]),
+.article-lang[data-show="zh-CN"] {
+    @include article-language("zh-CN");
 }
