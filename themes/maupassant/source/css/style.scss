@@ -3719,3 +3719,14 @@ html[lang="zh-CN"] .article-lang:not([data-show]),
 .article-lang[data-show="zh-CN"] {
     @include article-language("zh-CN");
 }
+
+// While the languages swap, bullets and list numbers fade with --deco (article-language.js).
+@property --deco {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 1;
+}
+
+.article-lang-body.is-swapping li::marker {
+    color: color-mix(in srgb, currentColor calc(var(--deco) * 100%), transparent);
+}

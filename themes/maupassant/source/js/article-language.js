@@ -55,6 +55,39 @@
   // Pictures and other blocks that are not made of letters.
   const blocks = body => [...body.querySelectorAll('img, video, iframe, table, pre, hr')].filter(el => onScreen(el.getBoundingClientRect()));
 
+  // The marks that are not letters: bullets and list numbers (through --deco, see the CSS)
+  // and the lines, borders and tinted backgrounds around headings, quotes, tables and code.
+  // The two languages put them at different heights, so the old ones fade away before the
+  // new ones fade in, and the two sets are never both on show.
+  function fadeMarks(body, appearing, options) {
+    const clear = 'rgba(0, 0, 0, 0)';
+    const runs = [];
+    const frames = (shown, hidden) => (appearing ? [hidden, shown] : [shown, hidden]);
+    for (const el of body.querySelectorAll('*')) {
+      if (!onScreen(el.getBoundingClientRect())) continue;
+      const style = getComputedStyle(el);
+      const shown = {};
+      const hidden = {};
+      for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+        if (parseFloat(style[`border${side}Width`]) > 0) {
+          shown[`border${side}Color`] = style[`border${side}Color`];
+          hidden[`border${side}Color`] = clear;
+        }
+      }
+      if (style.backgroundColor !== clear && style.backgroundColor !== 'transparent') {
+        shown.backgroundColor = style.backgroundColor;
+        hidden.backgroundColor = clear;
+      }
+      if (style.boxShadow !== 'none') {
+        shown.boxShadow = style.boxShadow;
+        hidden.boxShadow = 'none';
+      }
+      if (Object.keys(shown).length) runs.push(el.animate(frames(shown, hidden), options));
+    }
+    runs.push(body.animate(frames({ '--deco': 1 }, { '--deco': 0 }), options));
+    return runs;
+  }
+
   function swap(box) {
     if (busy.has(box)) return;
     const current = shownLanguage(box);
@@ -75,6 +108,12 @@
       return (way < 0 ? 1 - across : across) * 380 + Math.min(Math.max(rect.top, 0) / window.innerHeight, 1) * 120;
     };
 
+    const stage = from.parentElement;
+    const oldHeight = from.offsetHeight;
+    from.classList.add('is-swapping');
+    to.classList.add('is-swapping');
+    // Measured and faded before the text is split, while everything is still in place.
+    const oldMarks = fadeMarks(from, false, { duration: 240, easing: 'ease-out', fill: 'forwards' });
     const old = split(from);
     const delays = old.letters.map(letter => wave(letter.getBoundingClientRect()) + Math.random() * 60);
     const oldBlocks = blocks(from);
@@ -96,6 +135,15 @@
         { duration: 520, delay: 120, easing: 'ease-in', fill: 'forwards' });
     }
 
+    // The rest of the page glides to the new length instead of jumping to it. The clip only
+    // trims the bottom edge; letters can still drift past the top and sides.
+    const clip = 'inset(-40px -120px 0px -120px)';
+    const resize = stage.animate(
+      [{ height: `${oldHeight}px`, clipPath: clip }, { height: `${to.offsetHeight}px`, clipPath: clip }],
+      { duration: 760, delay: 160, easing: 'cubic-bezier(.6, 0, .25, 1)', fill: 'both' }
+    );
+    // The new marks wait until the old ones have gone and the new words are arriving.
+    const newMarks = fadeMarks(to, true, { duration: 480, delay: 640, easing: 'ease-in-out', fill: 'backwards' });
     const fresh = split(to);
     const runs = fresh.letters.map((letter, index) => letter.animate([
       { transform: `translate(${-way * 16}px, ${index % 2 ? 5 : -5}px)`, opacity: 0 },
@@ -109,7 +157,9 @@
     setTimeout(() => {
       from.classList.remove('is-leaving');
       for (const block of oldBlocks) block.getAnimations().forEach(animation => animation.cancel());
-      runs.forEach(animation => animation.cancel());
+      [...runs, ...oldMarks, ...newMarks, resize].forEach(animation => animation.cancel());
+      from.classList.remove('is-swapping');
+      to.classList.remove('is-swapping');
       old.restore();
       fresh.restore();
       busy.delete(box);
