@@ -3472,17 +3472,28 @@ html[data-moon-theme] body .page-navigator > a:focus-visible {
     }
 }
 
-// Moonlight on the title: the letters either side of the moon pick up a warm sheen on the side
-// facing it, and a faint glow. How bright depends on the moon's phase (moon.js sets
-// --moonlight, 0..1). The sheen is a copy of the letter filled with a gradient that only
-// shows on the moon's side.
+// Moonlight on the title: each letter beside the moon picks up a warm sheen on the side facing
+// it, as far as that side of the moon is lit (moon.js sets --moonlight-left / -right, 0..1).
+// --lit is a registered number so it can ease along a curve while the moon steps.
+@property --lit {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --breath {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 1;
+}
+
 #header .site-name .site-title-link .moonlit-letter {
     position: relative;
     color: inherit;
-    --glow: calc(var(--moonlight, .6) * .6);
-    text-shadow: var(--glow-x, 2px) 0 7px rgba(255, 214, 110, var(--glow));
-    transition: text-shadow .5s ease;
+    text-shadow: var(--glow-x, 2px) 0 7px rgba(255, 214, 110, calc(var(--lit) * .6));
+    transition: --lit 1.2s cubic-bezier(.45, 0, .25, 1);
 
+    // The sheen is a copy of the letter filled with a gradient that only shows by the moon.
     &::after {
         content: attr(data-letter);
         position: absolute;
@@ -3493,13 +3504,17 @@ html[data-moon-theme] body .page-navigator > a:focus-visible {
         -webkit-background-clip: text;
         background-clip: text;
         background-image: linear-gradient(var(--sheen-to, 90deg), transparent 15%, rgba(255, 214, 110, .6) 52%, rgba(255, 240, 190, 1) 100%);
-        opacity: var(--moonlight, .6);
+        opacity: calc(var(--lit) * var(--breath));
         pointer-events: none;
-        transition: opacity .5s ease;
         animation: moonlit-breathe 5s ease-in-out infinite;
     }
 
+    &.lit-from-right {
+        --lit: var(--moonlight-left, 0);
+    }
+
     &.lit-from-left {
+        --lit: var(--moonlight-right, 0);
         --sheen-to: 270deg;
         --glow-x: -2px;
     }
@@ -3507,12 +3522,74 @@ html[data-moon-theme] body .page-navigator > a:focus-visible {
 
 // The sheen swells and fades a little, like light on a moving surface.
 @keyframes moonlit-breathe {
-    0%, 100% { opacity: calc(var(--moonlight, .6) * .75); }
-    50% { opacity: var(--moonlight, .6); }
+    0%, 100% { --breath: .78; }
+    50% { --breath: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     #header .site-name .site-title-link .moonlit-letter::after {
         animation: none;
     }
+}
+
+// Day and night through the moon (moon.js): the daytime picture is the one that moves. At dusk
+// it shrinks from the page edges into the moon; at dawn it spreads out of it. The rim of the
+// circle is a wide soft gradient, so dark and light melt into each other.
+@property --moon-radius {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+html[data-theme-shift] {
+    &::view-transition-old(root),
+    &::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    // Keeps the old picture alive while the new one animates.
+    &::view-transition-old(root) {
+        animation: moon-theme-hold 1.1s linear both;
+    }
+}
+
+html[data-theme-shift="dusk"] {
+    &::view-transition-new(root) {
+        z-index: 1;
+    }
+
+    &::view-transition-old(root) {
+        z-index: 2;
+        -webkit-mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 calc(var(--moon-radius) - 220px), transparent var(--moon-radius));
+        mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 calc(var(--moon-radius) - 220px), transparent var(--moon-radius));
+        animation: moon-dusk 1.1s cubic-bezier(.65, 0, .3, 1) both;
+    }
+}
+
+html[data-theme-shift="dawn"] {
+    &::view-transition-old(root) {
+        z-index: 1;
+    }
+
+    &::view-transition-new(root) {
+        z-index: 2;
+        -webkit-mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 calc(var(--moon-radius) - 220px), transparent var(--moon-radius));
+        mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 calc(var(--moon-radius) - 220px), transparent var(--moon-radius));
+        animation: moon-dawn 1.1s cubic-bezier(.65, 0, .3, 1) both;
+    }
+}
+
+@keyframes moon-dusk {
+    from { --moon-radius: calc(var(--moon-reach) + 220px); }
+    to { --moon-radius: 0px; }
+}
+
+@keyframes moon-dawn {
+    from { --moon-radius: 0px; }
+    to { --moon-radius: calc(var(--moon-reach) + 220px); }
+}
+
+@keyframes moon-theme-hold {
+    from, to { opacity: 1; }
 }

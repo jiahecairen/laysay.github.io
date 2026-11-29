@@ -17,15 +17,22 @@
   let longPressed = false;
   let heldKey = null;
 
-  // How much light each phase gives, for the sheen on the title letters beside the moon.
+  // Light reaching the title letters on each side of the moon, [left (Y), right (S)].
+  // A waxing moon is lit on its right, a waning one on its left. The dark side gets nothing,
+  // except that a quarter spills a trace round to it and a gibbous rather more.
   const moonlight = {
-    'waxing-gibbous': 0.8, full: 1, 'waning-gibbous': 0.8, 'last-quarter': 0.55,
-    'waning-crescent': 0.3, new: 0.08, 'waxing-crescent': 0.3, 'first-quarter': 0.55
+    new: [0, 0],
+    'waxing-crescent': [0, 0.4], 'first-quarter': [0.08, 0.65], 'waxing-gibbous': [0.28, 0.88],
+    full: [1, 1],
+    'waning-gibbous': [0.88, 0.28], 'last-quarter': [0.65, 0.08], 'waning-crescent': [0.4, 0]
   };
 
   function renderPhase() {
     const palette = palettes[ids[phaseIndex]];
-    root.style.setProperty('--moonlight', String(moonlight[ids[phaseIndex]] ?? 0.6));
+    // The CSS eases between these, so the letters glide while the moon itself steps.
+    const [left, right] = moonlight[ids[phaseIndex]] ?? [0.5, 0.5];
+    root.style.setProperty('--moonlight-left', String(left));
+    root.style.setProperty('--moonlight-right', String(right));
     for (const moon of moons) moon.textContent = palette.emoji;
     document.title = document.title.replace(/(Lay)[🌑🌒🌓🌔🌕🌖🌗🌘](Say)/u, '$1' + palette.emoji + '$2');
     if (moonToggle) {
@@ -45,7 +52,38 @@
     if (moonToggle) moonToggle.setAttribute('aria-pressed', String(root.classList.contains('dark-mode')));
   }
 
+  // Switch colours with the moon at the centre: night closes in from the edges of the page
+  // down into the moon, and day spreads out from the moon. `change` does the actual switch.
+  let themeShift = null;
+  function shiftTheme(toDark, change) {
+    const wasDark = root.classList.contains('dark-mode');
+    if (!document.startViewTransition || reducedMotion.matches || !moonToggle || toDark === wasDark) {
+      change();
+      return;
+    }
+    themeShift?.skipTransition();
+    const moon = moonToggle.getBoundingClientRect();
+    const x = moon.left + moon.width / 2;
+    const y = moon.top + moon.height / 2;
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty('--moon-x', x + 'px');
+    root.style.setProperty('--moon-y', y + 'px');
+    root.style.setProperty('--moon-reach', Math.ceil(reach) + 'px');
+    root.dataset.themeShift = toDark ? 'dusk' : 'dawn';
+    const transition = document.startViewTransition(change);
+    themeShift = transition;
+    transition.finished.finally(() => {
+      if (themeShift !== transition) return;
+      themeShift = null;
+      delete root.dataset.themeShift;
+    });
+  }
+
   function applyPalette(id) {
+    shiftTheme(Boolean(palettes[id].dark), () => setPalette(id));
+  }
+
+  function setPalette(id) {
     root.dataset.moonTheme = id;
     root.classList.remove('twilight-mode');
     root.classList.toggle('dark-mode', palettes[id].dark);
@@ -170,13 +208,16 @@
         longPressed = false;
         return;
       }
-      delete root.dataset.moonTheme;
-      root.classList.remove('twilight-mode');
-      root.classList.toggle('dark-mode');
-      cookie('moon-theme', '');
-      cookie('twilight', 'disabled');
-      cookie('dark', root.classList.contains('dark-mode') ? 'enabled' : 'disabled');
-      updatePressed();
+      const toDark = !root.classList.contains('dark-mode');
+      shiftTheme(toDark, () => {
+        delete root.dataset.moonTheme;
+        root.classList.remove('twilight-mode');
+        root.classList.toggle('dark-mode', toDark);
+        cookie('moon-theme', '');
+        cookie('twilight', 'disabled');
+        cookie('dark', toDark ? 'enabled' : 'disabled');
+        updatePressed();
+      });
     });
   }
 
