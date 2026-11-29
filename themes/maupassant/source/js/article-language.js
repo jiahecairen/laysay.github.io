@@ -88,26 +88,10 @@
     return runs;
   }
 
-  function setTitleLanguage(post, language) {
-    const title = post?.querySelector('.article-title');
-    if (!title) return;
-    if (reduceMotion.matches || !title.animate) {
-      title.dataset.titleShow = language;
-      return;
-    }
-    title.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-8px)' }],
-      { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
-      title.dataset.titleShow = language;
-      title.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 300, easing: 'ease-out', fill: 'forwards' });
-    });
-  }
-
   function swap(box) {
     if (busy.has(box)) return;
     const current = shownLanguage(box);
     const next = current === 'en' ? 'zh-CN' : 'en';
-    setTitleLanguage(box.closest('.post'), next);
     const from = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${current}"]`);
     const to = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${next}"]`);
     if (reduceMotion.matches || !from.animate) {
