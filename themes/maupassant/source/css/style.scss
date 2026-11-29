@@ -3638,6 +3638,17 @@ html[data-theme-shift="dawn"] {
     margin: 0 0 1em;
 }
 
+@media (min-width: 768px) {
+    .article-page { position: relative; }
+    .article-page > .post-content > .article-lang > .article-lang-switch {
+        position: absolute;
+        top: 5.1em;
+        right: 8.8em;
+        margin: 0;
+        z-index: 2;
+    }
+}
+
 .article-lang-toggle {
     display: inline-flex;
     align-items: center;

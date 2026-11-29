@@ -5,7 +5,7 @@
   const reset = document.getElementById('text-reset');
   if (!smaller || !larger || !reset) return;
 
-  let size = Math.round((Number(root.style.getPropertyValue('--reading-scale')) || 1) * 100);
+  let size = Math.round((Number(root.style.getPropertyValue('--reading-scale')) || 1.1) * 100);
 
   function update(value, persist = false) {
     size = Math.max(80, Math.min(160, value));
@@ -20,6 +20,6 @@
 
   smaller.addEventListener('click', () => update(size - 10, true));
   larger.addEventListener('click', () => update(size + 10, true));
-  reset.addEventListener('click', () => update(100, true));
+  reset.addEventListener('click', () => update(110, true));
   update(size);
 })();

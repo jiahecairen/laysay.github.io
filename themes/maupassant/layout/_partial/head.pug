@@ -20,6 +20,7 @@ head
     try {
       const size = Number(localStorage.getItem('laysay-text-size'));
       if (size >= 80 && size <= 160) document.documentElement.style.setProperty('--reading-scale', size / 100);
+      else document.documentElement.style.setProperty('--reading-scale', '1.1');
     } catch {}
     const languageEntry = /^\/(cn|en)(?:\/|\/index.html)?$/.exec(location.pathname);
     const explicitLanguage = languageEntry ? (languageEntry[1] === 'cn' ? 'zh-CN' : 'en') : null;
