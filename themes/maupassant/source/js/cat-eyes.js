@@ -6,7 +6,8 @@
 // wiggles slowly nearby, watches the caret while you type a search, nods when you finish
 // reading an article, and puffs up its tail when the page scrolls very fast.
 // On wide screens the title moon is its light: the long shadow falls away from the moon.
-// Holding the avatar down fills a ring around it and swaps between the black and the white cat.
+// A click makes the cat turn round; holding the avatar down fills a ring around it and swaps
+// between the black and the white cat.
 (() => {
   const avatar = document.querySelector('.info-avatar');
   const headEl = avatar?.querySelector('.cat-head');
@@ -96,7 +97,31 @@
       centroid: { x: CANVAS / 2, y: CANVAS / 2 }
     };
     avatar.style.setProperty('--cat-ring', data.ring);
+    // 1 as drawn, -1 after it has turned round; each cat keeps its own.
+    cat.mirror = variant.querySelector('.cat-mirror');
+    face(readTurned()[cat.name] ? -1 : 1);
     buildSilhouette(cat);
+  }
+
+  // ---- Turning round: a click makes the cat spin to face the other way.
+  const TAP_MS = 260; // shorter than this is a click; longer starts filling the swap ring
+  const TURN_MS = 640;
+  let turning = false;
+
+  function readTurned() {
+    try {
+      return JSON.parse(localStorage.getItem('laysay-cat-turned')) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  // Everything worked out on screen is flipped left-right inside a cat that has turned.
+  function face(side) {
+    cat.flip = side;
+    cat.mirror.style.transform = side < 0 ? 'scaleX(-1)' : '';
+    // The head sways about the neck, which changes sides too.
+    rig.style.transformOrigin = side < 0 ? '60% 88%' : '40% 88%';
   }
 
   // ---- Light and shadow: the title moon is the lamp, so the long shadow falls away from it.
@@ -306,7 +331,8 @@
   function aim(target) {
     if (!target) return { x: 0, y: 0, tilt: 0 };
     const { box, scale } = avatarBox();
-    const dx = target.x - (box.left + (cat.gaze.x + ORIGIN.x) * scale);
+    const gazeAcross = (cat.gaze.x + ORIGIN.x) * scale;
+    const dx = target.x - (cat.flip < 0 ? box.right - gazeAcross : box.left + gazeAcross);
     const dy = target.y - (box.top + (cat.gaze.y + ORIGIN.y) * scale);
     const distance = Math.hypot(dx, dy) || 1;
     // Full look once the pointer is about two avatars away; gentler when it is close.
@@ -531,6 +557,60 @@
     }, total + 50);
   }
 
+  // A little crouch, a hop, a quick spin through the narrow side-on moment, and a soft
+  // landing facing the other way.
+  function turnRound() {
+    if (turning || panning) return;
+    const spinning = cat;
+    const from = spinning.flip;
+    const to = -from;
+    const turned = readTurned();
+    turned[spinning.name] = to < 0;
+    try {
+      localStorage.setItem('laysay-cat-turned', JSON.stringify(turned));
+    } catch {
+      // The turn still works for this visit.
+    }
+    // Half way round: swap sides while the cat is at its narrowest and blurred by speed.
+    const cross = () => {
+      face(to);
+      // Mirror the shadow's inner angle so it keeps falling the same way on screen.
+      shadowAngle = Math.PI - shadowAngle;
+      drawnAngle = null;
+      start();
+    };
+    poke(performance.now());
+    if (reduceMotion.matches || !spinning.mirror.animate) {
+      cross();
+      return;
+    }
+    turning = true;
+    const pose = (lift, side, width, height, blur = 0) => ({
+      transform: `translateY(${lift}%) scale(${side * width}, ${height})`,
+      filter: `blur(${blur}px)`
+    });
+    spinning.mirror.animate([
+      { ...pose(0, from, 1, 1), offset: 0, easing: 'ease-out' },
+      { ...pose(2.5, from, 1.05, 0.93), offset: 0.17, easing: 'cubic-bezier(.4, 0, .8, .6)' },
+      { ...pose(-6, from, 0.74, 1.06, 0.3), offset: 0.38, easing: 'linear' },
+      { ...pose(-8, from, 0.34, 1.08, 1.4), offset: 0.499, easing: 'step-end' },
+      { ...pose(-8, to, 0.34, 1.08, 1.4), offset: 0.5, easing: 'linear' },
+      { ...pose(-6, to, 0.78, 1.05, 0.3), offset: 0.63, easing: 'cubic-bezier(.3, .4, .6, 1)' },
+      { ...pose(2.5, to, 1.06, 0.92), offset: 0.81, easing: 'ease-out' },
+      { ...pose(-0.8, to, 0.98, 1.02), offset: 0.91, easing: 'ease-in-out' },
+      { ...pose(0, to, 1, 1), offset: 1 }
+    ], { duration: TURN_MS });
+    flick.velocity += 70; // the tail swings out with the spin
+    setTimeout(() => {
+      if (cat === spinning) cross();
+    }, TURN_MS / 2);
+    setTimeout(() => {
+      turning = false;
+      blinkAt = performance.now() + 80; // a blink as it settles
+      start();
+    }, TURN_MS);
+  }
+
   // The full ring bursts: a shockwave, a flick of the avatar and sparks flung off the rim,
   // carried along the way the ring was filling. Drawn on the page itself so the sidebar's
   // edges never clip it.
@@ -596,7 +676,7 @@
   // circle, the other slides in, and the background colour fades between them.
   let panning = false;
   function swapCat() {
-    if (panning) return;
+    if (panning || turning) return;
     const next = cat.name === 'black' ? 'white' : 'black';
     try {
       localStorage.setItem('laysay-cat', next);
@@ -643,7 +723,7 @@
 
     // Long press: the ring fills while held, then the cats swap.
     if (hold) {
-      const progress = clamp((now - hold.start) / HOLD_MS, 0, 1);
+      const progress = clamp((now - hold.start - TAP_MS) / (HOLD_MS - TAP_MS), 0, 1);
       ringShown = progress;
       lastActive = now;
       if (progress >= 1) {
@@ -776,7 +856,7 @@
     iris.y = ease(iris.y, wantY, 0.12 * dt);
     for (const pupil of cat.pupils) {
       const free = (1 - dizzy) * awake * (1 - happy);
-      pupil.x = ease(pupil.x, look.x * pupil.maxX * free, 0.25 * dt);
+      pupil.x = ease(pupil.x, look.x * cat.flip * pupil.maxX * free, 0.25 * dt);
       pupil.y = ease(pupil.y, look.y * pupil.maxY * free, 0.25 * dt);
       pupil.node.setAttribute('transform', `translate(${(pupil.x + pupil.cx).toFixed(2)} ${(pupil.y + pupil.cy).toFixed(2)}) scale(${iris.x.toFixed(3)} ${iris.y.toFixed(3)}) translate(${-pupil.cx} ${-pupil.cy})`);
       pupil.node.style.opacity = (1 - dizzy).toFixed(3);
@@ -803,7 +883,8 @@
       const x = cat.zzzFrom.x + cycle * 22 + Math.sin(cycle * Math.PI * 2) * 3;
       const y = cat.zzzFrom.y - cycle * 52;
       const size = 0.55 + cycle * 0.7;
-      zee.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${size.toFixed(2)})`);
+      // A turned cat's Zs are flipped back so they still read the right way round.
+      zee.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(size * cat.flip).toFixed(2)} ${size.toFixed(2)})`);
       zee.style.opacity = (clamp((sleep - 0.8) * 5, 0, 1) * Math.sin(cycle * Math.PI) * 0.95).toFixed(3);
     });
 
@@ -839,7 +920,8 @@
     // The shadow falls away from the moon. The cat's own tilt is undone, so the shadow keeps
     // its direction however the head moves.
     lightAngle = measureLight();
-    const wantShadow = lightAngle - (turn * Math.PI) / 180;
+    const onScreen = lightAngle - (turn * Math.PI) / 180;
+    const wantShadow = cat.flip < 0 ? Math.PI - onScreen : onScreen;
     shadowAngle += angleGap(shadowAngle, wantShadow) * Math.min(0.2 * dt, 1);
     if (drawnAngle === null || Math.abs(angleGap(drawnAngle, shadowAngle)) > 0.012) drawShadow();
 
@@ -927,7 +1009,11 @@
     avatar.classList.add('is-holding');
     start();
   });
-  window.addEventListener('pointerup', cancelHold);
+  window.addEventListener('pointerup', event => {
+    const tapped = hold && performance.now() - hold.start < TAP_MS && avatar.contains(event.target);
+    cancelHold();
+    if (tapped) turnRound();
+  });
   window.addEventListener('pointercancel', cancelHold);
   window.addEventListener('blur', cancelHold);
   avatar.addEventListener('contextmenu', event => event.preventDefault());

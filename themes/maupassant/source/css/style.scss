@@ -329,6 +329,7 @@ div {
                     .cat-mirror {
                         position: absolute;
                         inset: 0;
+                        transform-origin: 50% 90%; // it turns and lands on its feet
                     }
 
                     &[hidden] {

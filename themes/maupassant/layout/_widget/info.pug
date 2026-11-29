@@ -97,6 +97,13 @@ mixin catArt(c, first)
       //- Show the cat chosen last time before the first paint.
       script.
         (function () {
+          // A cat that was turned round stays that way, from the first paint.
+          try {
+            var turned = JSON.parse(localStorage.getItem('laysay-cat-turned')) || {};
+            document.currentScript.parentNode.querySelectorAll('.cat-variant').forEach(function (variant) {
+              if (turned[variant.dataset.cat]) variant.querySelector('.cat-mirror').style.transform = 'scaleX(-1)';
+            });
+          } catch (error) {}
           var choice;
           try { choice = localStorage.getItem('laysay-cat'); } catch (error) {}
           if (choice !== 'white') return;
