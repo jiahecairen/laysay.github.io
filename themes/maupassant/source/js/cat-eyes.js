@@ -429,17 +429,87 @@
     }
   }
 
-  // Each cat has its own line under the avatar; the new one fades in as the cats swap.
+  // Each cat has its own line under the avatar. On a swap the old line drifts away letter by
+  // letter the way the camera pans, bobbing up and down as it goes, starting from the letter
+  // at its trailing end; the new line gathers in letter by letter from the side its cat
+  // arrives on.
   const mottos = [...document.querySelectorAll('.info-motto')];
-  function showMotto(name) {
-    for (const motto of mottos) {
-      const mine = motto.dataset.cat === name;
-      if (mine === !motto.hidden) continue;
-      motto.hidden = !mine;
-      if (mine && !reduceMotion.matches && motto.animate) {
-        motto.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'ease-out' });
+  const mottoRuns = new Map();
+
+  // Wrap every character of the language on show in its own span, keeping the language spans.
+  function splitMotto(motto) {
+    const chars = [];
+    const parts = motto.children.length ? [...motto.children] : [motto];
+    for (const part of parts.filter(part => part.getClientRects().length)) {
+      const letters = Array.from(part.textContent);
+      part.textContent = '';
+      for (const letter of letters) {
+        const span = document.createElement('span');
+        span.className = 'motto-char';
+        span.textContent = letter;
+        part.append(span);
+        chars.push(span);
       }
     }
+    return chars;
+  }
+
+  function joinMotto(motto) {
+    for (const part of motto.children.length ? [...motto.children] : [motto]) {
+      if (part.querySelector('.motto-char')) part.textContent = part.textContent;
+    }
+  }
+
+  function showMotto(name, way) {
+    for (const motto of mottos) {
+      mottoRuns.get(motto)?.forEach(animation => animation.cancel());
+      mottoRuns.delete(motto);
+      motto.classList.remove('is-leaving');
+      joinMotto(motto);
+    }
+    const leaving = mottos.find(motto => !motto.hidden && motto.dataset.cat !== name);
+    const coming = mottos.find(motto => motto.dataset.cat === name);
+    if (!coming) return;
+    coming.hidden = false;
+    if (!leaving) return;
+    if (reduceMotion.matches || !coming.animate) {
+      leaving.hidden = true;
+      return;
+    }
+    // way is -1 when the camera pans so things leave to the left, +1 to the right.
+    leaving.classList.add('is-leaving');
+    const out = splitMotto(leaving);
+    // Leaving to the left starts from the rightmost letter, and the other way round.
+    if (way < 0) out.reverse();
+    const runs = out.map((letter, index) => {
+      const drift = way * (36 + Math.random() * 24);
+      const bob = (index % 2 ? 1 : -1) * (5 + Math.random() * 4);
+      return letter.animate([
+        { transform: 'translate(0, 0)', opacity: 1 },
+        { transform: `translate(${drift * 0.35}px, ${bob}px)`, opacity: 0.8, offset: 0.35 },
+        { transform: `translate(${drift * 0.7}px, ${-bob * 0.8}px)`, opacity: 0.4, offset: 0.7 },
+        { transform: `translate(${drift}px, ${bob * 0.5}px)`, opacity: 0 }
+      ], { duration: 650, delay: index * 28, easing: 'ease-in', fill: 'forwards' });
+    });
+    const gathered = splitMotto(coming);
+    // The new line builds up from the side its cat comes in from.
+    if (way < 0) gathered.reverse();
+    gathered.forEach((letter, index) => {
+      runs.push(letter.animate([
+        { transform: `translate(${-way * 14}px, ${index % 2 ? 4 : -4}px)`, opacity: 0 },
+        { transform: 'translate(0, 0)', opacity: 1 }
+      ], { duration: 420, delay: 220 + index * 24, easing: 'ease-out', fill: 'backwards' }));
+    });
+    mottoRuns.set(coming, runs);
+    const total = Math.max(650 + out.length * 28, 640 + gathered.length * 24);
+    setTimeout(() => {
+      if (mottoRuns.get(coming) !== runs) return;
+      mottoRuns.delete(coming);
+      leaving.hidden = true;
+      leaving.classList.remove('is-leaving');
+      joinMotto(leaving);
+      joinMotto(coming);
+    }, total + 50);
   }
 
   // Swap to the other cat like a camera panning across: the current cat slides out of the
@@ -460,7 +530,7 @@
     incoming.hidden = false;
     headEl.dataset.cat = next;
     bindCat(incoming);
-    showMotto(next);
+    showMotto(next, next === 'white' ? -1 : 1);
     startled = 0.5;
     lastActive = performance.now();
     if (reduceMotion.matches || !incoming.animate) {

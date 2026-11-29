@@ -395,8 +395,28 @@ div {
                 }
             }
 
+            .info-mottos {
+                position: relative;
+            }
+
             .info-motto[hidden] {
                 display: none;
+            }
+
+            // The outgoing line sits over the incoming one while its letters drift away.
+            .info-motto.is-leaving {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                margin-top: 0;
+                pointer-events: none;
+            }
+
+            .motto-char {
+                display: inline-block;
+                white-space: pre;
+                will-change: transform, opacity;
             }
 
             a.info-icon {

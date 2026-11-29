@@ -6,7 +6,7 @@
 -
   var cats = [
     {
-      name: 'black', img: 'img/avatar-cat-black.png', label: 'LaySay black cat',
+      name: 'black', img: 'img/avatar-cat-black.png', label: 'Rain, the black cat',
       bg: '#fdac01', ring: '#04b6f9', shadow: 0.28,
       gaze: '62 120', stars: '82 62 34 9', zzz: '118 74', hearts: '8 78',
       tail: { d: 'M157 198 C178 176 174 130 148.5 118', base: '157 198', pose: '178 176 174 130 148.5 118', width: 11.5, color: '#000' },
@@ -17,7 +17,7 @@
       ]
     },
     {
-      name: 'white', img: 'img/avatar-cat-white.png', label: 'LaySay white cat',
+      name: 'white', img: 'img/avatar-cat-white.png', label: 'Rainbow, the white cat',
       bg: '#04b6f9', ring: '#fdac01', shadow: 0.15,
       gaze: '136 117', stars: '100 60 34 9', zzz: '128 66', hearts: '6 80',
       tail: { d: 'M42 200 C14 178 18 122 45 113.5', base: '42 200', pose: '14 178 18 122 45 113.5', width: 13.5, color: '#fff' },
@@ -109,9 +109,11 @@ mixin catArt(c, first)
             motto.hidden = motto.dataset.cat !== 'white';
           });
         })();
-    //- Each cat has its own line; the one for the cat on show is visible.
-    p.info-motto(data-cat='black')!= bilingual_text(theme.info.discription, theme.info.discription_zh || '相伴出于心愿。')
-    p.info-motto(data-cat='white', hidden)!= bilingual_text(theme.info.discription_white || 'Free by nature.', theme.info.discription_white_zh || '生性自由。')
+    //- Each cat has its own line; the one for the cat on show is visible. On a swap the old
+    //- line drifts away letter by letter while the new one gathers in its place.
+    .info-mottos
+      p.info-motto(data-cat='black')!= bilingual_text(theme.info.discription || 'Where rain wanders.', theme.info.discription_zh || '雨之所往。')
+      p.info-motto(data-cat='white', hidden)!= bilingual_text(theme.info.discription_white || 'Where colors bloom.', theme.info.discription_white_zh || '虹之所绽。')
     - for (var i in theme.info.outlinkitem)
       a.info-icon(href=theme.info.outlinkitem[i].outlink, title=theme.info.outlinkitem[i].message, target='_blank', style='margin-inline:5px')
         i.fa(class='fa-' + theme.info.outlinkitem[i].name + '-square', style='margin-inline:5px')
