@@ -3491,7 +3491,7 @@ html[data-moon-theme] body .page-navigator > a:focus-visible {
     position: relative;
     color: inherit;
     text-shadow: var(--glow-x, 2px) 0 7px rgba(255, 214, 110, calc(var(--lit) * .6));
-    transition: --lit 1.2s cubic-bezier(.45, 0, .25, 1);
+    transition: --lit var(--light-time, 1200ms) cubic-bezier(.45, 0, .25, 1);
 
     // The sheen is a copy of the letter filled with a gradient that only shows by the moon.
     &::after {

@@ -1,7 +1,7 @@
 // The sidebar cat is alive: pupils follow the pointer, the head sways toward it,
 // the tail swishes on its own, it blinks now and then, circling the pointer around it
 // fast makes it dizzy, stroking it makes it purr, leaving it alone sends it to sleep,
-// its pupils slowly adjust when the page gets brighter or darker, and it hangs on tight when the
+// its pupils react when the page gets brighter or darker, and it hangs on tight when the
 // footer moon sends the page whooshing back to the top. It also crouches when the pointer
 // wiggles slowly nearby, watches the caret while you type a search, nods when you finish
 // reading an article, and puffs up its tail when the page scrolls very fast.
@@ -228,8 +228,10 @@
   const HOLD_MS = 1100;
   let hold = null;
   let ringShown = 0;
-  // Pupil size follows page brightness, drifting gently after the colours change.
+  // Light reflex: steady pupil size follows page brightness; a sudden change overshoots.
   let light = pageLight();
+  let reflex = 0; // < 0 just got brighter (squeeze), > 0 just got darker (widen)
+  let glare = 0; // brief squint when the page suddenly brightens
   const iris = { x: 1 + 0.12 * (1 - light), y: 1 + 0.06 * (1 - light) };
   let visible = true;
   let frame = 0;
@@ -273,11 +275,14 @@
   }
 
   function checkLight() {
-    // While day and night are sweeping across the page the old picture is a still; changing
-    // the eyes now would make them jump as the edge passes over the cat.
+    // While day and night are sweeping across the page the old picture is a still, so the eyes
+    // wait for the sweep to finish and then react in full view.
     if (document.documentElement.dataset.themeShift) return;
     const next = pageLight();
-    if (Math.abs(next - light) > 0.02) {
+    const change = next - light;
+    if (Math.abs(change) > 0.02) {
+      reflex = clamp(reflex - change * 1.6, -1, 1);
+      if (change > 0.1) glare = Math.min(1, change * 0.9);
       light = next;
       start();
     }
@@ -604,8 +609,8 @@
     const nodLid = nodStart >= 0 ? Math.sin(Math.PI * clamp((now - nodStart) / 900, 0, 1)) * 0.5 : 0;
     const lid = Math.max(clamp(sleep * 1.15, 0, 1), slowBlink, nodLid, dizzy ? 0 : blinkShape(now)) * (1 - startled);
     for (const eye of cat.lids) {
-      const topShut = Math.max(lid, 0.8 * happy * (1 - startled));
-      const bottomShut = Math.max(lid, 0.4 * happy * (1 - startled));
+      const topShut = Math.max(lid, 0.8 * happy * (1 - startled), glare);
+      const bottomShut = Math.max(lid, 0.4 * happy * (1 - startled), glare * 0.5);
       const topEdge = eye.start + eye.height * 0.6 * topShut;
       const bottomEdge = eye.end - eye.height * 0.4 * bottomShut;
       eye.top.setAttribute('d', lidPath(eye, topEdge, eye.arch, eye.start - LID_SPARE));
@@ -683,16 +688,17 @@
       tilt: pointerLook.tilt * (1 - rush)
     };
     const awake = 1 - sleep;
-    // The painted size on a bright page, a little wider on a dark one.
+    reflex = ease(reflex, 0, 0.022 * dt);
+    glare = ease(glare, 0, 0.04 * dt);
+    // Steady size is the painted size on a bright page and a little wider on a dark one;
+    // only the brief reflex after a sudden brightening narrows them.
     const steadyX = 1 + 0.12 * (1 - light);
     const steadyY = 1 + 0.06 * (1 - light);
     const excited = startled * 0.18 + stalk * 0.1 + curious * 0.1;
-    const wantX = clamp(steadyX + excited, 1, 1.25);
-    const wantY = clamp(steadyY + excited, 1, 1.22);
-    // Quick when something excites it, slow and unnoticeable for a change of lighting.
-    const pace = excited > 0.03 ? 0.12 : 0.025;
-    iris.x = ease(iris.x, wantX, pace * dt);
-    iris.y = ease(iris.y, wantY, pace * dt);
+    const wantX = clamp(steadyX + reflex * 0.55 + excited, 0.32, 1.25);
+    const wantY = clamp(steadyY + reflex * 0.12 + excited, 0.85, 1.22);
+    iris.x = ease(iris.x, wantX, 0.12 * dt);
+    iris.y = ease(iris.y, wantY, 0.12 * dt);
     for (const pupil of cat.pupils) {
       const free = (1 - dizzy) * awake * (1 - happy);
       pupil.x = ease(pupil.x, -look.x * pupil.maxX * free, 0.25 * dt);

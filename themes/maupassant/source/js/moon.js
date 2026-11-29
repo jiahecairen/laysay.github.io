@@ -154,13 +154,17 @@
   }
 
   function stepPhase() {
+    const delay = nextPhaseDelay();
+    // The title letters ease to each new light within the time the phase lasts, so they keep
+    // pace when the moon races and glide along their curve at the usual speed.
+    root.style.setProperty('--light-time', Math.min(1200, delay * 0.9).toFixed(0) + 'ms');
     if (!holding && !document.hidden && !reducedMotion.matches) {
       phaseIndex = (phaseIndex + 1) % ids.length;
       phaseStarted = Date.now();
       renderPhase();
       savePhase();
     }
-    phaseTimer = setTimeout(stepPhase, nextPhaseDelay());
+    phaseTimer = setTimeout(stepPhase, delay);
   }
 
   function raceMoon() {
