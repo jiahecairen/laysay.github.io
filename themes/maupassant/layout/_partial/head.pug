@@ -6,6 +6,10 @@ head
     html[lang='zh-CN'] .site-chinese-version > summary {
       display: none;
     }
+    .article-title[data-title-show='en'] [data-site-lang='zh-CN'],
+    .article-title[data-title-show='zh-CN'] [data-site-lang='en'] {
+      display: none;
+    }
     html.dark-mode {
       background-color: #333;
       color-scheme: dark;

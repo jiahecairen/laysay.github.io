@@ -55,6 +55,34 @@
   // Pictures and other blocks that are not made of letters.
   const blocks = body => [...body.querySelectorAll('img, video, iframe, table, pre, hr')].filter(el => onScreen(el.getBoundingClientRect()));
 
+  function animateTitle(post, language) {
+    const title = post?.querySelector('.article-title');
+    if (!title) return;
+    if (reduceMotion.matches || !title.animate) {
+      title.dataset.titleShow = language;
+      return;
+    }
+    title.animate([
+      { opacity: 1, transform: 'translateY(0)' },
+      { opacity: 0, transform: 'translateY(-8px)' }
+    ], { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
+      title.dataset.titleShow = language;
+      title.animate([
+        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 300, easing: 'ease-out', fill: 'forwards' });
+    });
+  }
+
+  function animateButton(button, language) {
+    if (!button || reduceMotion.matches || !button.animate) return;
+    button.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-4px)' }],
+      { duration: 150, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
+      button.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 260, easing: 'ease-out', fill: 'forwards' });
+    });
+  }
+
   // The marks that are not letters: bullets and list numbers (through --deco, see the CSS)
   // and the lines, borders and tinted backgrounds around headings, quotes, tables and code.
   // The two languages put them at different heights, so the old ones fade away before the
@@ -92,6 +120,8 @@
     if (busy.has(box)) return;
     const current = shownLanguage(box);
     const next = current === 'en' ? 'zh-CN' : 'en';
+    animateTitle(box.closest('.post'), next);
+    animateButton(box.querySelector('.article-lang-toggle'), next);
     const from = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${current}"]`);
     const to = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${next}"]`);
     if (reduceMotion.matches || !from.animate) {
