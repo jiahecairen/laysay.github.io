@@ -596,8 +596,78 @@
   // Swap to the other cat like a camera panning across: the current cat slides out of the
   // circle, the other slides in, and the background colour fades between them.
   let panning = false;
+  let visiting = false;
+  async function secretKiss() {
+    if (visiting || panning || hold || reduceMotion.matches || document.hidden) return;
+    const box = avatar.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > innerHeight || box.width < 1) return;
+    visiting = true;
+    const guests = [];
+    const runs = [];
+    const destination = box.left > box.width * 2 ? -box.width * 1.6 : box.width * 1.6;
+    const direction = Math.sign(destination);
+    function picture(name, offset) {
+      const copy = avatar.cloneNode(true);
+      copy.querySelectorAll('script, .cat-ring').forEach(el => el.remove());
+      copy.querySelectorAll('[id]').forEach(el => {
+        const old = el.id;
+        const replacement = old + '-visit-' + name;
+        copy.querySelectorAll('*').forEach(node => {
+          for (const attr of [...node.attributes]) {
+            if (attr.value.includes('#' + old)) node.setAttribute(attr.name, attr.value.replaceAll('#' + old, '#' + replacement));
+          }
+        });
+        el.id = replacement;
+      });
+      copy.querySelector('.cat-head').dataset.cat = name;
+      copy.querySelector('.cat-rig').style.transform = 'none';
+      copy.querySelectorAll('.cat-variant').forEach(el => { el.hidden = el.dataset.cat !== name; });
+      Object.assign(copy.style, { position: 'fixed', left: box.left + offset + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px', margin: '0', zIndex: '10000', pointerEvents: 'none' });
+      copy.setAttribute('aria-hidden', 'true');
+      avatar.parentNode.append(copy);
+      guests.push(copy);
+      return copy;
+    }
+    const traveller = picture(cat.name, 0);
+    const partner = picture(cat.name === 'black' ? 'white' : 'black', destination);
+    avatar.style.opacity = '0';
+    const animate = (el, frames, options) => {
+      const run = el.animate(frames, { fill: 'forwards', ...options });
+      runs.push(run);
+      return run.finished;
+    };
+    try {
+      await animate(partner, [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 500 });
+      const distance = destination - direction * box.width * .64;
+      await animate(traveller, [
+        { transform: 'translate(0, 0) rotate(0)' },
+        { transform: `translate(${distance * .35}px, -9px) rotate(${-direction * 6}deg)`, offset: .35 },
+        { transform: `translate(${distance * .7}px, 0) rotate(${direction * 5}deg)`, offset: .7 },
+        { transform: `translate(${distance}px, -3px) rotate(${direction * 10}deg)` }
+      ], { duration: 1700, easing: 'ease-in-out' });
+      const heart = document.createElement('span');
+      heart.textContent = '♥';
+      Object.assign(heart.style, { position: 'fixed', left: box.left + destination - direction * box.width * .22 + 'px', top: box.top + box.height * .2 + 'px', color: '#ef719b', fontSize: '28px', zIndex: '10001', pointerEvents: 'none' });
+      avatar.parentNode.append(heart);
+      guests.push(heart);
+      await animate(heart, [{ opacity: 0, transform: 'translateY(0) scale(.5)' }, { opacity: 1, transform: 'translateY(-18px) scale(1.2)', offset: .4 }, { opacity: 0, transform: 'translateY(-45px) scale(1)' }], { duration: 1500 });
+      await animate(traveller, [{ transform: `translate(${distance}px, -3px) rotate(${direction * 10}deg)` }, { transform: 'translate(0, 0) rotate(0)' }], { duration: 1500, easing: 'ease-in-out' });
+    } finally {
+      runs.forEach(run => run.cancel());
+      guests.forEach(el => el.remove());
+      avatar.style.removeProperty('opacity');
+      visiting = false;
+    }
+  }
+  function planVisit() {
+    setTimeout(async () => {
+      try { await secretKiss(); } finally { planVisit(); }
+    }, 90000 + Math.random() * 180000);
+  }
+  planVisit();
+  avatar.addEventListener('laysay-secret-kiss', secretKiss);
   function swapCat() {
-    if (panning) return;
+    if (panning || visiting) return;
     const next = cat.name === 'black' ? 'white' : 'black';
     try {
       localStorage.setItem('laysay-cat', next);

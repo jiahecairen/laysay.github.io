@@ -131,8 +131,14 @@
     const current = shownLanguage(box);
     const next = current === 'en' ? 'zh-CN' : 'en';
     swapTitle(box, current, next);
-    if (!reduceMotion.matches) box.querySelector('.article-lang-toggle')?.animate(
-      [{ opacity: 1 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 180 });
+    if (!reduceMotion.matches) {
+      const label = box.querySelector(`.article-lang-label[data-for="${next}"]`);
+      label?.animate([
+        { color: 'var(--moon-text, #444)', opacity: .25, filter: 'blur(2px)' },
+        { color: 'var(--moon-bg, #fff)', opacity: 1, offset: .35, filter: 'blur(0)' },
+        { color: 'inherit', opacity: 1, filter: 'blur(0)' }
+      ], { duration: 480, easing: 'ease-out' });
+    }
     const from = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${current}"]`);
     const to = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${next}"]`);
     if (reduceMotion.matches || !from.animate) {
