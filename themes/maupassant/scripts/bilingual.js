@@ -34,6 +34,8 @@ const names = {
   吐槽: ['Rants', '吐槽'],
   Perfectist: ['Perfectionism', '完美主义']
 };
+Object.assign(names, require('../data/tag-translations.json'));
+const terms = name => Object.hasOwn(names, name) ? names[name] : [name, name];
 
 function bilingual(english, chinese) {
   const en = escapeHTML(String(english ?? ''));
@@ -58,7 +60,18 @@ function preview(html, length) {
 }
 
 hexo.extend.helper.register('bilingual_text', bilingual);
-hexo.extend.helper.register('site_terms', name => Object.hasOwn(names, name) ? names[name] : [name, name]);
+hexo.extend.helper.register('site_terms', terms);
+hexo.extend.helper.register('site_keywords', page => {
+  const words = [hexo.config.keywords, 'personal blog', 'bilingual blog', '个人博客', '双语博客'];
+  if (page.title) words.push(page.title, page.title_zh);
+  if (page.tag) words.push(...terms(page.tag));
+  if (page.category) words.push(...terms(page.category));
+  for (const field of ['tags', 'categories']) {
+    if (page[field]?.toArray) page[field].toArray().forEach(item => words.push(...terms(item.name)));
+  }
+  if (page.keywords) words.push(...(Array.isArray(page.keywords) ? page.keywords : [page.keywords]));
+  return [...new Set(words.filter(Boolean).flatMap(word => String(word).split(/[,，]/)).map(word => word.trim()).filter(Boolean))].join(', ');
+});
 hexo.extend.helper.register('site_label', function (key, ...args) {
   return bilingual(hexo.theme.i18n.__('en')(key, ...args), hexo.theme.i18n.__('zh-CN')(key, ...args));
 });
@@ -83,7 +96,7 @@ hexo.extend.generator.register('bilingual_search', function (locals) {
     const primaryChinese = post.primary_language === 'zh-CN';
     return {
       path: post.path,
-      tags: post.tags.map(tag => tag.name),
+      tags: [...new Set(post.tags.map(tag => terms(tag.name)).flat())],
       categories: post.categories.map(category => category.name),
       en: { title: postTitle(post), text: preview(primaryChinese ? parts.zh || parts.en : parts.en, Infinity) },
       zh: { title: post.title_zh || post.title, text: preview(parts.zh || parts.en, Infinity) }

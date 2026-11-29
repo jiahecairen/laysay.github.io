@@ -3647,6 +3647,11 @@ html[data-theme-shift="dawn"] {
     margin: 0 0 1em;
 }
 
+.post[data-article-language='en'] > .tags [data-site-lang='en'],
+.post[data-article-language='zh-CN'] > .tags [data-site-lang='zh-CN'] { display: inline !important; }
+.post[data-article-language='en'] > .tags [data-site-lang='zh-CN'],
+.post[data-article-language='zh-CN'] > .tags [data-site-lang='en'] { display: none !important; }
+
 .article-lang-toggle {
     display: inline-flex;
     align-items: center;

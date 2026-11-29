@@ -130,6 +130,7 @@
     if (busy.has(box)) return;
     const current = shownLanguage(box);
     const next = current === 'en' ? 'zh-CN' : 'en';
+    box.closest('.post').dataset.articleLanguage = next;
     swapTitle(box, current, next);
     if (!reduceMotion.matches) {
       const oldLabel = box.querySelector(`.article-lang-label[data-for="${current}"]`);
@@ -237,5 +238,6 @@
     siteLanguage = document.documentElement.lang;
     document.querySelectorAll('.article-lang[data-show]').forEach(box => delete box.dataset.show);
     document.querySelectorAll('.article-title[data-show]').forEach(title => delete title.dataset.show);
+    document.querySelectorAll('.post[data-article-language]').forEach(post => delete post.dataset.articleLanguage);
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
