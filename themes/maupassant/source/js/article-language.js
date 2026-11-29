@@ -132,12 +132,25 @@
     const next = current === 'en' ? 'zh-CN' : 'en';
     swapTitle(box, current, next);
     if (!reduceMotion.matches) {
-      const label = box.querySelector(`.article-lang-label[data-for="${next}"]`);
-      label?.animate([
-        { color: 'var(--moon-text, #444)', opacity: .25, filter: 'blur(2px)' },
-        { color: 'var(--moon-bg, #fff)', opacity: 1, offset: .35, filter: 'blur(0)' },
-        { color: 'inherit', opacity: 1, filter: 'blur(0)' }
-      ], { duration: 1100, easing: 'ease-in-out' });
+      const oldLabel = box.querySelector(`.article-lang-label[data-for="${current}"]`);
+      const newLabel = box.querySelector(`.article-lang-label[data-for="${next}"]`);
+      const clear = 'blur(0px) brightness(1) drop-shadow(0 0 0px currentColor)';
+      const peak = 'blur(4px) brightness(1.8) drop-shadow(0 0 5px currentColor)';
+      if (oldLabel && newLabel) {
+        oldLabel.style.setProperty('display', 'inline', 'important');
+        newLabel.style.setProperty('display', 'none', 'important');
+        const leaving = oldLabel.animate([{ filter: clear }, { filter: peak }],
+          { duration: 550, easing: 'ease-in', fill: 'forwards' });
+        leaving.finished.then(async () => {
+          oldLabel.style.removeProperty('display');
+          newLabel.style.removeProperty('display');
+          leaving.cancel();
+          const arriving = newLabel.animate([{ filter: peak }, { filter: clear }],
+            { duration: 550, easing: 'ease-out', fill: 'both' });
+          await arriving.finished;
+          arriving.cancel();
+        });
+      }
     }
     const from = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${current}"]`);
     const to = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${next}"]`);
