@@ -54,7 +54,37 @@
 
   // Switch colours with the moon at the centre: night closes in from the edges of the page
   // down into the moon, and day spreads out from the moon. `change` does the actual switch.
+  const SWEEP_MS = 700; // matches the CSS animation
+  const SWEEP_RIM = 70; // and its soft edge
   let themeShift = null;
+  let eyeTimer;
+
+  // When, as a fraction of the sweep, the eased progress cubic-bezier(.6, 0, .3, 1) hits `value`.
+  function sweepTime(value) {
+    const curve = (u, a, b) => 3 * (1 - u) ** 2 * u * a + 3 * (1 - u) * u ** 2 * b + u ** 3;
+    let low = 0;
+    let high = 1;
+    for (let i = 0; i < 24; i++) {
+      const mid = (low + high) / 2;
+      if (curve(mid, 0, 1) < value) low = mid;
+      else high = mid;
+    }
+    return curve(low, 0.6, 0.3);
+  }
+
+  // Announce the moment the rim of the circle arrives at the sidebar cat's eyes.
+  function watchEyes(toDark, x, y, reach) {
+    const eye = document.querySelector('.cat-variant:not([hidden]) .cat-pupil');
+    const box = eye?.getBoundingClientRect();
+    if (!box || !box.width) return;
+    const distance = Math.hypot(box.left + box.width / 2 - x, box.top + box.height / 2 - y);
+    const share = Math.min(distance / (Math.ceil(reach) + SWEEP_RIM), 1);
+    // Day grows out to the eyes; at dusk the daylight shrinks in to them.
+    const at = sweepTime(toDark ? 1 - share : share) * SWEEP_MS;
+    clearTimeout(eyeTimer);
+    eyeTimer = setTimeout(() => window.dispatchEvent(new CustomEvent('themeedge')), at);
+  }
+
   function shiftTheme(toDark, change) {
     const wasDark = root.classList.contains('dark-mode');
     if (!document.startViewTransition || reducedMotion.matches || !moonToggle || toDark === wasDark) {
@@ -72,6 +102,10 @@
     root.dataset.themeShift = toDark ? 'dusk' : 'dawn';
     const transition = document.startViewTransition(change);
     themeShift = transition;
+    // `ready` is when the circle starts moving.
+    transition.ready.then(() => {
+      if (themeShift === transition) watchEyes(toDark, x, y, reach);
+    }).catch(() => {});
     transition.finished.finally(() => {
       if (themeShift !== transition) return;
       themeShift = null;

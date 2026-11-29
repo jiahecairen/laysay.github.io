@@ -413,19 +413,14 @@ div {
                 pointer-events: none;
             }
 
-            .motto-name,
-            .motto-words {
-                display: block;
+            // Even line lengths, so no single word is left on its own line.
+            .info-motto {
+                text-wrap: balance;
             }
 
-            .motto-name {
-                font-weight: 600;
-                font-size: 1.08em;
-                letter-spacing: .03em;
-            }
-
-            .motto-words {
-                margin-top: 2px;
+            .motto-word {
+                display: inline-block;
+                white-space: nowrap;
             }
 
             .motto-char {

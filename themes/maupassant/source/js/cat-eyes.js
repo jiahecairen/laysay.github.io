@@ -274,10 +274,10 @@
     return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
   }
 
-  function checkLight() {
-    // While day and night are sweeping across the page the old picture is a still, so the eyes
-    // wait for the sweep to finish and then react in full view.
-    if (document.documentElement.dataset.themeShift) return;
+  function checkLight(edgeArrived) {
+    // While day and night sweep across the page, the eyes wait until the rim of the circle
+    // reaches them (the `themeedge` event) and react right then.
+    if (document.documentElement.dataset.themeShift && edgeArrived !== true) return;
     const next = pageLight();
     const change = next - light;
     if (Math.abs(change) > 0.02) {
@@ -450,14 +450,25 @@
   function splitMotto(motto) {
     const chars = [];
     for (const part of textParts(motto).filter(part => part.getClientRects().length)) {
-      const letters = Array.from(part.textContent);
+      // English words stay in one piece so lines break where they did before; Chinese can
+      // break after any character, as it normally does.
+      const words = part.textContent.match(/\s+|[\u2e80-\u9fff\uff00-\uffef]|[^\s\u2e80-\u9fff\uff00-\uffef]+/g) || [];
       part.textContent = '';
-      for (const letter of letters) {
-        const span = document.createElement('span');
-        span.className = 'motto-char';
-        span.textContent = letter;
-        part.append(span);
-        chars.push(span);
+      for (const word of words) {
+        if (/^\s+$/.test(word)) {
+          part.append(word);
+          continue;
+        }
+        const group = document.createElement('span');
+        group.className = 'motto-word';
+        for (const letter of Array.from(word)) {
+          const span = document.createElement('span');
+          span.className = 'motto-char';
+          span.textContent = letter;
+          group.append(span);
+          chars.push(span);
+        }
+        part.append(group);
       }
     }
     return chars;
@@ -465,7 +476,7 @@
 
   function joinMotto(motto) {
     for (const part of motto.querySelectorAll('*')) {
-      if (part.firstElementChild?.classList.contains('motto-char')) part.textContent = part.textContent;
+      if (part.firstElementChild?.classList.contains('motto-word')) part.textContent = part.textContent;
     }
   }
 
@@ -921,5 +932,6 @@
   new MutationObserver(watchLight).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-moon-theme', 'data-theme-shift', 'style'] });
   new MutationObserver(watchLight).observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', watchLight);
+  window.addEventListener('themeedge', () => checkLight(true));
   start();
 })();

@@ -122,14 +122,12 @@ widgets: ## Seven widgets in sidebar provided: search, info, category, tag, rece
 
 info:
   avatar: /img/avatar-cat.png
-  name: Rain
-  discription: Where rain wanders.
-  discription_zh: 雨之所往。
+  discription: Rain belongs nowhere but with Rainbow.
+  discription_zh: 雨无归处，唯虹是归途
   # The black cat is Rain and the white cat is Rainbow; each has its own line under the
   # avatar (long-press the avatar to swap cats).
-  name_white: Rainbow
-  discription_white: Where colors bloom.
-  discription_white_zh: 虹之所绽。
+  discription_white: Rainbow belongs everywhere with Rain.
+  discription_white_zh: 虹若有雨，天地皆归处
   outlinkitem:
     # - name: twitter
     # outlink: https://twitter.com/username
