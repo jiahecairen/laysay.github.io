@@ -659,12 +659,13 @@
       visiting = false;
     }
   }
-  function planVisit() {
-    setTimeout(async () => {
-      try { await secretKiss(); } finally { planVisit(); }
-    }, 90000 + Math.random() * 180000);
-  }
-  planVisit();
+  // Temporary preview: a short click starts the visit; holding still swaps cats.
+  avatar.addEventListener('pointerup', event => {
+    if (!hold || performance.now() - hold.start > 450) return;
+    if (Math.hypot(event.clientX - hold.x, event.clientY - hold.y) > 12) return;
+    cancelHold();
+    void secretKiss();
+  });
   avatar.addEventListener('laysay-secret-kiss', secretKiss);
   function swapCat() {
     if (panning || visiting) return;

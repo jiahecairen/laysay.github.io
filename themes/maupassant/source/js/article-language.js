@@ -137,7 +137,7 @@
         { color: 'var(--moon-text, #444)', opacity: .25, filter: 'blur(2px)' },
         { color: 'var(--moon-bg, #fff)', opacity: 1, offset: .35, filter: 'blur(0)' },
         { color: 'inherit', opacity: 1, filter: 'blur(0)' }
-      ], { duration: 480, easing: 'ease-out' });
+      ], { duration: 1100, easing: 'ease-in-out' });
     }
     const from = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${current}"]`);
     const to = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${next}"]`);
