@@ -32,7 +32,7 @@ html {
 body {
     background-color: #FFF;
     color: #444;
-    font-family: "TIBch", "Classic Grotesque W01", "Helvetica Neue", Arial, "Hiragino Sans GB", "STHeiti", "Microsoft YaHei", "WenQuanYi Micro Hei", SimSun, sans-serif;
+    font-family: Georgia, "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", STSong, serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-size: 14px;
@@ -40,6 +40,15 @@ body {
     position: relative; /* 作为页脚的定位参考 */
     padding-bottom: 120px; /* 预留页脚高度（需与页脚实际高度一致） */
     box-sizing: border-box; /* 防止 padding 撑大页面 */
+}
+
+// A literary reading stack: Georgia for English and a Song-style Chinese face.
+[lang='en'] {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+[lang='zh-CN'] {
+    font-family: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", STSong, serif;
 }
 
 .body_container {
@@ -556,7 +565,7 @@ div {
         margin: 0;
         color: #555;
         text-align: left;
-        font: bold 25px/1.1 "ff-tisa-web-pro", Cambria, "Times New Roman", Georgia, Times, sans-serif;
+        font: bold 25px/1.1 "LXGW WenKai", "Kaiti SC", "STKaiti", "Source Han Serif SC", serif;
 
         a {
             color: #555;
