@@ -1,10 +1,8 @@
 extends base
 
 block title
-  if config.subtitle
-    title(data-title-zh=config.title + ' | ' + config.subtitle)= config.title + ' | ' + config.subtitle_en
-  else
-    title= config.title
+  //- The browser tab shows only the site name here, never the subtitle.
+  title= config.title
 
 block content
   for post in page.posts.toArray()

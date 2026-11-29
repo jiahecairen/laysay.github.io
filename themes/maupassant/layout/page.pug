@@ -1,6 +1,6 @@
 extends base
 block title
-  title(data-title-zh=(page.title_zh || page.title) + ' | ' + config.title)= page.title + ' | ' + config.title
+  title(data-title-zh=config.title + ' | ' + (page.title_zh || page.title))= config.title + ' | ' + page.title
 block content
   .post
     h1.post-title!= bilingual_text(page.title, page.title_zh)

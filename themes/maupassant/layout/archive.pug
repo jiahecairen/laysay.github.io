@@ -2,11 +2,11 @@ extends base
 
 block title
   if page.category
-    title(data-title-zh=site_terms(page.category)[1] + ' | ' + config.title)= site_terms(page.category)[0] + ' | ' + config.title
+    title(data-title-zh=config.title + ' | ' + site_terms(page.category)[1])= config.title + ' | ' + site_terms(page.category)[0]
   if page.tag
-    title(data-title-zh=site_terms(page.tag)[1] + ' | ' + config.title)= site_terms(page.tag)[0] + ' | ' + config.title
+    title(data-title-zh=config.title + ' | ' + site_terms(page.tag)[1])= config.title + ' | ' + site_terms(page.tag)[0]
   if page.archive
-    title(data-title-zh=site_zh_label('archive') + ' | ' + config.title)= __('archive') + ' | ' + config.title
+    title(data-title-zh=config.title + ' | ' + site_zh_label('archive'))= config.title + ' | ' + __('archive')
 block content
   - const isArchiveCategoryIndex = page.archive && !page.year && !page.month && (!page.current || page.current === 1)
   if isArchiveCategoryIndex
