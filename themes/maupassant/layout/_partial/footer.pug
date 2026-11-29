@@ -5,6 +5,8 @@
   if titleParts.length > 1
     a(href=url_for('.'), rel='nofollow', aria-label=config.title)= titleParts[0]
     button#footerMoon.moon-toggle.footer-moon(type='button', title='Back to top', aria-label='Back to top') 🌔
+    script.
+      if (window.laysayMoonPhase) document.getElementById('footerMoon').textContent = window.laysayMoonPhase.emoji;
     a(href=url_for('.'), rel='nofollow', aria-label=config.title)= titleParts.slice(1).join('🌓') + '.'
   else
     a(href=url_for('.'), rel='nofollow')= config.title + '.'

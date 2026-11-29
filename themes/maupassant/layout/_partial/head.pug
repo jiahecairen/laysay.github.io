@@ -35,13 +35,29 @@ head
     } else if (/(?:^|;\s*)dark=enabled(?:;|$)/.test(document.cookie)) {
       document.documentElement.classList.add('dark-mode');
     }
+    // Carry the moons' phase over from the last page, so they keep going instead of restarting.
+    // moon.js steps through the same eight phases, one every 1.5 s.
+    try {
+      const moonPhases = ['waxing-gibbous', 'full', 'waning-gibbous', 'last-quarter',
+        'waning-crescent', 'new', 'waxing-crescent', 'first-quarter'];
+      const saved = JSON.parse(localStorage.getItem('laysay-moon-phase') || 'null');
+      if (saved && Number.isInteger(saved.index) && saved.at > 0) {
+        const elapsed = Math.max(0, Date.now() - saved.at);
+        const index = (saved.index + Math.floor(elapsed / 1500)) % moonPhases.length;
+        window.laysayMoonPhase = {
+          index,
+          wait: 1500 - (elapsed % 1500),
+          emoji: moonPalettes[moonPhases[index]].emoji
+        };
+      }
+    } catch {}
   meta(content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0', name='viewport')
   meta(content='yes', name='apple-mobile-web-app-capable')
   meta(content='black-translucent', name='apple-mobile-web-app-status-bar-style')
   meta(content='telephone=no', name='format-detection')
   meta(name='description', content=config.description)
   block title
-  script(defer, src=url_for(theme.js) + '/moon.js?v=11')
+  script(defer, src=url_for(theme.js) + '/moon.js?v=12')
   script(defer, src=url_for(theme.js) + '/language.js?v=2')
   script(defer, src=url_for(theme.js) + '/text-size.js?v=2')
   script(defer, src=url_for(theme.js) + '/sticky-layout.js?v=3')

@@ -234,6 +234,9 @@
   let last = performance.now();
 
   const ease = (from, to, rate) => from + (to - from) * Math.min(rate, 1);
+  // Seconds on the wall clock: the swish, breathing and other rhythms follow it, so they carry
+  // on from one page to the next instead of starting over each time.
+  const clock = () => (Date.now() % 1e7) / 1000;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
   function rotate(point, origin, degrees) {
@@ -389,7 +392,7 @@
 
   // An irregular swish: layered slow waves plus an occasional springy flick.
   function tailAngles(now, dt) {
-    const t = now / 1000;
+    const t = clock();
     if (now > flick.next) {
       flick.velocity += (Math.random() < 0.5 ? -1 : 1) * (35 + Math.random() * 40);
       flick.next = now + 3500 + Math.random() * 5000;
@@ -521,7 +524,7 @@
 
     // Eyelids: droop with sleep, snap shut for blinks, stay open while startled.
     // Petted, the eyes settle half-closed like a content cat's, with a slow blink now and then.
-    const t = now / 1000;
+    const t = clock();
     const slowPhase = t % 2.8;
     const slowBlink = happy > 0.5 && slowPhase < 0.9 ? Math.sin((slowPhase / 0.9) * Math.PI) * happy : 0;
     const nodLid = nodStart >= 0 ? Math.sin(Math.PI * clamp((now - nodStart) / 900, 0, 1)) * 0.5 : 0;

@@ -8,7 +8,10 @@
   const ids = ['waxing-gibbous', 'full', 'waning-gibbous', 'last-quarter',
     'waning-crescent', 'new', 'waxing-crescent', 'first-quarter'];
   const status = document.getElementById('moon-theme-status');
-  let phaseIndex = Math.max(0, ids.indexOf(root.dataset.moonTheme));
+  // Pick up where the last page left off (see the head script), else start from the theme.
+  const carried = window.laysayMoonPhase;
+  let phaseIndex = carried ? carried.index : Math.max(0, ids.indexOf(root.dataset.moonTheme));
+  let phaseStarted = carried ? Date.now() - (1500 - carried.wait) : Date.now();
   let holding = false;
   let holdTimer;
   let longPressed = false;
@@ -82,7 +85,16 @@
   const PHASE_MS = 1500;
   let phaseTimer;
   let rushStart = -1;
-  const RUSH_MS = 3500;
+  const RUSH_MS = 3800;
+
+  // Remember the phase and when it began, so the next page carries on from here.
+  function savePhase() {
+    try {
+      localStorage.setItem('laysay-moon-phase', JSON.stringify({ index: phaseIndex, at: phaseStarted }));
+    } catch {
+      // Without storage the moons simply start fresh on each page.
+    }
+  }
 
   function nextPhaseDelay() {
     if (rushStart < 0) return PHASE_MS;
@@ -91,14 +103,17 @@
       rushStart = -1;
       return PHASE_MS;
     }
-    // About ten phases in the first half second, easing out to the normal step.
-    return 35 + (PHASE_MS - 35) * t * t;
+    // A new phase almost every frame at first (about twenty in the first half second),
+    // easing out to the normal step.
+    return 16 + (PHASE_MS - 16) * t ** 2.2;
   }
 
   function stepPhase() {
     if (!holding && !document.hidden && !reducedMotion.matches) {
       phaseIndex = (phaseIndex + 1) % ids.length;
+      phaseStarted = Date.now();
       renderPhase();
+      savePhase();
     }
     phaseTimer = setTimeout(stepPhase, nextPhaseDelay());
   }
@@ -109,7 +124,10 @@
     stepPhase();
   }
 
-  if (moons.length) phaseTimer = setTimeout(stepPhase, PHASE_MS);
+  if (moons.length) {
+    savePhase();
+    phaseTimer = setTimeout(stepPhase, carried ? carried.wait : PHASE_MS);
+  }
 
   if (moonToggle) {
     moonToggle.addEventListener('pointerdown', event => {

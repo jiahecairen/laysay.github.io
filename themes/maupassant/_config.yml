@@ -122,11 +122,11 @@ widgets: ## Seven widgets in sidebar provided: search, info, category, tag, rece
 
 info:
   avatar: /img/avatar-cat.png
-  discription: To be a better man.
-  discription_zh: 成为更好的人。
+  discription: Together by choice.
+  discription_zh: 相伴出于心愿。
   # The line shown under the white cat (long-press the avatar to swap cats).
-  discription_white: Stay curious.
-  discription_white_zh: 保持好奇。
+  discription_white: Free by nature.
+  discription_white_zh: 生性自由。
   outlinkitem:
     # - name: twitter
     # outlink: https://twitter.com/username
