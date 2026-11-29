@@ -28,8 +28,10 @@
   // ---- The cat on show: every live part is looked up again after a swap.
   let cat;
 
-  function bindCat() {
-    const variant = headEl.querySelector('.cat-variant:not([hidden])') || headEl.querySelector('.cat-variant');
+  // Binds the given cat, or on start-up the one the page shows. During a swap both cats are
+  // briefly visible, so the swap always says which one it means.
+  function bindCat(chosen) {
+    const variant = chosen || headEl.querySelector(`.cat-variant[data-cat="${headEl.dataset.cat}"]`) || headEl.querySelector('.cat-variant');
     const svg = variant.querySelector('.cat-eyes');
     const data = svg.dataset;
     const [gazeX, gazeY] = numbers(data.gaze);
@@ -424,6 +426,19 @@
     }
   }
 
+  // Each cat has its own line under the avatar; the new one fades in as the cats swap.
+  const mottos = [...document.querySelectorAll('.info-motto')];
+  function showMotto(name) {
+    for (const motto of mottos) {
+      const mine = motto.dataset.cat === name;
+      if (mine === !motto.hidden) continue;
+      motto.hidden = !mine;
+      if (mine && !reduceMotion.matches && motto.animate) {
+        motto.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'ease-out' });
+      }
+    }
+  }
+
   // Swap to the other cat like a camera panning across: the current cat slides out of the
   // circle, the other slides in, and the background colour fades between them.
   let panning = false;
@@ -441,7 +456,8 @@
     const way = next === 'white' ? -1 : 1;
     incoming.hidden = false;
     headEl.dataset.cat = next;
-    bindCat();
+    bindCat(incoming);
+    showMotto(next);
     startled = 0.5;
     lastActive = performance.now();
     if (reduceMotion.matches || !incoming.animate) {
@@ -452,10 +468,14 @@
     const timing = { duration: 720, easing: 'cubic-bezier(.65, 0, .35, 1)' };
     outgoing.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${way * 100}%)` }], timing);
     const arrive = incoming.animate([{ transform: `translateX(${-way * 100}%)` }, { transform: 'translateX(0)' }], timing);
-    arrive.onfinish = arrive.oncancel = () => {
-      outgoing.hidden = true;
+    // Tidy up when the pan ends, or shortly after in case the tab was hidden mid-pan.
+    const settle = () => {
+      if (!panning) return;
+      outgoing.hidden = outgoing !== cat.variant;
       panning = false;
     };
+    arrive.onfinish = arrive.oncancel = settle;
+    setTimeout(settle, timing.duration + 150);
   }
 
   function step(now) {

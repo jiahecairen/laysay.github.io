@@ -105,8 +105,13 @@ mixin catArt(c, first)
           head.querySelectorAll('.cat-variant').forEach(function (variant) {
             variant.hidden = variant.dataset.cat !== 'white';
           });
+          head.closest('.author-info').querySelectorAll('.info-motto').forEach(function (motto) {
+            motto.hidden = motto.dataset.cat !== 'white';
+          });
         })();
-    p!= bilingual_text(theme.info.discription, '成为更好的人。')
+    //- Each cat has its own line; the one for the cat on show is visible.
+    p.info-motto(data-cat='black')!= bilingual_text(theme.info.discription, theme.info.discription_zh || '成为更好的人。')
+    p.info-motto(data-cat='white', hidden)!= bilingual_text(theme.info.discription_white || 'Stay curious.', theme.info.discription_white_zh || '保持好奇。')
     - for (var i in theme.info.outlinkitem)
       a.info-icon(href=theme.info.outlinkitem[i].outlink, title=theme.info.outlinkitem[i].message, target='_blank', style='margin-inline:5px')
         i.fa(class='fa-' + theme.info.outlinkitem[i].name + '-square', style='margin-inline:5px')

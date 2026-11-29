@@ -395,6 +395,10 @@ div {
                 }
             }
 
+            .info-motto[hidden] {
+                display: none;
+            }
+
             a.info-icon {
                 font-size: 25px;
             }
