@@ -16,8 +16,17 @@
     searchWidget.classList.toggle('is-open', open);
     searchToggle.setAttribute('aria-expanded', String(open));
     searchPopover.setAttribute('aria-hidden', String(!open));
-    if (open) requestAnimationFrame(() => input.focus());
+    if (open) {
+      fitToView();
+      requestAnimationFrame(() => input.focus());
+    }
   }
+
+  // On phones the keyboard covers the bottom of the page; keep the results above it.
+  function fitToView() {
+    if (window.visualViewport) root.style.setProperty('--search-view', `${Math.round(window.visualViewport.height)}px`);
+  }
+  window.visualViewport?.addEventListener('resize', fitToView);
 
   searchToggle?.addEventListener('click', () => {
     setSearchOpen(!searchWidget.classList.contains('is-open'));

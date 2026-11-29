@@ -21,7 +21,7 @@ function setup(selected) {
     click: () => events.click()
   };
   const footer = { textContent: '', addEventListener() {} };
-  const root = { lang: 'zh-CN', dataset: selected ? { moonTheme: selected } : {}, classList };
+  const root = { lang: 'zh-CN', style: { setProperty() {} }, dataset: selected ? { moonTheme: selected } : {}, classList };
   const document = {
     hidden: false, title: 'Article | Lay🌓Say', documentElement: root,
     getElementById: name => ({ darkToggle: moon, footerMoon: footer,
@@ -31,9 +31,14 @@ function setup(selected) {
   let tick, timer;
   vm.runInNewContext(script, {
     document,
-    window: { matchMedia: () => ({ matches: false }), setInterval(fn) { tick = fn; } },
-    setTimeout(fn, ms) { assert.equal(ms, 3000); timer = fn; return 1; },
-    clearTimeout() { timer = null; }
+    window: { matchMedia: () => ({ matches: false }) },
+    // Two kinds of timer: the 3 s press-and-hold, and the chain that steps the moon's phase.
+    setTimeout(fn, ms) {
+      if (ms === 3000) { timer = fn; return 'hold'; }
+      tick = fn;
+      return 'phase';
+    },
+    clearTimeout(id) { if (id === 'hold') timer = null; }
   });
   return { root, document, moon, footer, events, tick: () => tick(), complete: () => timer() };
 }

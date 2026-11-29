@@ -3761,3 +3761,238 @@ html[lang="zh-CN"] .article-lang:not([data-show]),
 .article-lang-body.is-swapping li::marker {
     color: color-mix(in srgb, currentColor calc(var(--deco) * 100%), transparent);
 }
+
+// ---------------------------------------------------------------------------------------
+// Phones: one slim sticky bar (title on the left, icon buttons on the right) and a search
+// panel that spans the screen.
+@media screen and (max-width: 48em) {
+    // With viewport-fit=cover the page reaches the screen edges; keep text clear of notches.
+    html body .body_container {
+        padding-left: unquote("max(20px, env(safe-area-inset-left, 0px))");
+        padding-right: unquote("max(20px, env(safe-area-inset-right, 0px))");
+    }
+
+    // Long headings read better ragged than stretched across the line.
+    html body .post .post-content :is(h1, h2, h3, h4) {
+        text-align: left;
+        letter-spacing: normal;
+        word-spacing: normal;
+        line-height: 1.4;
+    }
+
+    html body .post .post-content h1 {
+        font-size: calc(24px * var(--reading-scale, 1));
+    }
+
+    // Kept as a box of its own so its sheen sits exactly on the letter.
+    html body #header .site-name .moonlit-letter {
+        display: inline-block;
+        line-height: 1.12;
+    }
+
+    // A solid backdrop the full width of the screen, running up under the status bar, so
+    // nothing of the article shows through or beside the bar.
+    html body #header::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        bottom: -1px;
+        left: 50%;
+        width: 100vw;
+        transform: translateX(-50%);
+        z-index: -1;
+        background-color: inherit;
+        border-bottom: 1px solid;
+        border-color: inherit;
+        pointer-events: none;
+    }
+
+    html body #header {
+        z-index: 200;
+        border-bottom-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 54px;
+        padding: 4px 0;
+        padding-top: calc(4px + env(safe-area-inset-top, 0px));
+        text-align: left;
+    }
+
+    html body #header .site-name {
+        flex: 0 0 auto;
+        margin: 0;
+        text-align: left;
+        white-space: nowrap;
+
+        .description {
+            display: none;
+        }
+
+        .site-title-link {
+            display: inline-block;
+            vertical-align: middle;
+            font-size: 24px;
+            line-height: 1.12;
+        }
+
+        .moon-toggle {
+            margin: 0 1px;
+            font-size: 24px;
+            line-height: 1.12;
+            vertical-align: middle;
+        }
+    }
+
+    html body #header #nav-menu {
+        position: static;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        margin: 0;
+        text-align: right;
+    }
+
+    // Icons only; the labels stay in the page for screen readers.
+    html body #header #nav-menu > a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        border-radius: 12px;
+        font-size: 0;
+
+        i {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        &.current {
+            border: 0;
+            background: rgba(127, 127, 127, .13);
+        }
+
+        &:active {
+            background: rgba(127, 127, 127, .2);
+        }
+    }
+
+    html body #header .header-search {
+        width: 42px;
+        height: 42px;
+        margin: 0;
+
+        .header-search-toggle {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            font-size: 18px;
+        }
+
+        // While the panel is open the magnifier becomes a close button.
+        &.is-open .header-search-toggle {
+            background: rgba(127, 127, 127, .13);
+
+            i::before {
+                content: "\f00d";
+            }
+        }
+    }
+
+    html body #header .header-search .search-popover {
+        position: fixed;
+        top: calc(var(--sticky-header-height, 55px) + 8px);
+        left: 8px;
+        right: 8px;
+        display: flex;
+        flex-direction: column;
+        width: auto;
+        max-width: none;
+        // --search-view is the height left above the on-screen keyboard.
+        max-height: calc(var(--search-view, 100vh) - var(--sticky-header-height, 55px) - 16px);
+        padding: 10px;
+        border-radius: 16px;
+        text-align: left;
+        transform: translateY(-8px);
+        // The wide shadow dims the page behind; tapping it closes the panel.
+        box-shadow: 0 14px 34px rgba(0, 0, 0, .18), 0 0 0 100vmax rgba(0, 0, 0, .28);
+        clip-path: inset(-8px -100vmax -100vmax -100vmax);
+
+        .search-form {
+            flex: 0 0 auto;
+            width: 100%;
+            margin: 0;
+        }
+
+        .search-form input {
+            // 16px or more stops phones zooming in when the field is focused.
+            font-size: 16px;
+            height: 46px;
+            line-height: 22px;
+            border-radius: 11px;
+        }
+    }
+
+    html body #header .header-search.is-open .search-popover {
+        transform: none;
+    }
+
+    html body #header .header-search #bilingual-search-results:not(:empty) {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        margin-top: 6px;
+        text-align: left;
+
+        li + li {
+            border-top: 1px solid color-mix(in srgb, var(--search-border) 35%, transparent);
+        }
+
+        a {
+            display: block;
+            width: auto;
+            height: auto;
+            padding: 12px 8px;
+            text-align: left;
+        }
+
+        .search-hit-title {
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        // Only the category and the tags that match, so each result stays short.
+        .search-hit-chip:not(.is-category):not(:has(mark)) {
+            display: none;
+        }
+
+        .search-hit-excerpt {
+            font-size: 13px;
+        }
+    }
+}
+
+// Very narrow phones.
+@media screen and (max-width: 22.5em) {
+    html body #header .site-name .site-title-link {
+        font-size: 21px;
+    }
+
+    html body #header .site-name .moon-toggle {
+        font-size: 21px;
+    }
+
+    html body #header #nav-menu > a,
+    html body #header .header-search,
+    html body #header .header-search .header-search-toggle {
+        width: 37px;
+    }
+}
