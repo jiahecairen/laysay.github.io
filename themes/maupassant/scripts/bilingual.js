@@ -19,6 +19,8 @@ const names = {
   川菜: ['Sichuan Cooking', '川菜'],
   writing: ['Writing', '写作'],
   随笔: ['Essays', '随笔'],
+  出国留学: ['Studying Abroad', '出国留学'],
+  人生选择: ['Life Choices', '人生选择'],
   情感: ['Feelings', '情感'],
   action: ['Action', '行动'],
   preparation: ['Preparation', '准备'],
