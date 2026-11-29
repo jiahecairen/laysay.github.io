@@ -318,7 +318,7 @@ div {
                 .cat-rig {
                     position: absolute;
                     inset: -4%;
-                    transform-origin: 60% 88%; // the mirrored cats' necks
+                    transform-origin: 40% 88%; // the cats' necks
                     will-change: transform;
                 }
 
@@ -329,7 +329,6 @@ div {
                     .cat-mirror {
                         position: absolute;
                         inset: 0;
-                        transform: scaleX(-1);
                     }
 
                     &[hidden] {

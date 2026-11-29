@@ -31,7 +31,7 @@
 
 mixin catArt(c, first)
   span.cat-variant(data-cat=c.name, hidden=!first)
-    //- Both cats face the other way from the original artwork: everything inside is mirrored.
+    //- Each cat faces the way its artwork was drawn: black to the left, white to the right.
     span.cat-mirror
       //- Each cat carries its own shadow, so it slides along with the cat during a swap.
       canvas.cat-shadow(width='240', height='240', aria-hidden='true')

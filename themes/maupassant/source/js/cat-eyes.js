@@ -18,8 +18,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const ringProgress = avatar.querySelector('.cat-ring-progress');
 
-  // Each picture is a 240-unit canvas with the 192-unit artwork placed at (24, 48). Both cats
-  // are shown mirrored, so anything worked out on screen is flipped left-right inside them.
+  // Each picture is a 240-unit canvas with the 192-unit artwork placed at (24, 48).
   const CANVAS = 240;
   const ORIGIN = { x: 24, y: 48 };
   const LID_SPARE = 30;
@@ -307,7 +306,7 @@
   function aim(target) {
     if (!target) return { x: 0, y: 0, tilt: 0 };
     const { box, scale } = avatarBox();
-    const dx = target.x - (box.right - (cat.gaze.x + ORIGIN.x) * scale);
+    const dx = target.x - (box.left + (cat.gaze.x + ORIGIN.x) * scale);
     const dy = target.y - (box.top + (cat.gaze.y + ORIGIN.y) * scale);
     const distance = Math.hypot(dx, dy) || 1;
     // Full look once the pointer is about two avatars away; gentler when it is close.
@@ -606,12 +605,13 @@
     }
     const outgoing = cat.variant;
     const incoming = headEl.querySelector(`.cat-variant[data-cat="${next}"]`);
-    // Black to white pans right (the white cat waits to the right); back again pans left.
-    const way = next === 'white' ? -1 : 1;
+    // The white cat waits to the left of the black one. way is which way the pictures slide:
+    // +1 (to the right) brings in the white cat, -1 brings back the black one.
+    const way = next === 'white' ? 1 : -1;
     incoming.hidden = false;
     headEl.dataset.cat = next;
     bindCat(incoming);
-    showMotto(next, next === 'white' ? -1 : 1);
+    showMotto(next, way);
     startled = 0.5;
     lastActive = performance.now();
     if (reduceMotion.matches || !incoming.animate) {
@@ -776,7 +776,7 @@
     iris.y = ease(iris.y, wantY, 0.12 * dt);
     for (const pupil of cat.pupils) {
       const free = (1 - dizzy) * awake * (1 - happy);
-      pupil.x = ease(pupil.x, -look.x * pupil.maxX * free, 0.25 * dt);
+      pupil.x = ease(pupil.x, look.x * pupil.maxX * free, 0.25 * dt);
       pupil.y = ease(pupil.y, look.y * pupil.maxY * free, 0.25 * dt);
       pupil.node.setAttribute('transform', `translate(${(pupil.x + pupil.cx).toFixed(2)} ${(pupil.y + pupil.cy).toFixed(2)}) scale(${iris.x.toFixed(3)} ${iris.y.toFixed(3)}) translate(${-pupil.cx} ${-pupil.cy})`);
       pupil.node.style.opacity = (1 - dizzy).toFixed(3);
@@ -803,8 +803,7 @@
       const x = cat.zzzFrom.x + cycle * 22 + Math.sin(cycle * Math.PI * 2) * 3;
       const y = cat.zzzFrom.y - cycle * 52;
       const size = 0.55 + cycle * 0.7;
-      // Flip each Z back so it reads the right way round inside the mirrored cat.
-      zee.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(-size).toFixed(2)} ${size.toFixed(2)})`);
+      zee.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${size.toFixed(2)})`);
       zee.style.opacity = (clamp((sleep - 0.8) * 5, 0, 1) * Math.sin(cycle * Math.PI) * 0.95).toFixed(3);
     });
 
@@ -840,8 +839,7 @@
     // The shadow falls away from the moon. The cat's own tilt is undone, so the shadow keeps
     // its direction however the head moves.
     lightAngle = measureLight();
-    // Mirrored inside the cat, a direction to the right becomes one to the left.
-    const wantShadow = Math.PI - (lightAngle - (turn * Math.PI) / 180);
+    const wantShadow = lightAngle - (turn * Math.PI) / 180;
     shadowAngle += angleGap(shadowAngle, wantShadow) * Math.min(0.2 * dt, 1);
     if (drawnAngle === null || Math.abs(angleGap(drawnAngle, shadowAngle)) > 0.012) drawShadow();
 
