@@ -89,10 +89,17 @@
   }
 
   function setTitleLanguage(post, language) {
-    const title = post?.querySelector('.post-title');
+    const title = post?.querySelector('.article-title');
     if (!title) return;
-    title.querySelectorAll('[data-site-lang]').forEach(span => {
-      span.style.display = span.dataset.siteLang === language ? 'inline' : 'none';
+    if (reduceMotion.matches || !title.animate) {
+      title.dataset.titleShow = language;
+      return;
+    }
+    title.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-8px)' }],
+      { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
+      title.dataset.titleShow = language;
+      title.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 300, easing: 'ease-out', fill: 'forwards' });
     });
   }
 
