@@ -793,6 +793,27 @@
   }
 
   bindCat();
+  // The line under the avatar always belongs to the cat on show.
+  const matchMotto = () => mottos.forEach(motto => { motto.hidden = motto.dataset.cat !== cat.name; });
+  matchMotto();
+  // Back and Forward can bring a page back as it was left; follow the latest choice.
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    let choice;
+    try {
+      choice = localStorage.getItem('laysay-cat') || 'black';
+    } catch {
+      return;
+    }
+    if (choice !== cat.name) {
+      const variants = [...headEl.querySelectorAll('.cat-variant')];
+      variants.forEach(variant => { variant.hidden = variant.dataset.cat !== choice; });
+      headEl.dataset.cat = choice;
+      bindCat(variants.find(variant => variant.dataset.cat === choice));
+      matchMotto();
+    }
+    start();
+  });
 
   window.addEventListener('pointermove', event => {
     const now = performance.now();

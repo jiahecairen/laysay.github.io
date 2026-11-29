@@ -418,6 +418,16 @@ div {
                 text-wrap: balance;
             }
 
+            .motto-name,
+            .motto-words {
+                display: block;
+            }
+
+            .motto-name {
+                font-weight: 600;
+                letter-spacing: .03em;
+            }
+
             .motto-word {
                 display: inline-block;
                 white-space: nowrap;
