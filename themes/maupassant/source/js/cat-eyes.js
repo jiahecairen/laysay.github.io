@@ -1,7 +1,7 @@
 // The sidebar cat is alive: pupils follow the pointer, the head sways toward it,
 // the tail swishes on its own, it blinks now and then, circling the pointer around it
 // fast makes it dizzy, stroking it makes it purr, leaving it alone sends it to sleep,
-// its pupils react when the page gets brighter or darker, and it hangs on tight when the
+// its pupils slowly adjust when the page gets brighter or darker, and it hangs on tight when the
 // footer moon sends the page whooshing back to the top. It also crouches when the pointer
 // wiggles slowly nearby, watches the caret while you type a search, nods when you finish
 // reading an article, and puffs up its tail when the page scrolls very fast.
@@ -206,6 +206,10 @@
   let scrollSpeed = 0;
   let lastScroll = { y: window.scrollY, time: performance.now() };
   let puff = 0;
+  // The search box popping open: it jumps, then can't help peeking at it.
+  const searchBox = document.querySelector('.header-search');
+  let searchOpenedAt = -1;
+  let curious = 0;
   let dizzy = 0; // 0..1, how dizzy the cat is right now
   let dizzyUntil = 0;
   let turns = [];
@@ -224,10 +228,8 @@
   const HOLD_MS = 1100;
   let hold = null;
   let ringShown = 0;
-  // Light reflex: steady pupil size follows page brightness; a sudden change overshoots.
+  // Pupil size follows page brightness, drifting gently after the colours change.
   let light = pageLight();
-  let reflex = 0; // < 0 just got brighter (squeeze), > 0 just got darker (widen)
-  let glare = 0; // brief squint when the page suddenly brightens
   const iris = { x: 1 + 0.12 * (1 - light), y: 1 + 0.06 * (1 - light) };
   let visible = true;
   let frame = 0;
@@ -271,11 +273,11 @@
   }
 
   function checkLight() {
+    // While day and night are sweeping across the page the old picture is a still; changing
+    // the eyes now would make them jump as the edge passes over the cat.
+    if (document.documentElement.dataset.themeShift) return;
     const next = pageLight();
-    const change = next - light;
-    if (Math.abs(change) > 0.02) {
-      reflex = clamp(reflex - change * 1.6, -1, 1);
-      if (change > 0.1) glare = Math.min(1, change * 0.9);
+    if (Math.abs(next - light) > 0.02) {
       light = next;
       start();
     }
@@ -602,8 +604,8 @@
     const nodLid = nodStart >= 0 ? Math.sin(Math.PI * clamp((now - nodStart) / 900, 0, 1)) * 0.5 : 0;
     const lid = Math.max(clamp(sleep * 1.15, 0, 1), slowBlink, nodLid, dizzy ? 0 : blinkShape(now)) * (1 - startled);
     for (const eye of cat.lids) {
-      const topShut = Math.max(lid, 0.8 * happy * (1 - startled), glare);
-      const bottomShut = Math.max(lid, 0.4 * happy * (1 - startled), glare * 0.5);
+      const topShut = Math.max(lid, 0.8 * happy * (1 - startled));
+      const bottomShut = Math.max(lid, 0.4 * happy * (1 - startled));
       const topEdge = eye.start + eye.height * 0.6 * topShut;
       const bottomEdge = eye.end - eye.height * 0.4 * bottomShut;
       eye.top.setAttribute('d', lidPath(eye, topEdge, eye.arch, eye.start - LID_SPARE));
@@ -656,6 +658,21 @@
       else nodStart = -1;
     }
 
+    // After the jump it creeps toward the search box for a look, draws back, and tries again.
+    const sinceSearch = searchOpenedAt < 0 ? -1 : now - searchOpenedAt;
+    curious = ease(curious, sinceSearch > 750 ? 1 : 0, 0.05 * dt);
+    if (curious < 0.01) curious = 0;
+    let toSearch = 0; // -1 the box is to the left, +1 to the right
+    let recoil = 0;
+    if (sinceSearch >= 0 && searchInput) {
+      const box = searchInput.getBoundingClientRect();
+      const circle = headEl.getBoundingClientRect();
+      toSearch = box.left + box.width / 2 < circle.left + circle.width / 2 ? -1 : 1;
+      if (sinceSearch < 750) recoil = Math.sin(Math.PI * Math.min(sinceSearch / 750, 1));
+    }
+    // A slow lean in, a hold at the furthest point, then back.
+    const peek = curious * clamp(0.5 - 0.75 * Math.cos(((sinceSearch - 750) / 2600) * Math.PI * 2), 0, 1);
+
     // While a search is being typed, it watches the caret instead of the pointer.
     const typing = searchInput && document.activeElement === searchInput ? caretPoint() : null;
     const pointerLook = aim(typing || pointer);
@@ -666,17 +683,16 @@
       tilt: pointerLook.tilt * (1 - rush)
     };
     const awake = 1 - sleep;
-    // Bright pages narrow the pupils toward a slit; dark pages open them wide.
-    reflex = ease(reflex, 0, 0.022 * dt);
-    glare = ease(glare, 0, 0.04 * dt);
-    // Steady size is the painted size on a bright page and a little wider on a dark one;
-    // only the brief reflex after a sudden brightening narrows them.
+    // The painted size on a bright page, a little wider on a dark one.
     const steadyX = 1 + 0.12 * (1 - light);
     const steadyY = 1 + 0.06 * (1 - light);
-    const wantX = clamp(steadyX + reflex * 0.55 + startled * 0.18 + stalk * 0.1, 0.32, 1.25);
-    const wantY = clamp(steadyY + reflex * 0.12 + startled * 0.18 + stalk * 0.1, 0.85, 1.22);
-    iris.x = ease(iris.x, wantX, 0.12 * dt);
-    iris.y = ease(iris.y, wantY, 0.12 * dt);
+    const excited = startled * 0.18 + stalk * 0.1 + curious * 0.1;
+    const wantX = clamp(steadyX + excited, 1, 1.25);
+    const wantY = clamp(steadyY + excited, 1, 1.22);
+    // Quick when something excites it, slow and unnoticeable for a change of lighting.
+    const pace = excited > 0.03 ? 0.12 : 0.025;
+    iris.x = ease(iris.x, wantX, pace * dt);
+    iris.y = ease(iris.y, wantY, pace * dt);
     for (const pupil of cat.pupils) {
       const free = (1 - dizzy) * awake * (1 - happy);
       pupil.x = ease(pupil.x, -look.x * pupil.maxX * free, 0.25 * dt);
@@ -728,10 +744,10 @@
     // Asleep, the head sinks a little and rises with slow breaths.
     const breath = still ? 0 : sleep * 0.6 * Math.sin(t * 1.6);
     const attentive = (1 - dizzy) * awake * (1 - happy);
-    head.tilt = ease(head.tilt, (look.tilt * 5 * attentive + sleep * 4 - nod * 5) * sway + lean, 0.08 * dt);
-    head.shiftX = ease(head.shiftX, look.x * 1.5 * sway * attentive, 0.08 * dt);
+    head.tilt = ease(head.tilt, (look.tilt * 5 * attentive + sleep * 4 - nod * 5 + toSearch * (peek * 11 - recoil * 6)) * sway + lean, 0.08 * dt);
+    head.shiftX = ease(head.shiftX, (look.x * 1.5 * attentive + toSearch * (peek * 6 - recoil * 5)) * sway, 0.1 * dt);
     // The upward rush presses the head down, like a lift starting fast.
-    head.shiftY = ease(head.shiftY, (look.y * (1 - dizzy) * awake * (1 - rush) + sleep * 2.5 + rush * 4 + stalk * 3.5 + nod * 4) * sway + breath - startled * 2 * (1 - rush), 0.12 * dt);
+    head.shiftY = ease(head.shiftY, (look.y * (1 - dizzy) * awake * (1 - rush) + sleep * 2.5 + rush * 4 + stalk * 3.5 + nod * 4 - peek * 3.5) * sway + breath - startled * 2 * (1 - rush), 0.12 * dt);
     const orbitX = dizzy * 1.5 * Math.cos(t * 5.5);
     const orbitY = dizzy * Math.sin(t * 11);
     // Crouching flattens it a little, like a cat lowering itself.
@@ -834,6 +850,28 @@
       });
     }
   }
+  if (searchBox) {
+    new MutationObserver(() => {
+      const open = searchBox.classList.contains('is-open');
+      if (!open) {
+        searchOpenedAt = -1;
+        return;
+      }
+      if (searchOpenedAt >= 0) return;
+      const now = performance.now();
+      searchOpenedAt = now;
+      sleep = 0;
+      lastActive = now;
+      if (!reduceMotion.matches) {
+        // The jolt: eyes wide, a hop, fur up and a lash of the tail.
+        startled = 1;
+        landing.velocity -= 9;
+        puff = Math.max(puff, 0.85);
+        flick.velocity += 150;
+      }
+      start();
+    }).observe(searchBox, { attributes: true, attributeFilter: ['class'] });
+  }
   // One nod when you reach the end of an article, after actually scrolling through it.
   const article = document.querySelector('.article-page > .post-content');
   if (article && 'IntersectionObserver' in window) {
@@ -874,7 +912,7 @@
     setTimeout(checkLight, 120);
     setTimeout(checkLight, 500);
   };
-  new MutationObserver(watchLight).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-moon-theme', 'style'] });
+  new MutationObserver(watchLight).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-moon-theme', 'data-theme-shift', 'style'] });
   new MutationObserver(watchLight).observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', watchLight);
   start();

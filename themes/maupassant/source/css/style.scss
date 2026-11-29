@@ -3534,7 +3534,7 @@ html[data-moon-theme] body .page-navigator > a:focus-visible {
 
 // Day and night through the moon (moon.js): the daytime picture is the one that moves. At dusk
 // it shrinks from the page edges into the moon; at dawn it spreads out of it. The rim of the
-// circle is a wide soft gradient, so dark and light melt into each other.
+// circle is a short soft gradient, so dark and light blend without a hard edge.
 @property --moon-radius {
     syntax: '<length>';
     inherits: false;
@@ -3550,7 +3550,7 @@ html[data-theme-shift] {
 
     // Keeps the old picture alive while the new one animates.
     &::view-transition-old(root) {
-        animation: moon-theme-hold 1.1s linear both;
+        animation: moon-theme-hold .7s linear both;
     }
 }
 
@@ -3561,9 +3561,9 @@ html[data-theme-shift="dusk"] {
 
     &::view-transition-old(root) {
         z-index: 2;
-        -webkit-mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 calc(var(--moon-radius) - 220px), transparent var(--moon-radius));
-        mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 calc(var(--moon-radius) - 220px), transparent var(--moon-radius));
-        animation: moon-dusk 1.1s cubic-bezier(.65, 0, .3, 1) both;
+        -webkit-mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 max(0px, calc(var(--moon-radius) - 70px)), transparent max(1px, var(--moon-radius)));
+        mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 max(0px, calc(var(--moon-radius) - 70px)), transparent max(1px, var(--moon-radius)));
+        animation: moon-dusk .7s cubic-bezier(.6, 0, .3, 1) both;
     }
 }
 
@@ -3574,20 +3574,20 @@ html[data-theme-shift="dawn"] {
 
     &::view-transition-new(root) {
         z-index: 2;
-        -webkit-mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 calc(var(--moon-radius) - 220px), transparent var(--moon-radius));
-        mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 calc(var(--moon-radius) - 220px), transparent var(--moon-radius));
-        animation: moon-dawn 1.1s cubic-bezier(.65, 0, .3, 1) both;
+        -webkit-mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 max(0px, calc(var(--moon-radius) - 70px)), transparent max(1px, var(--moon-radius)));
+        mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), #000 max(0px, calc(var(--moon-radius) - 70px)), transparent max(1px, var(--moon-radius)));
+        animation: moon-dawn .7s cubic-bezier(.6, 0, .3, 1) both;
     }
 }
 
 @keyframes moon-dusk {
-    from { --moon-radius: calc(var(--moon-reach) + 220px); }
+    from { --moon-radius: calc(var(--moon-reach) + 70px); }
     to { --moon-radius: 0px; }
 }
 
 @keyframes moon-dawn {
     from { --moon-radius: 0px; }
-    to { --moon-radius: calc(var(--moon-reach) + 220px); }
+    to { --moon-radius: calc(var(--moon-reach) + 70px); }
 }
 
 @keyframes moon-theme-hold {
