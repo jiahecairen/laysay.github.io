@@ -3691,14 +3691,32 @@ html[data-theme-shift="dawn"] {
     pointer-events: none;
 }
 
-.article-lang-body .motto-word {
+.article-lang-body .motto-word,
+.article-title .motto-word {
     display: inline-block;
     white-space: nowrap;
 }
 
-.article-lang-body .motto-char {
+.article-lang-body .motto-char,
+.article-title .motto-char {
     display: inline-block;
 }
+
+.article-title {
+    position: relative;
+    > [data-title-lang] { display: none; font-family: inherit; }
+    > .title-leaving {
+        display: block !important;
+        position: absolute;
+        inset: 0 0 auto;
+        pointer-events: none;
+    }
+}
+html[lang='en'] .article-title[data-primary='en']:not([data-show]) > [data-title-lang='en'],
+html[lang='zh-CN'] .article-title:not([data-show]) > [data-title-lang='zh-CN'],
+.article-title[data-primary='zh-CN']:not([data-show]) > [data-title-lang='zh-CN'],
+.article-title[data-show='en'] > [data-title-lang='en'],
+.article-title[data-show='zh-CN'] > [data-title-lang='zh-CN'] { display: block; }
 
 .article-lang {
     .article-lang-body,

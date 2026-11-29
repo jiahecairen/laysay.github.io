@@ -5,7 +5,12 @@ block title
 
 block content
   .post.article-page
-    h1.post-title!= site_post_title(page)
+    if site_parts(page.content).zh && page.title_zh
+      h1.post-title.article-title(data-primary=page.primary_language === 'zh-CN' ? 'zh-CN' : 'en')
+        span(data-title-lang='en')= page.title
+        span(data-title-lang='zh-CN')= page.title_zh
+    else
+      h1.post-title!= site_post_title(page)
     .article-meta-row
       .post-meta= page.date.format(config.date_format)
         if page.categories.length > 0

@@ -88,10 +88,51 @@
     return runs;
   }
 
+  function swapTitle(box, current, next) {
+    const title = box.closest('.post')?.querySelector('.article-title');
+    if (!title) return;
+    const from = title.querySelector(`[data-title-lang="${current}"]`);
+    const to = title.querySelector(`[data-title-lang="${next}"]`);
+    if (!from || !to) return;
+    if (reduceMotion.matches || !from.animate) {
+      title.dataset.show = next;
+      return;
+    }
+    const way = current === 'en' ? -1 : 1;
+    const area = from.getBoundingClientRect();
+    const wave = letter => {
+      const x = Math.min(1, Math.max(0, (letter.getBoundingClientRect().left - area.left) / (area.width || 1)));
+      return (way < 0 ? 1 - x : x) * 380;
+    };
+    const old = split(from);
+    const delays = old.letters.map(wave);
+    from.classList.add('title-leaving');
+    title.dataset.show = next;
+    const fresh = split(to);
+    const runs = old.letters.map((letter, i) => letter.animate([
+      { transform: 'translate(0, 0)', opacity: 1 },
+      { transform: `translate(${way * 20}px, ${i % 2 ? 5 : -5}px)`, opacity: .7, offset: .35 },
+      { transform: `translate(${way * 50}px, ${i % 2 ? -5 : 5}px)`, opacity: 0 }
+    ], { duration: 620, delay: delays[i], easing: 'ease-in', fill: 'forwards' }));
+    fresh.letters.forEach((letter, i) => runs.push(letter.animate([
+      { transform: `translate(${-way * 16}px, ${i % 2 ? 5 : -5}px)`, opacity: 0 },
+      { transform: 'translate(0, 0)', opacity: 1 }
+    ], { duration: 420, delay: 300 + wave(letter), easing: 'ease-out', fill: 'backwards' })));
+    setTimeout(() => {
+      runs.forEach(run => run.cancel());
+      from.classList.remove('title-leaving');
+      old.restore();
+      fresh.restore();
+    }, 1350);
+  }
+
   function swap(box) {
     if (busy.has(box)) return;
     const current = shownLanguage(box);
     const next = current === 'en' ? 'zh-CN' : 'en';
+    swapTitle(box, current, next);
+    if (!reduceMotion.matches) box.querySelector('.article-lang-toggle')?.animate(
+      [{ opacity: 1 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 180 });
     const from = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${current}"]`);
     const to = box.querySelector(`:scope > .article-lang-stage > [data-article-lang="${next}"]`);
     if (reduceMotion.matches || !from.animate) {
@@ -176,5 +217,6 @@
     if (document.documentElement.lang === siteLanguage) return;
     siteLanguage = document.documentElement.lang;
     document.querySelectorAll('.article-lang[data-show]').forEach(box => delete box.dataset.show);
+    document.querySelectorAll('.article-title[data-show]').forEach(title => delete title.dataset.show);
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
