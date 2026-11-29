@@ -3,8 +3,13 @@ title: "怎么才算伪娘?"
 title_zh: "怎么才算伪娘?"
 date: "2014-10-06 07:42:21"
 permalink: "wp-recovered/yemao/81/"
-categories: ["百科"]
-tags: ["wp恢复","娘炮","伪娘","什么行为最娘","怎么才算伪娘","伪娘是什么"]
+categories: [ "百科" ]
+tags:
+  - 娘炮
+  - 伪娘
+  - 什么行为最娘
+  - 怎么才算伪娘
+  - 伪娘是什么
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +20,8 @@ recovery_source_url: "http://sqc.im/post/81.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

@@ -1,0 +1,374 @@
+title: Lay🌓Say
+subtitle: '姑妄言之，姑妄听之。'
+subtitle_en: 'Take what I say with a grain of salt.'
+description: 盛雨的个人网站，记录以『初心者』的身份生活和成长的日常。
+keywords: 'LaySay,盛雨,个人博客'
+author: 盛雨
+language: en
+timezone: ''
+url: 'https://laysay.com/'
+root: /
+permalink: ':year/:month/:day/:title/'
+permalink_defaults: null
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: ':lang'
+getout_dir: getout
+skip_render: null
+new_post_name: ':title.md'
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+highlight:
+  enable: true
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: '-date'
+default_category: uncategorized
+category_map: null
+tag_map: null
+meta_generator: true
+date_format: YYYY-MM-DD
+time_format: 'HH:mm:ss'
+updated_option: false
+per_page: 10
+pagination_dir: page
+include: null
+exclude: null
+ignore: null
+hide_posts:
+  filter: hidden
+  public_generators:
+    - tag
+  noindex: true
+search:
+  path: search.xml
+  field: post
+  content: true
+# template: ./search.xml
+theme: maupassant #next #cactus #hexo-theme-icalm  #Chic
+deploy:
+  type: git
+  branch: master
+  repository: https://github.com/jiahecairen/laysay.github.io.git
+moonlit:
+  taxonomy:
+    tags:
+      - 12306Bypass
+      - 12306抢票软件
+      - 3d打印机
+      - action
+      - energy
+      - frank
+      - Kindle
+      - Kindle Voyage
+      - Kindle3
+      - lie to me
+      - Paul Ekman FACS
+      - Paul Ekman METT
+      - Paul Ekman SETT
+      - PC进化
+      - Perfectist
+      - preparation
+      - qq邮件列表不能用了
+      - qq邮件列表不能申请
+      - qq邮件列表怎么申请
+      - qq邮件列表无法申请
+      - qq邮件列表注册
+      - qq邮件列表申请
+      - qq邮件列表申请不了
+      - SEO
+      - SEO的副作用
+      - sleeping
+      - WordPress恢复
+      - wordpress换数据库
+      - wp恢复
+      - writing
+      - youtube
+      - 三国演义舌战群儒
+      - 上课玩手机
+      - 不爱阅读的中国人
+      - 世界上一共有多少钱
+      - 世界杯
+      - 个人主义
+      - 中国医生
+      - 中国特色
+      - 中彩票了怎么办
+      - 中彩票的为什么
+      - 丹麦留学
+      - 为什么中彩票的
+      - 为什么字看久了就不认识了
+      - 为什么说脏话
+      - 为什么说钱有铜臭
+      - 为什么骂人
+      - 买什么耳机
+      - 亚马逊电子书
+      - 人权
+      - 人流量的类型
+      - 人的大脑只用了10%
+      - 人类的进化
+      - 人类进化之后
+      - 什么是hifi
+      - 什么是发烧音乐
+      - 什么是飞机云
+      - 什么行为最娘
+      - 优柔寡断的教训
+      - 会脱发么
+      - 伪娘
+      - 伪娘是什么
+      - 体育
+      - 保罗艾克曼
+      - 做博客的坏处
+      - 健身心得
+      - 全世界有多少钱
+      - 公交车电视购物
+      - 公交车骗术
+      - 公务员
+      - 公务员考试
+      - 关节炎
+      - 养狗好还是养猫好
+      - 养狗的人
+      - 养狗还是养猫
+      - 养猫好还是养狗好
+      - 养猫的人
+      - 冥想
+      - 出国打工
+      - 出国留学
+      - 分享
+      - 创业经验
+      - 创业风险
+      - 别对我说谎
+      - 别对我说谎是真的么
+      - 别对我说谎的
+      - 别对我说谎的卡尔莱特曼
+      - 刺杀金正恩
+      - 加州优胜美地国家公园
+      - 励志书有用么
+      - 北京创业
+      - 北漂一族
+      - 医药回扣
+      - 单身
+      - 博客SEO
+      - 博客建设
+      - 危险电器
+      - 压指会导致关节炎么
+      - 友情链接陷阱
+      - 发烧友如何挑选耳机
+      - 吐槽
+      - 吐槽人生
+      - 听到幻觉
+      - 圣诞节
+      - 外向的人喜欢孤独
+      - 多少转让费
+      - 多巴胺是什么
+      - 多巴胺有什么用
+      - 夜猫公社
+      - 夜鸦公社
+      - 夜鸦公社书评
+      - 大脑开发
+      - 天安门事件
+      - 头脑里面的声音
+      - 奥迪
+      - 女司机压死碰瓷
+      - 好耳机怎么选
+      - 好莱坞电影
+      - 如何偷电
+      - 如何找对象
+      - 如何把妹
+      - 如何挑选耳机
+      - 如何改电表
+      - 如何申请qq邮件列表
+      - 如何谈恋爱
+      - 如何选耳机
+      - 如何预防碰瓷
+      - 娘炮
+      - 字幕网与版权保护
+      - 学运
+      - 对不起
+      - 川菜
+      - 工作
+      - 幻听
+      - 店铺转让
+      - 延时移轴摄影
+      - 开店创业
+      - 开店技巧
+      - 开店注意事项
+      - 开花子弹
+      - 微波炉
+      - 微波炉会爆炸么
+      - 微波炉爆炸
+      - 微表情
+      - 微表情训练系统
+      - 微表情选训练系统
+      - 心浮气躁
+      - 心理学
+      - 心理学家的面相术：解读情绪的密码
+      - 快递
+      - 快餐店选址
+      - 快餐店选址应该注意哪些事项
+      - 快餐店选址注意事项
+      - 快餐店选址需要注意什么
+      - 怎么偷电
+      - 怎么偷电才不被发现
+      - 怎么写博客
+      - 怎么才算伪娘
+      - 怎么找对象
+      - 怎么把妹
+      - 怎么改电表才能不被发现
+      - 怎么选耳机
+      - 怎么防碰瓷
+      - 总是听到奇怪的声音
+      - 情感
+      - 情绪的解析
+      - 成功学是精神鸦片
+      - 成功学是骗人的么
+      - 成功学的书是骗人的么
+      - 我在2014年
+      - 户外美景
+      - 手冲咖啡
+      - 手机指南针功能
+      - 手机指南针原理
+      - 手机指南针应用
+      - 手机短信诈骗
+      - 手机诈骗
+      - 手枪子弹
+      - 折腾
+      - 抢票外挂
+      - 抢票神器
+      - 掉头发
+      - 掰指关节会引发关节炎吗
+      - 搞笑
+      - 摩托罗拉概念手机
+      - 摩托罗拉纹身
+      - 摩托罗拉纹身解锁手机
+      - 教你找对象
+      - 教你把妹
+      - 教你谈恋爱
+      - 新店开张
+      - 旅游胜地
+      - 有色眼镜
+      - 机器人危机
+      - 机器人威胁
+      - 欧逸文
+      - 欲望是有什么决定的
+      - 永生
+      - 汽车
+      - 沙加技巧
+      - 流言终结者
+      - 清醒梦境
+      - 火车票抢票软件
+      - 烤羊排 菜谱 烤箱
+      - 狗和猫哪个好
+      - 猫和狗哪个好
+      - 猫咪开门
+      - 猫咪捡东西
+      - 猫咪用马桶
+      - 猫咪巡回
+      - 玉丽珠宝
+      - 生发
+      - 用3d打印机做饭
+      - 申请QQ邮件列表账号
+      - 电器危机
+      - 电视购物骗术
+      - 电话选址
+      - 眼睛欺骗
+      - 短信诈骗
+      - 短信诈骗信息
+      - 砍价技巧
+      - 硬盘进化
+      - 视觉幻象图
+      - 视觉欺骗
+      - 私密艳照
+      - 科技
+      - 科技进化
+      - 移民后的生活
+      - 穷B+装B=傻B
+      - 突破腾讯限制申请邮件列表账号
+      - 笑死人
+      - 笑能死人么
+      - 纹身解锁手机
+      - 经营错位的后果
+      - 网站搬家
+      - 脱发
+      - 腾讯qq邮件列表申请
+      - 舌战群儒原版
+      - 舌战群儒是真的么
+      - 色即是空
+      - 色情网站
+      - 艳照门
+      - 菜单心理学
+      - 菜单消费心理学
+      - 落魄大厨的启示
+      - 行测秒杀公式
+      - 裸照
+      - 认字窍门
+      - 训练猫咪
+      - 讲价技巧
+      - 说谎
+      - 说谎对身体的危害
+      - 说谎的人身体健康么
+      - 诸葛亮舌战群儒
+      - 读书
+      - 课堂
+      - 谎言让人折寿
+      - 谣言粉碎机
+      - 警用子弹
+      - 贤者时间
+      - 资料分析公式
+      - 超人和蝙蝠侠谁厉害
+      - 超人大战蝙蝠侠
+      - 超人的一拳有多少杀伤力
+      - 超人的实力到底有多强
+      - 足球
+      - 跳槽
+      - 转让
+      - 转让店铺需要注意什么
+      - 转让注意事项
+      - 转让费
+      - 转让费多少
+      - 转让费应该
+      - 转让费怎么
+      - 转让费怎么算
+      - 辣子鸡
+      - 达姆弹
+      - 选址
+      - 选址技术
+      - 选址注意事项
+      - 选址经验
+      - 遇到碰瓷怎么办
+      - 铜臭味
+      - 铜臭是怎么来的
+      - 阅读
+      - 隐秘的角落
+      - 随笔
+      - 面香小厨
+      - 音乐
+      - 飞机云
+      - 飞机云是什么
+      - 饭店怎么才能赚钱
+      - 饭店经营经验
+      - 饭店转让注意事项
+      - 饭店转让需要注意什么
+      - 饭店选址
+      - 黑心医生

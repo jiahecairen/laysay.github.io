@@ -3,8 +3,7 @@ title: "欺负你又怎样？软件捆绑歧视中国人。"
 title_zh: "欺负你又怎样？软件捆绑歧视中国人。"
 date: "2014-07-26 06:47:51"
 permalink: "wp-recovered/yemao/62/"
-categories: ["偏见"]
-tags: ["wp恢复"]
+categories: [ "偏见" ]
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +14,9 @@ recovery_source_url: "http://sqc.im/post/62.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

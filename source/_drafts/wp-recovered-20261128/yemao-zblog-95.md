@@ -3,8 +3,12 @@ title: "为什么短信诈骗信息这么弱智？"
 title_zh: "为什么短信诈骗信息这么弱智？"
 date: "2014-10-08 00:15:22"
 permalink: "wp-recovered/yemao/95/"
-categories: ["杂烩"]
-tags: ["wp恢复","短信诈骗","手机短信诈骗","短信诈骗信息","手机诈骗"]
+categories: [ "杂烩" ]
+tags:
+  - 短信诈骗
+  - 手机短信诈骗
+  - 短信诈骗信息
+  - 手机诈骗
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,8 @@ recovery_source_url: "http://sqc.im/post/95.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

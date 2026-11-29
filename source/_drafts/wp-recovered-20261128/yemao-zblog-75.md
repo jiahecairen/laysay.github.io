@@ -3,8 +3,13 @@ title: "谣言止于智者——掰指关节会导致关节炎吗？"
 title_zh: "谣言止于智者——掰指关节会导致关节炎吗？"
 date: "2014-09-23 13:17:35"
 permalink: "wp-recovered/yemao/75/"
-categories: ["百科"]
-tags: ["wp恢复","关节炎","流言终结者","谣言粉碎机","掰指关节会引发关节炎吗","压指会导致关节炎么"]
+categories: [ "百科" ]
+tags:
+  - 关节炎
+  - 流言终结者
+  - 谣言粉碎机
+  - 掰指关节会引发关节炎吗
+  - 压指会导致关节炎么
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +20,8 @@ recovery_source_url: "http://sqc.im/post/75.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

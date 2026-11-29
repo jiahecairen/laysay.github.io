@@ -4,8 +4,9 @@ title_zh: "穷B+装B=傻B"
 author: "Feiyin Wang"
 date: "2014-12-01 10:12:23"
 permalink: "wp-recovered/wordpress/239/"
-categories: ["闲扯"]
-tags: ["wp恢复", "WordPress恢复", "穷B+装B=傻B"]
+categories: [ "闲扯" ]
+tags:
+  - 穷B+装B=傻B
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

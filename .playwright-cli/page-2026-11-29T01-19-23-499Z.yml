@@ -1,0 +1,121 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - link "Lay🌓Say" [ref=e5]:
+        - /url: /.
+        - text: LAY Y
+      - button "Click for day/night · Hold 3s for Amber Evening" [ref=e6] [cursor=pointer]: 🌔
+      - link "Lay🌓Say" [ref=e7]:
+        - /url: /.
+        - text: S S AY
+      - paragraph [ref=e8]: Take what I say with a grain of salt.
+      - status [ref=e9]
+    - generic [ref=e10]:
+      - button "Search / 搜索" [ref=e13] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e14]: 
+      - link " Home" [ref=e15]:
+        - /url: /.
+        - generic [ref=e16]: 
+        - text: Home
+      - link " Archive" [ref=e17]:
+        - /url: /archives/
+        - generic [ref=e18]: 
+        - text: Archive
+      - link " About" [ref=e19]:
+        - /url: /about/
+        - generic [ref=e20]: 
+        - text: About
+  - generic [ref=e21]:
+    - generic [ref=e24]:
+      - heading "Where the Heart Finds Rest, the Will Reaches Mountains and Seas" [level=1] [ref=e25]
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - text: 2026-07-19 |
+          - generic [ref=e29]:
+            - text: 
+            - link "Essays" [ref=e30]:
+              - /url: /categories/%E9%97%B2%E6%89%AF/
+        - group "Text size / 文字大小" [ref=e31]:
+          - button "Smaller text / 缩小文字" [ref=e32] [cursor=pointer]: A−
+          - button "Reset text size / 恢复字号" [ref=e33] [cursor=pointer]: 100%
+          - button "Larger text / 放大文字" [ref=e34] [cursor=pointer]: A+
+      - generic [ref=e36]:
+        - paragraph [ref=e37]:
+          - button "Chinese version" [ref=e38] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e39]: 
+        - generic [ref=e42]:
+          - paragraph [ref=e43]: After waiting for this moment for so many years, I am finally getting what I wished for. Yet I almost wish it had come a little later.
+          - paragraph [ref=e44]: People are truly interesting.
+          - paragraph [ref=e45]: For years, I wanted time to move faster so that we could carry out our plan as soon as possible. Now that we are close to saying goodbye, the same twenty-four hours each day suddenly feel far too short.
+          - paragraph [ref=e46]: The thing I worry about most is my little cat.
+          - paragraph [ref=e47]: Work is already hard enough for her. When she comes home in the future, there will be no one to ask to cut some fruit or prepare warm water for her feet.
+          - paragraph [ref=e48]: What will she do when she feels wronged? What if she gets sick? What if she wants something delicious?
+          - paragraph [ref=e49]: Those two little creatures at home will probably only know how to eat and sleep. We cannot expect much help from them.
+          - paragraph [ref=e50]: I wish I could learn how to make a double of myself.
+          - paragraph [ref=e51]: Still, after planning our two-legged journey for so many years, the other leg is finally about to step forward.
+          - paragraph [ref=e52]: What I am most grateful to my little cat for is not simply that she supports my plan to go abroad. It is that, when I had no impressive results to show, she was still willing to believe in me and plan with me for the years, even the decades, ahead.
+          - paragraph [ref=e53]: I have always believed in myself.
+          - paragraph [ref=e54]: Although these past few years have not gone very well, I have never doubted that I could achieve something one day.
+          - paragraph [ref=e55]: I just never expected there to be another person in this world who believed in me as much as I did.
+          - paragraph [ref=e56]: We are an interesting pair. One of us dares to imagine, and the other dares to believe. Put us together, and we really do dare to act.
+          - paragraph [ref=e57]: Sometimes I truly feel that we were made for each other. While other people are still wondering whether something is worth doing, we may already have packed our bags.
+          - paragraph [ref=e58]: I have always thought that we would be an unusual couple.
+          - paragraph [ref=e59]: It is not that we must achieve some earth-shaking success. There are simply so many places we want to visit and so many things we want to do in this life. By chance, I met someone who is willing to make a fuss and try things with me.
+          - paragraph [ref=e60]: As for the days ahead, I am slowly beginning to look forward to them.
+          - paragraph [ref=e61]: In the past, my mind was full of strange and interesting ideas, but I rarely had a chance to put them into practice. Now I finally have the opportunity to explore the fields that interest me. Just thinking about it makes twenty-four hours feel far from enough.
+          - paragraph [ref=e62]: Hardship?
+          - paragraph [ref=e63]: I actually hope the days ahead will be full and meaningful. If every difficulty brings us a little closer to the life we want, then what is there to complain about?
+          - paragraph [ref=e64]: I want to use my own abilities to make our little home a better place.
+          - paragraph [ref=e65]: I want my little cat to have fewer worries and more freedom when she makes choices in the future. I want the strange ideas we once discussed in bed until midnight to become part of our ordinary life one day.
+          - paragraph [ref=e66]: Thinking about it makes my heart race again.
+          - paragraph [ref=e67]: After more than thirty years, I still have not seen what I look like when I give something my absolute best.
+          - paragraph [ref=e68]: So let the rest of my life be the deadline. Let us see how much space in this world my abilities can win for the person I love.
+      - list [ref=e71]:
+        - listitem [ref=e72]:
+          - link "Life Choices" [ref=e73]:
+            - /url: /tags/%E4%BA%BA%E7%94%9F%E9%80%89%E6%8B%A9/
+        - listitem [ref=e74]:
+          - link "Studying Abroad" [ref=e75]:
+            - /url: /tags/%E5%87%BA%E5%9B%BD%E7%95%99%E5%AD%A6/
+        - listitem [ref=e76]:
+          - link "Feelings" [ref=e77]:
+            - /url: /tags/%E6%83%85%E6%84%9F/
+        - listitem [ref=e78]:
+          - link "Essays" [ref=e79]:
+            - /url: /tags/%E9%9A%8F%E7%AC%94/
+      - link "A Perfectionist’s Mug " [ref=e81]:
+        - /url: /2023/12/16/thinks/a-perfectionist-s-mug/
+    - generic [ref=e82]:
+      - generic [ref=e84]:
+        - img "LaySay cat" [ref=e85]:
+          - generic [ref=e90]:
+            - img "Rain, the black cat" [ref=e91]
+            - img [aria-hidden]:
+              - generic:
+                - generic: z
+                - generic: z
+                - generic: z
+        - paragraph [ref=e93]: Rain belongs nowhere but with Rainbow.
+        - link "" [ref=e94]:
+          - /url: mailto:mail@laysay.com
+        - link "" [ref=e96]:
+          - /url: https://github.com/jiahecairen/
+      - group [ref=e98]:
+        - generic " Recent " [ref=e99] [cursor=pointer]:
+          - generic [ref=e100]: 
+          - generic [ref=e101]: Recent
+          - text: 
+    - generic [ref=e102]:
+      - text: Copyright © 2023
+      - link "Lay🌓Say" [ref=e103]:
+        - /url: /.
+        - text: Lay
+      - button "Back to top" [ref=e104] [cursor=pointer]: 🌔
+      - link "Lay🌓Say" [ref=e105]:
+        - /url: /.
+        - text: Say.
+      - link "Theme" [ref=e106]:
+        - /url: https://github.com/tufu9441/maupassant-hexo
+      - text: by
+      - link "Cho." [ref=e107]:
+        - /url: https://github.com/pagecho

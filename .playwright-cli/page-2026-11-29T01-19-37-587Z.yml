@@ -1,0 +1,1123 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - link "Lay🌓Say" [ref=e5]:
+        - /url: /.
+        - text: LAY Y
+      - button "Click for day/night · Hold 3s for Moonlit Ivory" [ref=e108] [cursor=pointer]: 🌕
+      - link "Lay🌓Say" [ref=e7]:
+        - /url: /.
+        - text: S S AY
+      - paragraph [ref=e8]: Take what I say with a grain of salt.
+      - status [ref=e9]
+    - generic [ref=e10]:
+      - button "Search / 搜索" [ref=e13] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e14]: 
+      - link " Home" [ref=e15]:
+        - /url: /.
+        - generic [ref=e16]: 
+        - text: Home
+      - link " Archive" [ref=e17]:
+        - /url: /archives/
+        - generic [ref=e18]: 
+        - text: Archive
+      - link " About" [ref=e19]:
+        - /url: /about/
+        - generic [ref=e20]: 
+        - text: About
+  - generic [ref=e21]:
+    - generic [ref=e24]:
+      - heading "W h e r e t h e H e a r t F i n d s R e s t , t h e W i l l R e a c h e s M o u n t a i n s a n d S e a s 心 有 所 栖 ， 志 在 山 海" [level=1] [ref=e109]:
+        - generic:
+          - generic:
+            - generic:
+              - generic: W
+              - generic: h
+              - generic: e
+              - generic: r
+              - generic: e
+            - generic:
+              - generic: t
+              - generic: h
+              - generic: e
+            - generic:
+              - generic: H
+              - generic: e
+              - generic: a
+              - generic: r
+              - generic: t
+            - generic:
+              - generic: F
+              - generic: i
+              - generic: "n"
+              - generic: d
+              - generic: s
+            - generic:
+              - generic: R
+              - generic: e
+              - generic: s
+              - generic: t
+              - generic: ","
+            - generic:
+              - generic: t
+              - generic: h
+              - generic: e
+            - generic:
+              - generic: W
+              - generic: i
+              - generic: l
+              - generic: l
+            - generic:
+              - generic: R
+              - generic: e
+              - generic: a
+              - generic: c
+              - generic: h
+              - generic: e
+              - generic: s
+            - generic:
+              - generic: M
+              - generic: o
+              - generic: u
+              - generic: "n"
+              - generic: t
+              - generic: a
+              - generic: i
+              - generic: "n"
+              - generic: s
+            - generic:
+              - generic: a
+              - generic: "n"
+              - generic: d
+            - generic:
+              - generic: S
+              - generic: e
+              - generic: a
+              - generic: s
+        - generic [ref=e111]:
+          - generic [ref=e112]: 心
+          - generic [ref=e114]: 有
+          - generic [ref=e116]: 所
+          - generic [ref=e118]: 栖
+          - generic [ref=e120]: ，
+          - generic [ref=e122]: 志
+          - generic [ref=e124]: 在
+          - generic [ref=e126]: 山
+          - generic [ref=e128]: 海
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - text: 2026-07-19 |
+          - generic [ref=e29]:
+            - text: 
+            - link "Essays" [ref=e30]:
+              - /url: /categories/%E9%97%B2%E6%89%AF/
+        - group "Text size / 文字大小" [ref=e31]:
+          - button "Smaller text / 缩小文字" [ref=e32] [cursor=pointer]: A−
+          - button "Reset text size / 恢复字号" [ref=e33] [cursor=pointer]: 100%
+          - button "Larger text / 放大文字" [ref=e34] [cursor=pointer]: A+
+      - generic [ref=e36]:
+        - paragraph [ref=e37]:
+          - button "English version" [ref=e130] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e39]: 
+        - generic [ref=e41]:
+          - generic:
+            - paragraph:
+              - generic:
+                - generic:
+                  - generic: A
+                  - generic: f
+                  - generic: t
+                  - generic: e
+                  - generic: r
+                - generic:
+                  - generic: w
+                  - generic: a
+                  - generic: i
+                  - generic: t
+                  - generic: i
+                  - generic: "n"
+                  - generic: g
+                - generic:
+                  - generic: f
+                  - generic: o
+                  - generic: r
+                - generic:
+                  - generic: t
+                  - generic: h
+                  - generic: i
+                  - generic: s
+                - generic:
+                  - generic: m
+                  - generic: o
+                  - generic: m
+                  - generic: e
+                  - generic: "n"
+                  - generic: t
+                - generic:
+                  - generic: f
+                  - generic: o
+                  - generic: r
+                - generic:
+                  - generic: s
+                  - generic: o
+                - generic:
+                  - generic: m
+                  - generic: a
+                  - generic: "n"
+                  - generic: "y"
+                - generic:
+                  - generic: "y"
+                  - generic: e
+                  - generic: a
+                  - generic: r
+                  - generic: s
+                  - generic: ","
+                - generic: I
+                - generic:
+                  - generic: a
+                  - generic: m
+                - generic:
+                  - generic: f
+                  - generic: i
+                  - generic: "n"
+                  - generic: a
+                  - generic: l
+                  - generic: l
+                  - generic: "y"
+                - generic:
+                  - generic: g
+                  - generic: e
+                  - generic: t
+                  - generic: t
+                  - generic: i
+                  - generic: "n"
+                  - generic: g
+                - generic:
+                  - generic: w
+                  - generic: h
+                  - generic: a
+                  - generic: t
+                - generic: I
+                - generic:
+                  - generic: w
+                  - generic: i
+                  - generic: s
+                  - generic: h
+                  - generic: e
+                  - generic: d
+                - generic:
+                  - generic: f
+                  - generic: o
+                  - generic: r
+                  - generic: .
+                - generic:
+                  - generic: "Y"
+                  - generic: e
+                  - generic: t
+                - generic: I
+                - generic:
+                  - generic: a
+                  - generic: l
+                  - generic: m
+                  - generic: o
+                  - generic: s
+                  - generic: t
+                - generic:
+                  - generic: w
+                  - generic: i
+                  - generic: s
+                  - generic: h
+                - generic:
+                  - generic: i
+                  - generic: t
+                - generic:
+                  - generic: h
+                  - generic: a
+                  - generic: d
+                - generic:
+                  - generic: c
+                  - generic: o
+                  - generic: m
+                  - generic: e
+                - generic: a
+                - generic:
+                  - generic: l
+                  - generic: i
+                  - generic: t
+                  - generic: t
+                  - generic: l
+                  - generic: e
+                - generic:
+                  - generic: l
+                  - generic: a
+                  - generic: t
+                  - generic: e
+                  - generic: r
+                  - generic: .
+            - paragraph:
+              - generic:
+                - generic:
+                  - generic: P
+                  - generic: e
+                  - generic: o
+                  - generic: p
+                  - generic: l
+                  - generic: e
+                - generic:
+                  - generic: a
+                  - generic: r
+                  - generic: e
+                - generic:
+                  - generic: t
+                  - generic: r
+                  - generic: u
+                  - generic: l
+                  - generic: "y"
+                - generic:
+                  - generic: i
+                  - generic: "n"
+                  - generic: t
+                  - generic: e
+                  - generic: r
+                  - generic: e
+                  - generic: s
+                  - generic: t
+                  - generic: i
+                  - generic: "n"
+                  - generic: g
+                  - generic: .
+            - paragraph:
+              - generic:
+                - generic:
+                  - generic: F
+                  - generic: o
+                  - generic: r
+                - generic:
+                  - generic: "y"
+                  - generic: e
+                  - generic: a
+                  - generic: r
+                  - generic: s
+                  - generic: ","
+                - generic: I
+                - generic:
+                  - generic: w
+                  - generic: a
+                  - generic: "n"
+                  - generic: t
+                  - generic: e
+                  - generic: d
+                - generic:
+                  - generic: t
+                  - generic: i
+                  - generic: m
+                  - generic: e
+                - generic:
+                  - generic: t
+                  - generic: o
+                - generic:
+                  - generic: m
+                  - generic: o
+                  - generic: v
+                  - generic: e
+                - generic:
+                  - generic: f
+                  - generic: a
+                  - generic: s
+                  - generic: t
+                  - generic: e
+                  - generic: r
+                - generic:
+                  - generic: s
+                  - generic: o
+                - generic:
+                  - generic: t
+                  - generic: h
+                  - generic: a
+                  - generic: t
+                - generic:
+                  - generic: w
+                  - generic: e
+                - generic:
+                  - generic: c
+                  - generic: o
+                  - generic: u
+                  - generic: l
+                  - generic: d
+                - generic:
+                  - generic: c
+                  - generic: a
+                  - generic: r
+                  - generic: r
+                  - generic: "y"
+                - generic:
+                  - generic: o
+                  - generic: u
+                  - generic: t
+                - generic:
+                  - generic: o
+                  - generic: u
+                  - generic: r
+                - generic:
+                  - generic: p
+                  - generic: l
+                  - generic: a
+                  - generic: "n"
+                - generic:
+                  - generic: a
+                  - generic: s
+                - generic:
+                  - generic: s
+                  - generic: o
+                  - generic: o
+                  - generic: "n"
+                - generic:
+                  - generic: a
+                  - generic: s
+                - generic:
+                  - generic: p
+                  - generic: o
+                  - generic: s
+                  - generic: s
+                  - generic: i
+                  - generic: b
+                  - generic: l
+                  - generic: e
+                  - generic: .
+                - generic:
+                  - generic: "N"
+                  - generic: o
+                  - generic: w
+                - generic:
+                  - generic: t
+                  - generic: h
+                  - generic: a
+                  - generic: t
+                - generic:
+                  - generic: w
+                  - generic: e
+                - generic:
+                  - generic: a
+                  - generic: r
+                  - generic: e
+                - generic:
+                  - generic: c
+                  - generic: l
+                  - generic: o
+                  - generic: s
+                  - generic: e
+                - generic:
+                  - generic: t
+                  - generic: o
+                - generic:
+                  - generic: s
+                  - generic: a
+                  - generic: "y"
+                  - generic: i
+                  - generic: "n"
+                  - generic: g
+                - generic:
+                  - generic: g
+                  - generic: o
+                  - generic: o
+                  - generic: d
+                  - generic: b
+                  - generic: "y"
+                  - generic: e
+                  - generic: ","
+                - generic:
+                  - generic: t
+                  - generic: h
+                  - generic: e
+                - generic:
+                  - generic: s
+                  - generic: a
+                  - generic: m
+                  - generic: e
+                - generic:
+                  - generic: t
+                  - generic: w
+                  - generic: e
+                  - generic: "n"
+                  - generic: t
+                  - generic: "y"
+                  - generic: "-"
+                  - generic: f
+                  - generic: o
+                  - generic: u
+                  - generic: r
+                - generic:
+                  - generic: h
+                  - generic: o
+                  - generic: u
+                  - generic: r
+                  - generic: s
+                - generic:
+                  - generic: e
+                  - generic: a
+                  - generic: c
+                  - generic: h
+                - generic:
+                  - generic: d
+                  - generic: a
+                  - generic: "y"
+                - generic:
+                  - generic: s
+                  - generic: u
+                  - generic: d
+                  - generic: d
+                  - generic: e
+                  - generic: "n"
+                  - generic: l
+                  - generic: "y"
+                - generic:
+                  - generic: f
+                  - generic: e
+                  - generic: e
+                  - generic: l
+                - generic:
+                  - generic: f
+                  - generic: a
+                  - generic: r
+                - generic:
+                  - generic: t
+                  - generic: o
+                  - generic: o
+                - generic:
+                  - generic: s
+                  - generic: h
+                  - generic: o
+                  - generic: r
+                  - generic: t
+                  - generic: .
+            - paragraph:
+              - generic:
+                - generic:
+                  - generic: T
+                  - generic: h
+                  - generic: e
+                - generic:
+                  - generic: t
+                  - generic: h
+                  - generic: i
+                  - generic: "n"
+                  - generic: g
+                - generic: I
+                - generic:
+                  - generic: w
+                  - generic: o
+                  - generic: r
+                  - generic: r
+                  - generic: "y"
+                - generic:
+                  - generic: a
+                  - generic: b
+                  - generic: o
+                  - generic: u
+                  - generic: t
+                - generic:
+                  - generic: m
+                  - generic: o
+                  - generic: s
+                  - generic: t
+                - generic:
+                  - generic: i
+                  - generic: s
+                - generic:
+                  - generic: m
+                  - generic: "y"
+                - generic:
+                  - generic: l
+                  - generic: i
+                  - generic: t
+                  - generic: t
+                  - generic: l
+                  - generic: e
+                - generic:
+                  - generic: c
+                  - generic: a
+                  - generic: t
+                  - generic: .
+            - paragraph:
+              - generic:
+                - generic:
+                  - generic: W
+                  - generic: o
+                  - generic: r
+                  - generic: k
+                - generic:
+                  - generic: i
+                  - generic: s
+                - generic:
+                  - generic: a
+                  - generic: l
+                  - generic: r
+                  - generic: e
+                  - generic: a
+                  - generic: d
+                  - generic: "y"
+                - generic:
+                  - generic: h
+                  - generic: a
+                  - generic: r
+                  - generic: d
+                - generic:
+                  - generic: e
+                  - generic: "n"
+                  - generic: o
+                  - generic: u
+                  - generic: g
+                  - generic: h
+                - generic:
+                  - generic: f
+                  - generic: o
+                  - generic: r
+                - generic:
+                  - generic: h
+                  - generic: e
+                  - generic: r
+                  - generic: .
+                - generic:
+                  - generic: W
+                  - generic: h
+                  - generic: e
+                  - generic: "n"
+                - generic:
+                  - generic: s
+                  - generic: h
+                  - generic: e
+                - generic:
+                  - generic: c
+                  - generic: o
+                  - generic: m
+                  - generic: e
+                  - generic: s
+                - generic:
+                  - generic: h
+                  - generic: o
+                  - generic: m
+                  - generic: e
+                - generic:
+                  - generic: i
+                  - generic: "n"
+                - generic:
+                  - generic: t
+                  - generic: h
+                  - generic: e
+                - generic:
+                  - generic: f
+                  - generic: u
+                  - generic: t
+                  - generic: u
+                  - generic: r
+                  - generic: e
+                  - generic: ","
+                - generic:
+                  - generic: t
+                  - generic: h
+                  - generic: e
+                  - generic: r
+                  - generic: e
+                - generic:
+                  - generic: w
+                  - generic: i
+                  - generic: l
+                  - generic: l
+                - generic:
+                  - generic: b
+                  - generic: e
+                - generic:
+                  - generic: "n"
+                  - generic: o
+                - generic:
+                  - generic: o
+                  - generic: "n"
+                  - generic: e
+                - generic:
+                  - generic: t
+                  - generic: o
+                - generic:
+                  - generic: a
+                  - generic: s
+                  - generic: k
+                - generic:
+                  - generic: t
+                  - generic: o
+                - generic:
+                  - generic: c
+                  - generic: u
+                  - generic: t
+                - generic:
+                  - generic: s
+                  - generic: o
+                  - generic: m
+                  - generic: e
+                - generic:
+                  - generic: f
+                  - generic: r
+                  - generic: u
+                  - generic: i
+                  - generic: t
+                - generic:
+                  - generic: o
+                  - generic: r
+                - generic:
+                  - generic: p
+                  - generic: r
+                  - generic: e
+                  - generic: p
+                  - generic: a
+                  - generic: r
+                  - generic: e
+                - generic:
+                  - generic: w
+                  - generic: a
+                  - generic: r
+                  - generic: m
+                - generic:
+                  - generic: w
+                  - generic: a
+                  - generic: t
+                  - generic: e
+                  - generic: r
+                - generic:
+                  - generic: f
+                  - generic: o
+                  - generic: r
+                - generic:
+                  - generic: h
+                  - generic: e
+                  - generic: r
+                - generic:
+                  - generic: f
+                  - generic: e
+                  - generic: e
+                  - generic: t
+                  - generic: .
+            - paragraph:
+              - generic:
+                - generic:
+                  - generic: W
+                  - generic: h
+                  - generic: a
+                  - generic: t
+                - generic:
+                  - generic: w
+                  - generic: i
+                  - generic: l
+                  - generic: l
+                - generic:
+                  - generic: s
+                  - generic: h
+                  - generic: e
+                - generic:
+                  - generic: d
+                  - generic: o
+                - generic:
+                  - generic: w
+                  - generic: h
+                  - generic: e
+                  - generic: "n"
+                - generic:
+                  - generic: s
+                  - generic: h
+                  - generic: e
+                - generic:
+                  - generic: f
+                  - generic: e
+                  - generic: e
+                  - generic: l
+                  - generic: s
+                - generic:
+                  - generic: w
+                  - generic: r
+                  - generic: o
+                  - generic: "n"
+                  - generic: g
+                  - generic: e
+                  - generic: d
+                  - generic: "?"
+                - generic:
+                  - generic: W
+                  - generic: h
+                  - generic: a
+                  - generic: t
+                - generic:
+                  - generic: i
+                  - generic: f
+                - generic:
+                  - generic: s
+                  - generic: h
+                  - generic: e
+                - generic:
+                  - generic: g
+                  - generic: e
+                  - generic: t
+                  - generic: s
+                - generic:
+                  - generic: s
+                  - generic: i
+                  - generic: c
+                  - generic: k
+                  - generic: "?"
+                - generic:
+                  - generic: W
+                  - generic: h
+                  - generic: a
+                  - generic: t
+                - generic:
+                  - generic: i
+                  - generic: f
+                - generic:
+                  - generic: s
+                  - generic: h
+                  - generic: e
+                - generic:
+                  - generic: w
+                  - generic: a
+                  - generic: "n"
+                  - generic: t
+                  - generic: s
+                - generic:
+                  - generic: s
+                  - generic: o
+                  - generic: m
+                  - generic: e
+                  - generic: t
+                  - generic: h
+                  - generic: i
+                  - generic: "n"
+                  - generic: g
+                - generic:
+                  - generic: d
+                  - generic: e
+                  - generic: l
+                  - generic: i
+                  - generic: c
+                  - generic: i
+                  - generic: o
+                  - generic: u
+                  - generic: s
+                  - generic: "?"
+            - paragraph: Those two little creatures at home will probably only know how to eat and sleep. We cannot expect much help from them.
+            - paragraph: I wish I could learn how to make a double of myself.
+            - paragraph: Still, after planning our two-legged journey for so many years, the other leg is finally about to step forward.
+            - paragraph: What I am most grateful to my little cat for is not simply that she supports my plan to go abroad. It is that, when I had no impressive results to show, she was still willing to believe in me and plan with me for the years, even the decades, ahead.
+            - paragraph: I have always believed in myself.
+            - paragraph: Although these past few years have not gone very well, I have never doubted that I could achieve something one day.
+            - paragraph: I just never expected there to be another person in this world who believed in me as much as I did.
+            - paragraph: We are an interesting pair. One of us dares to imagine, and the other dares to believe. Put us together, and we really do dare to act.
+            - paragraph: Sometimes I truly feel that we were made for each other. While other people are still wondering whether something is worth doing, we may already have packed our bags.
+            - paragraph: I have always thought that we would be an unusual couple.
+            - paragraph: It is not that we must achieve some earth-shaking success. There are simply so many places we want to visit and so many things we want to do in this life. By chance, I met someone who is willing to make a fuss and try things with me.
+            - paragraph: As for the days ahead, I am slowly beginning to look forward to them.
+            - paragraph: In the past, my mind was full of strange and interesting ideas, but I rarely had a chance to put them into practice. Now I finally have the opportunity to explore the fields that interest me. Just thinking about it makes twenty-four hours feel far from enough.
+            - paragraph: Hardship?
+            - paragraph: I actually hope the days ahead will be full and meaningful. If every difficulty brings us a little closer to the life we want, then what is there to complain about?
+            - paragraph: I want to use my own abilities to make our little home a better place.
+            - paragraph: I want my little cat to have fewer worries and more freedom when she makes choices in the future. I want the strange ideas we once discussed in bed until midnight to become part of our ordinary life one day.
+            - paragraph: Thinking about it makes my heart race again.
+            - paragraph: After more than thirty years, I still have not seen what I look like when I give something my absolute best.
+            - paragraph: So let the rest of my life be the deadline. Let us see how much space in this world my abilities can win for the person I love.
+          - generic [ref=e132]:
+            - paragraph [ref=e133]:
+              - generic [ref=e134]:
+                - generic [ref=e135]: 盼
+                - generic [ref=e137]: 了
+                - generic [ref=e139]: 这
+                - generic [ref=e141]: 么
+                - generic [ref=e143]: 多
+                - generic [ref=e145]: 年
+                - generic [ref=e147]: 的
+                - generic [ref=e149]: 事
+                - generic [ref=e151]: 儿
+                - generic [ref=e153]: ，
+                - generic [ref=e155]: 如
+                - generic [ref=e157]: 今
+                - generic [ref=e159]: 终
+                - generic [ref=e161]: 于
+                - generic [ref=e163]: 如
+                - generic [ref=e165]: 愿
+                - generic [ref=e167]: 以
+                - generic [ref=e169]: 偿
+                - generic [ref=e171]: 了
+                - generic [ref=e173]: ，
+                - generic [ref=e175]: 却
+                - generic [ref=e177]: 又
+                - generic [ref=e179]: 恨
+                - generic [ref=e181]: 不
+                - generic [ref=e183]: 得
+                - generic [ref=e185]: 这
+                - generic [ref=e187]: 一
+                - generic [ref=e189]: 天
+                - generic [ref=e191]: 能
+                - generic [ref=e193]: 来
+                - generic [ref=e195]: 得
+                - generic [ref=e197]: 晚
+                - generic [ref=e199]: 一
+                - generic [ref=e201]: 些
+                - generic [ref=e203]: 。
+            - paragraph [ref=e205]:
+              - generic [ref=e206]:
+                - generic [ref=e207]: 人
+                - generic [ref=e209]: 呐
+                - generic [ref=e211]: ，
+                - generic [ref=e213]: 还
+                - generic [ref=e215]: 真
+                - generic [ref=e217]: 是
+                - generic [ref=e219]: 有
+                - generic [ref=e221]: 趣
+                - generic [ref=e223]: 。
+            - paragraph [ref=e225]:
+              - generic [ref=e226]:
+                - generic [ref=e227]: 前
+                - generic [ref=e229]: 些
+                - generic [ref=e231]: 年
+                - generic [ref=e233]: 恨
+                - generic [ref=e235]: 不
+                - generic [ref=e237]: 得
+                - generic [ref=e239]: 日
+                - generic [ref=e241]: 子
+                - generic [ref=e243]: 能
+                - generic [ref=e245]: 过
+                - generic [ref=e247]: 得
+                - generic [ref=e249]: 快
+                - generic [ref=e251]: 一
+                - generic [ref=e253]: 些
+                - generic [ref=e255]: ，
+                - generic [ref=e257]: 早
+                - generic [ref=e259]: 日
+                - generic [ref=e261]: 实
+                - generic [ref=e263]: 现
+                - generic [ref=e265]: 咱
+                - generic [ref=e267]: 们
+                - generic [ref=e269]: 的
+                - generic [ref=e271]: 计
+                - generic [ref=e273]: 划
+                - generic [ref=e275]: 。
+                - generic [ref=e277]: 如
+                - generic [ref=e279]: 今
+                - generic [ref=e281]: 临
+                - generic [ref=e283]: 近
+                - generic [ref=e285]: 分
+                - generic [ref=e287]: 别
+                - generic [ref=e289]: ，
+                - generic [ref=e291]: 却
+                - generic [ref=e293]: 又
+                - generic [ref=e295]: 觉
+                - generic [ref=e297]: 得
+                - generic [ref=e299]: 每
+                - generic [ref=e301]: 日
+                - generic [ref=e303]: 的
+                - generic [ref=e305]: 二
+                - generic [ref=e307]: 十
+                - generic [ref=e309]: 四
+                - generic [ref=e311]: 个
+                - generic [ref=e313]: 小
+                - generic [ref=e315]: 时
+                - generic [ref=e317]: 过
+                - generic [ref=e319]: 得
+                - generic [ref=e321]: 着
+                - generic [ref=e323]: 实
+                - generic [ref=e325]: 有
+                - generic [ref=e327]: 些
+                - generic [ref=e329]: 快
+                - generic [ref=e331]: 了
+                - generic [ref=e333]: 。
+            - paragraph [ref=e335]:
+              - generic [ref=e336]:
+                - generic [ref=e337]: 最
+                - generic [ref=e339]: 放
+                - generic [ref=e341]: 心
+                - generic [ref=e343]: 不
+                - generic [ref=e345]: 下
+                - generic [ref=e347]: 的
+                - generic [ref=e349]: 自
+                - generic [ref=e351]: 然
+                - generic [ref=e353]: 是
+                - generic [ref=e355]: 我
+                - generic [ref=e357]: 家
+                - generic [ref=e359]: 小
+                - generic [ref=e361]: 猫
+                - generic [ref=e363]: 猫
+                - generic [ref=e365]: 。
+            - paragraph [ref=e367]:
+              - generic [ref=e368]:
+                - generic [ref=e369]: 平
+                - generic [ref=e371]: 日
+                - generic [ref=e373]: 里
+                - generic [ref=e375]: 工
+                - generic [ref=e377]: 作
+                - generic [ref=e379]: 就
+                - generic [ref=e381]: 那
+                - generic [ref=e383]: 么
+                - generic [ref=e385]: 辛
+                - generic [ref=e387]: 苦
+                - generic [ref=e389]: ，
+                - generic [ref=e391]: 往
+                - generic [ref=e393]: 后
+                - generic [ref=e395]: 回
+                - generic [ref=e397]: 到
+                - generic [ref=e399]: 家
+                - generic [ref=e401]: ，
+                - generic [ref=e403]: 连
+                - generic [ref=e405]: 个
+                - generic [ref=e407]: 可
+                - generic [ref=e409]: 以
+                - generic [ref=e411]: 使
+                - generic [ref=e413]: 唤
+                - generic [ref=e415]: 着
+                - generic [ref=e417]: 削
+                - generic [ref=e419]: 水
+                - generic [ref=e421]: 果
+                - generic [ref=e423]: 、
+                - generic [ref=e425]: 打
+                - generic [ref=e427]: 洗
+                - generic [ref=e429]: 脚
+                - generic [ref=e431]: 水
+                - generic [ref=e433]: 的
+                - generic [ref=e435]: 人
+                - generic [ref=e437]: 都
+                - generic [ref=e439]: 没
+                - generic [ref=e441]: 有
+                - generic [ref=e443]: 了
+                - generic [ref=e445]: 。
+            - paragraph [ref=e447]:
+              - generic [ref=e448]:
+                - generic [ref=e449]: 受
+                - generic [ref=e451]: 了
+                - generic [ref=e453]: 委
+                - generic [ref=e455]: 屈
+                - generic [ref=e457]: 怎
+                - generic [ref=e459]: 么
+                - generic [ref=e461]: 办
+                - generic [ref=e463]: ？
+                - generic [ref=e465]: 生
+                - generic [ref=e467]: 病
+                - generic [ref=e469]: 了
+                - generic [ref=e471]: 怎
+                - generic [ref=e473]: 么
+                - generic [ref=e475]: 办
+                - generic [ref=e477]: ？
+                - generic [ref=e479]: 想
+                - generic [ref=e481]: 吃
+                - generic [ref=e483]: 好
+                - generic [ref=e485]: 吃
+                - generic [ref=e487]: 的
+                - generic [ref=e489]: 了
+                - generic [ref=e491]: 怎
+                - generic [ref=e493]: 么
+                - generic [ref=e495]: 办
+                - generic [ref=e497]: ？
+            - paragraph [ref=e499]:
+              - generic [ref=e500]:
+                - generic [ref=e501]: 家
+                - generic [ref=e503]: 里
+                - generic [ref=e505]: 那
+                - generic [ref=e507]: 两
+                - generic [ref=e509]: 个
+                - generic [ref=e511]: 小
+                - generic [ref=e513]: 崽
+                - generic [ref=e515]: 子
+                - generic [ref=e517]: 除
+                - generic [ref=e519]: 了
+                - generic [ref=e521]: 吃
+                - generic [ref=e523]: 饭
+                - generic [ref=e525]: 睡
+                - generic [ref=e527]: 觉
+                - generic [ref=e529]: ，
+                - generic [ref=e531]: 怕
+                - generic [ref=e533]: 是
+                - generic [ref=e535]: 也
+                - generic [ref=e537]: 指
+                - generic [ref=e539]: 望
+                - generic [ref=e541]: 不
+                - generic [ref=e543]: 上
+                - generic [ref=e545]: 了
+                - generic [ref=e547]:
+                  - generic [ref=e548]: …
+                  - generic [ref=e549]: …
+            - paragraph [ref=e550]:
+              - generic [ref=e551]:
+                - generic [ref=e552]: 唉
+                - generic [ref=e554]: ，
+                - generic [ref=e556]: 倘
+                - generic [ref=e558]: 若
+                - generic [ref=e560]: 能
+                - generic [ref=e562]: 学
+                - generic [ref=e564]: 会
+                - generic [ref=e566]: 个
+                - generic [ref=e568]: 分
+                - generic [ref=e570]: 身
+                - generic [ref=e572]: 术
+                - generic [ref=e574]: 该
+                - generic [ref=e576]: 多
+                - generic [ref=e578]: 好
+                - generic [ref=e580]: 。
+            - paragraph [ref=e582]: 不过筹划了这么多年的「两条腿」计划，另一条腿总算也要迈出去了。
+            - paragraph [ref=e583]: 这些年我最感激小猫猫的，倒不是她有多么支持我出国，而是在我尚且拿不出什么像样的成绩时，她依然愿意相信我，同我一起筹划着几年乃至十几年之后的事情。
+            - paragraph [ref=e584]: 其实我一直都很相信自己。
+            - paragraph [ref=e585]: 虽说这几年混得着实不咋地，却也从未怀疑过自己有朝一日能有所作为。
+            - paragraph [ref=e586]: 只是没想到，这世间竟还有一个人和我一样相信我。
+            - paragraph [ref=e587]: 我俩也是有趣，一个敢想，一个敢信，凑到一起还真就敢干！
+            - paragraph [ref=e588]: 有时候真的觉得，我俩简直是天生一对。旁人还在琢磨一件事情究竟值不值得做的时候，我俩恐怕连行李都收拾好了。
+            - paragraph [ref=e589]: 我始终觉得，我俩会是一对不平凡的夫妻。
+            - paragraph [ref=e590]: 倒不是非要成就什么惊天动地的大事业，只是这辈子尚有那么多地方想去，那么多事情想做，而我又恰好遇到了一个愿意与我一同折腾的人。
+            - paragraph [ref=e591]: 至于接下来的日子，倒也逐渐期待了起来。
+            - paragraph [ref=e592]: 前些年脑子里整日装着些稀奇古怪的想法，却鲜有机会付诸实践。如今终于有机会接触那些自己感兴趣的领域，光是想想便觉得一天二十四个小时着实不够用。
+            - paragraph [ref=e593]: 吃苦？
+            - paragraph [ref=e594]: 我倒是巴不得接下来的日子能充实一些。若是每日所吃的苦都能让咱们离想要的生活近那么一点儿，何苦之有？
+            - paragraph [ref=e595]: 我想凭自己的本事，让咱们的小家再好一些。
+            - paragraph [ref=e596]: 想让我家小猫猫往后做选择的时候，可以少一些顾虑，多一些随心所欲。想让那些曾经躺在床上聊到半夜的奇思妙想，有朝一日真的成为咱们的寻常生活。
+            - paragraph [ref=e597]: 嘿嘿，想着想着，竟又有些心潮澎湃了。
+            - paragraph [ref=e598]: 三十余载，尚未见识过自己全力以赴的模样。
+            - paragraph [ref=e599]: 既如此，且以余生为期，看看我这一身的本事，究竟能为我所爱之人挣来多大一片天地！
+      - list [ref=e71]:
+        - listitem [ref=e72]:
+          - link "Life Choices" [ref=e73]:
+            - /url: /tags/%E4%BA%BA%E7%94%9F%E9%80%89%E6%8B%A9/
+        - listitem [ref=e74]:
+          - link "Studying Abroad" [ref=e75]:
+            - /url: /tags/%E5%87%BA%E5%9B%BD%E7%95%99%E5%AD%A6/
+        - listitem [ref=e76]:
+          - link "Feelings" [ref=e77]:
+            - /url: /tags/%E6%83%85%E6%84%9F/
+        - listitem [ref=e78]:
+          - link "Essays" [ref=e79]:
+            - /url: /tags/%E9%9A%8F%E7%AC%94/
+      - link "A Perfectionist’s Mug " [ref=e81]:
+        - /url: /2023/12/16/thinks/a-perfectionist-s-mug/
+    - generic [ref=e82]:
+      - generic [ref=e84]:
+        - img "LaySay cat" [ref=e85]:
+          - generic [ref=e90]:
+            - img "Rain, the black cat" [ref=e91]
+            - img [aria-hidden]:
+              - generic:
+                - generic: z
+                - generic: z
+                - generic: z
+        - paragraph [ref=e93]: Rain belongs nowhere but with Rainbow.
+        - link "" [ref=e94]:
+          - /url: mailto:mail@laysay.com
+        - link "" [ref=e96]:
+          - /url: https://github.com/jiahecairen/
+      - group [ref=e98]:
+        - generic " Recent " [ref=e99] [cursor=pointer]:
+          - generic [ref=e100]: 
+          - generic [ref=e101]: Recent
+          - text: 
+    - generic [ref=e102]:
+      - text: Copyright © 2023
+      - link "Lay🌓Say" [ref=e103]:
+        - /url: /.
+        - text: Lay
+      - button "Back to top" [ref=e104] [cursor=pointer]: 🌕
+      - link "Lay🌓Say" [ref=e105]:
+        - /url: /.
+        - text: Say.
+      - link "Theme" [ref=e106]:
+        - /url: https://github.com/tufu9441/maupassant-hexo
+      - text: by
+      - link "Cho." [ref=e107]:
+        - /url: https://github.com/pagecho

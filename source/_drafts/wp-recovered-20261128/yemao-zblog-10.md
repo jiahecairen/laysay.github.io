@@ -3,8 +3,12 @@ title: "巴西世界杯上的智能科技"
 title_zh: "巴西世界杯上的智能科技"
 date: "2014-06-26 13:43:01"
 permalink: "wp-recovered/yemao/10/"
-categories: ["百科"]
-tags: ["wp恢复","足球","世界杯","科技","体育"]
+categories: [ "百科" ]
+tags:
+  - 足球
+  - 世界杯
+  - 科技
+  - 体育
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,8 @@ recovery_source_url: "http://sqc.im/post/10.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

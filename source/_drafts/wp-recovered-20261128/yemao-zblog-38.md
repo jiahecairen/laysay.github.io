@@ -3,8 +3,11 @@ title: "此美景前，你就是井底之蛙"
 title_zh: "此美景前，你就是井底之蛙"
 date: "2014-07-10 23:22:17"
 permalink: "wp-recovered/yemao/38/"
-categories: ["文艺"]
-tags: ["wp恢复","加州优胜美地国家公园","户外美景","旅游胜地"]
+categories: [ "文艺" ]
+tags:
+  - 加州优胜美地国家公园
+  - 户外美景
+  - 旅游胜地
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +18,9 @@ recovery_source_url: "http://sqc.im/post/38.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

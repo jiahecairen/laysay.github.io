@@ -3,8 +3,10 @@ title: "“对不起”其实不代表对不起"
 title_zh: "“对不起”其实不代表对不起"
 date: "2014-06-26 16:39:08"
 permalink: "wp-recovered/yemao/15/"
-categories: ["百科"]
-tags: ["wp恢复","对不起","心理学"]
+categories: [ "百科" ]
+tags:
+  - 对不起
+  - 心理学
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +17,9 @@ recovery_source_url: "http://sqc.im/post/15.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

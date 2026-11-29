@@ -3,8 +3,12 @@ title: "厌恶还是蔑视？表情的解析告诉你"
 title_zh: "厌恶还是蔑视？表情的解析告诉你"
 date: "2014-10-07 04:39:14"
 permalink: "wp-recovered/yemao/85/"
-categories: ["百科"]
-tags: ["wp恢复","lie to me","别对我说谎","微表情","情绪的解析"]
+categories: [ "百科" ]
+tags:
+  - lie to me
+  - 别对我说谎
+  - 微表情
+  - 情绪的解析
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,8 @@ recovery_source_url: "http://sqc.im/post/85.html"
 recovery_source_status: "0"
 recovery_authorship_status: "original_or_personal"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reason: "Personal voice or experience, shop/site operations
+  writing, or a user-confirmed micro-expression article."
 recovery_authorship_reviewed_at: "2026-11-28"
 ---
 

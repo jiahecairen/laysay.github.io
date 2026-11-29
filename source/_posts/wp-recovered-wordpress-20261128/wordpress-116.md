@@ -3,8 +3,9 @@ title: "店家的转让费在多少时才合理？"
 title_zh: "店家的转让费在多少时才合理？"
 date: "2014-09-29 13:20:28"
 permalink: "wp-recovered/wordpress/116/"
-categories: ["创业"]
-tags: ["wp恢复", "WordPress恢复", "转让费"]
+categories: [ "创业" ]
+tags:
+  - 转让费
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

@@ -1,0 +1,498 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - link "Lay🌓Say" [ref=e5]:
+        - /url: /.
+        - text: LAY
+      - button "Click for day/night · Hold 3s for Ember Dawn" [ref=e319] [cursor=pointer]: 🌒
+      - link "Lay🌓Say" [ref=e7]:
+        - /url: /.
+        - text: SAY
+      - paragraph [ref=e8]: Take what I say with a grain of salt.
+      - status [ref=e9]
+    - generic [ref=e10]:
+      - link " Home" [ref=e11]:
+        - /url: /.
+        - generic [ref=e12]: 
+        - text: Home
+      - link " Archive" [ref=e13]:
+        - /url: /archives/
+        - generic [ref=e14]: 
+        - text: Archive
+      - link " About" [ref=e15]:
+        - /url: /about/
+        - generic [ref=e16]: 
+        - text: About
+  - generic [ref=e17]:
+    - generic [ref=e20]:
+      - heading "保罗艾克曼“微表情训练系统”与抓谎书籍" [level=1] [ref=e21]
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - text: 2014-07-16 |
+          - generic [ref=e24]:
+            - text: 
+            - link "夜猫公社 WordPress恢复" [ref=e25]:
+              - /url: /categories/%E5%A4%9C%E7%8C%AB%E5%85%AC%E7%A4%BE-WordPress%E6%81%A2%E5%A4%8D/
+            - link "Sharing" [ref=e26]:
+              - /url: /categories/%E5%A4%9C%E7%8C%AB%E5%85%AC%E7%A4%BE-WordPress%E6%81%A2%E5%A4%8D/%E5%88%86%E4%BA%AB/
+        - group "Text size / 文字大小" [ref=e27]:
+          - button "Smaller text / 缩小文字" [ref=e28] [cursor=pointer]: A−
+          - button "Reset text size / 恢复字号" [ref=e29] [cursor=pointer]: 110%
+          - button "Larger text / 放大文字" [ref=e30] [cursor=pointer]: A+
+      - generic [ref=e31]:
+        - paragraph [ref=e32]: 还记得那部曾经风头比《越狱》还火爆的美剧《别对我说谎》（lie to me）了么？我要告诉你的是，虽然每集片头都说“本故事纯属虚构”，但是，这部美剧是根据真实人物改编的，剧中的指导顾问便是大名鼎鼎的“保罗艾克曼”教授，他的两部巨作《说谎》、《情绪的解析》和《心理学家的面相术：解读情绪的密码》更是凝结了他们毕生的研究所得到的科学结晶，不仅如此，剧中训练公司内部人员用的训练系统也是真实存在的。如今，夜猫公社愿意将上面我遇到的资源分享给你。
+        - paragraph [ref=e33]: 废话说的有点多，那么具体他的学术研究能帮助我们做什么呢？老夫我很负责任的告诉你，综合他们的学术可以让你得到一种叫做“读心术”的能力。
+        - paragraph [ref=e34]: 这可不是在街边花10块钱就能买的那种无脑读物！总的来说，人的脸部有大约3000块面部肌肉，而这可以组成上万种不同的表情，他们的研究便是搞清楚这些表情虽能代表的信息是什么，不论你是真的还是装的，它都可以把你看个透彻，无处隐藏，这算不算是一种超能力呢？
+        - paragraph [ref=e35]: 首先给大家献上的是保罗老人家的三部著作：《说谎》、《情绪的解析》、《心理学家的面相术：解读情绪的密码》
+        - heading "下载地址:下载地址:" [level=3] [ref=e36]:
+          - link "下载地址:":
+            - /url: "#下载地址"
+          - text: "下载地址:"
+        - paragraph [ref=e37]:
+          - link "《说谎》下载地址" [ref=e38]:
+            - /url: http://pan.baidu.com/s/1gd5Tbb1
+        - paragraph [ref=e39]:
+          - link "《情绪的解析》下载地址" [ref=e40]:
+            - /url: http://pan.baidu.com/s/1bnCgO27
+        - paragraph [ref=e41]:
+          - link "《心理学家的面相术：解读情绪的密码》下载地址" [ref=e42]:
+            - /url: http://pan.baidu.com/s/1eQnEn9w
+        - paragraph [ref=e43]:
+          - text: 密码是“
+          - strong [ref=e44]: IM SQC
+          - text: ”（中间有个空格哦，都是大写，共6个字符）
+        - paragraph [ref=e45]: 你还记不记得《别对我说谎》中第一季第一集里面的“微表情训练系统”了？我在网上找到了“3”款。第一款是初学者所用得到的《METT》版；第二部分是进阶，叫做《SETT》；第三部分主要是电子书和一些图片、视频什么的，并附带一个测试评分的JAVA小软件，叫做《FACS》。但是如果你想打开这些东西还需要一款虚拟光驱软件（因为三个压缩包里面的软件都是镜像，需要加载才能运行），所以夜猫就连同软件一起分享给大家了。
+        - paragraph [ref=e46]:
+          - link "《METT》下载地址" [ref=e47]:
+            - /url: http://pan.baidu.com/s/1pJLRL0Z
+        - paragraph [ref=e48]:
+          - link "《SETT》下载地址" [ref=e49]:
+            - /url: http://pan.baidu.com/s/1c02Bupi
+        - paragraph [ref=e50]:
+          - link "《FACS》下载地址" [ref=e51]:
+            - /url: http://pan.baidu.com/s/1ntDOq5F
+        - paragraph [ref=e52]:
+          - text: 密码是还“
+          - strong [ref=e53]: IM SQC
+          - text: ”（中间有个空格哦，都是大写，共6个字符）
+        - separator [ref=e54]
+        - heading "本文下半部分主要讲微表情训练软件的用法：本文下半部分主要讲微表情训练软件的用法：" [level=3] [ref=e55]:
+          - link "本文下半部分主要讲微表情训练软件的用法：":
+            - /url: "#本文下半部分主要讲微表情训练软件的用法："
+          - text: 本文下半部分主要讲微表情训练软件的用法：
+        - paragraph [ref=e56]: METT是Micro Expression Training Tool的缩写，顾名思义是微表情训练工具。但是这个小软件仅提供了7中基本表情的辨别，因此可以说是微表情的入门软件。
+        - paragraph [ref=e57]: 以上地址下载的内容除了Mett外还有Sett（subtle expression training tool即微妙表情识别工具）以及Facs（Facial Action Coding System即面部行为编码系统）。Sett大可以看做是进阶软件，因为这个软件为大家提供了最常见的细微表情**，细微表情出现时间可以任意调节。而Facs就更不用介绍了，是电视剧中所使用的软件，当然也更加复杂。
+        - paragraph [ref=e58]: 下载之后解压，也许你会发现，怎么打不开呢。呵呵，不用担心，我们所看到的ccd、cue这类的光盘映像文件，用虚拟光驱可以打开。喜欢玩游戏的朋友估计电脑里会有虚拟光驱吧。用daemon tools lite便可。
+        - paragraph [ref=e59]:
+          - link "点我下载“daemon tools lite”" [ref=e60]:
+            - /url: http://pan.baidu.com/s/1eQCHaHs
+        - paragraph [ref=e61]: 虚拟光驱装好，选择虚拟设备，及用daemon tools lite打开.cue软件。我的电脑有可移动存储设备中多出了一个名为“METT_CD”的光盘。双击它之后就可以进去了！ 如图1
+        - paragraph [ref=e62]:
+          - link "图1 图1" [ref=e63]:
+            - /url: /images/wp-recovered/yemao-wordpress-20261128/2014/11/1.png
+            - link [ref=e64]:
+              - /url: http://127.0.0.1:4000/images/wp-recovered/yemao-wordpress-20261128/2014/11/1.png
+              - img "图1" [ref=e65]
+            - generic [ref=e66]: 图1
+        - paragraph [ref=e67]: 图1
+        - paragraph [ref=e68]: 首先映入眼帘的就是简介了：
+        - paragraph [ref=e69]: Introductionthere are five parts to METT(Micro Expression Training Tool),use the Pre-Test to find out how much you know before training.Then proceed to Training,then Practice.Before you take the Post-Test to find out how much you have improved,use the Review.The button labeled Advanced Practice shows the expressions at a faster speed;try it after you score high on the Post-Test.
+        - paragraph [ref=e70]: 简介微表情训练工具这款软件由五个部分组成。使用“预测”来检验你在接受训练之前懂得多少；然后进入“训练”阶段，进而“练习”；为了弄清你取得了多少进步，你可以做“事后测验”，但在事后测验之前，你需要对所学的内容进行“回顾”。
+        - paragraph [ref=e71]: 点击“提高练习”按钮进入“提高练习”，这时表情出现的速度将提高。你可以在“事后测验”获得高分的情况后进行这部分练习。 （图2、图3）
+        - paragraph [ref=e72]:
+          - link "图2 图2" [ref=e73]:
+            - /url: /images/wp-recovered/yemao-wordpress-20261128/2014/11/2.png
+            - link [ref=e74]:
+              - /url: http://127.0.0.1:4000/images/wp-recovered/yemao-wordpress-20261128/2014/11/2.png
+              - img "图2" [ref=e75]
+            - generic [ref=e76]: 图2
+        - paragraph [ref=e77]: 图2
+        - paragraph [ref=e78]:
+          - link "图3 图3" [ref=e79]:
+            - /url: /images/wp-recovered/yemao-wordpress-20261128/2014/11/3.png
+            - link [ref=e80]:
+              - /url: http://127.0.0.1:4000/images/wp-recovered/yemao-wordpress-20261128/2014/11/3.png
+              - img "图3" [ref=e81]
+            - generic [ref=e82]: 图3
+        - paragraph [ref=e83]: 图3
+        - paragraph [ref=e84]:
+          - text: 恩恩
+          - deletion [ref=e85]: "~"
+          - text: 让我们开始吧：
+        - paragraph [ref=e86]: Pre-TestClick a numbered button to see an expression starting with number 1.After the expression flashes select the corresponding emotion button on the right,then click on the next number.When you have finished and chosen an emotion for each of the 14 expressions you will find out what percentage you judged correctly.Then you should begin the Training.
+        - paragraph [ref=e87]: 预测
+        - paragraph [ref=e88]: 点击数字键观看表情，从数字键1开始。
+        - paragraph [ref=e89]: 表情动画出现后，选择动画右边对应的情感按钮，接着点击下一个数字键。
+        - paragraph [ref=e90]: 当你完成了这14个表情的选择，你将查出你所做测试的正确率，然后你便可开始训练了。
+        - paragraph [ref=e91]: sad 伤心；angry 生气；surprise 惊讶；fear 害怕；disgust 厌恶； contempt 轻蔑；happy 高兴。1、Happy2、Disgust3、contempt4、angry5、fear6、surprise7、sad8、angry9、disgust10、happy11、contempt12、surprise13、fear14、sad
+        - paragraph [ref=e92]: 接下来就是训练了，其实训练只不过是将几个易混表情做了个对比，同时又讲解（图4）。
+        - paragraph [ref=e93]:
+          - link "图4 图4" [ref=e94]:
+            - /url: /images/wp-recovered/yemao-wordpress-20261128/2014/11/4.png
+            - link [ref=e95]:
+              - /url: http://127.0.0.1:4000/images/wp-recovered/yemao-wordpress-20261128/2014/11/4.png
+              - img "图4" [ref=e96]
+            - generic [ref=e97]: 图4
+        - paragraph [ref=e98]: 图4
+        - paragraph [ref=e99]: 本来想把讲解内容也弄上来，大家难得练练听力，我就不这么勤劳啦，哈哈。（过些日子再弄，今天先把这个日志写好）
+        - paragraph [ref=e100]: 发布训练1的听力稿（有错大家来纠正哦）
+        - paragraph [ref=e101]: anger and disgust are sometimes confused with each other where you can see they are very different although the brows come down in both.Watch what happens in the eyes.ON the left,an anger,the eyes are glaring.They are narrowed on the right not glaring.Also,watch on the next time the cycles around. The lips,see how tightly press they are while they are relaxed in disgust.All the actions disgust is in the center line.
+        - paragraph [ref=e102]: 愤怒和厌恶有时会弄混，然而你可以看到它们有很大的不同，尽管眉毛都下垂。仔细观看眼睛上发生的事情。左边的愤怒，眼睛是瞪视的。右边的眼睛是变窄而不是瞪视。另外，仔细看下一个周期的演示。嘴唇，你看看左边的愤怒嘴唇抿的多么紧而右边的厌恶嘴唇是多么放松。所有厌恶的动作都以中心线为轴。 （图5）
+        - paragraph [ref=e103]:
+          - link "图5 图5" [ref=e104]:
+            - /url: /images/wp-recovered/yemao-wordpress-20261128/2014/11/5.png
+            - link [ref=e105]:
+              - /url: http://127.0.0.1:4000/images/wp-recovered/yemao-wordpress-20261128/2014/11/5.png
+              - img "图5" [ref=e106]
+            - generic [ref=e107]: 图5
+        - paragraph [ref=e108]: 图5
+        - paragraph [ref=e109]: 训练之后就是大量的练习啦：
+        - paragraph [ref=e110]: PracticeClick a numbered button bellow to see an expression.After the expression flashes select the corresponding emotion button on the right to see if you were right.If you were wrong,click another emotion botton.You can keep clicking emotion buttons until you get it right.After the expression flashed you can click the small button underneath the number and the expression will be held on the screen.
+        - paragraph [ref=e111]: 点击下方的数字键观看表情，观看完表情动画后选择右方对应的情感按钮来看看你是否正确。如果你错了，点击另一个情感按钮。你可以一直点击知道你得到正确答案。点击接下来的数字按钮，表情将出现在屏幕上。 （图6）
+        - paragraph [ref=e112]:
+          - link "图6 图6" [ref=e113]:
+            - /url: /images/wp-recovered/yemao-wordpress-20261128/2014/11/6.png
+            - link [ref=e114]:
+              - /url: http://127.0.0.1:4000/images/wp-recovered/yemao-wordpress-20261128/2014/11/6.png
+              - img "图6" [ref=e115]
+            - generic [ref=e116]: 图6
+        - paragraph [ref=e117]: 图6
+        - paragraph [ref=e118]: “回顾”，回顾与训练差不多，但是讲解内容和表情动画都有所改变。 （图7）
+        - paragraph [ref=e119]:
+          - link "图7 图7" [ref=e120]:
+            - /url: /images/wp-recovered/yemao-wordpress-20261128/2014/11/7.png
+            - link [ref=e121]:
+              - /url: http://127.0.0.1:4000/images/wp-recovered/yemao-wordpress-20261128/2014/11/7.png
+              - img "图7" [ref=e122]
+            - generic [ref=e123]: 图7
+        - paragraph [ref=e124]: 图7
+        - paragraph [ref=e125]: 终于，我们可以检测学习成果了。
+        - paragraph [ref=e126]: Post-Textclick a numbered button to see an expression starting with number 43.After the expression flashes select the corresponding emotion button on the right,then click the next number.When you have finished and chosen an emotion for each of the 14 expressions you will find out what percentage you judged correctly.You will be able to compare the result of the test with the Pre-Text.
+        - paragraph [ref=e127]: 事后测验
+        - paragraph [ref=e128]: 点击数字键观看表情动画有数字键43开始。观看完表情动画后选择右方对应的情感按钮，然后点击下一个数字键。当你完成这14个表情测试，你将查出正确率。你可以将这个结果和预测做一个对比。很不幸的是，我事后测试竟然错了3个，令我大跌眼镜。答案暂时不给大家，我想大家一定有能力拿满分。1、sad2、happy3、disgust4、contempt5、angry6、suprise7、fear8、contempt9、happy10、suprise11、sad12、fear13、disgust14、angry最后，我们可以进行提高练习了（图8、图9）：
+        - paragraph [ref=e129]:
+          - link "图8 图8" [ref=e130]:
+            - /url: /images/wp-recovered/yemao-wordpress-20261128/2014/11/8.png
+            - link [ref=e131]:
+              - /url: http://127.0.0.1:4000/images/wp-recovered/yemao-wordpress-20261128/2014/11/8.png
+              - img "图8" [ref=e132]
+            - generic [ref=e133]: 图8
+        - paragraph [ref=e134]: 图8
+        - paragraph [ref=e135]:
+          - link "图9 图9" [ref=e136]:
+            - /url: /images/wp-recovered/yemao-wordpress-20261128/2014/11/9.png
+            - link [ref=e137]:
+              - /url: http://127.0.0.1:4000/images/wp-recovered/yemao-wordpress-20261128/2014/11/9.png
+              - img "图9" [ref=e138]
+            - generic [ref=e139]: 图9
+        - paragraph [ref=e140]: 图9
+        - paragraph [ref=e141]: Advanced PracticeThere are 56 different expressions.Click "start" to begin.After the expression flashes select the corresponding emotion button on the right.You only get one chance.You will find out if you got it right or wrong.If you click the small button underneath the "Next" button the expression will be held on the screen.Then click the "Next" button to go to the next expression.Note your score at the end.Click"Start Again" to start over with a new set of expressions in another random order.
+        - paragraph [ref=e142]: 这里有56个不同表情，点击“开始”进行练习。看完表情动画后选择右方对应的情感按钮，你仅有一次机会进行选择，你将查出你是否得出正确的答案。如果你点击“下一个”按钮下方的小按钮，这个表情将保持在屏幕上。
+        - paragraph [ref=e143]: 然后点击“下一个”按钮来做下一道题目。
+        - paragraph [ref=e144]: 注意你最后的得分。
+        - paragraph [ref=e145]: 点击“重新开始”可以以另一个随机的顺序重做一遍这套表情测试。
+        - paragraph [ref=e146]: OK！目前的说明也就是这些了，不过最大的那个压缩包（【夜猫公社】[Paul.Ekman系列.微表情训练软件.].Paul Ekman-Facs.rar）里面主要是文字以及图片资料，并不是测试软件，可却是最全面的，不过可惜的是它是全英文版的。
+        - paragraph [ref=e147]: 注：
+        - paragraph [ref=e148]:
+          - text: 本文顶部音乐是《别对我说谎》（lie to me）经常用的插曲[Brand New Day-Ryan Star](<
+          - link "http://jhcr.qiniudn.com/music_Brand%20New" [ref=e149]:
+            - /url: http://jhcr.qiniudn.com/music_Brand%20New
+          - text: Day-Ryan Star.mp3> “Brand New Day-Ryan Star”),喜欢可以拿去。
+        - paragraph [ref=e150]: 本文下半部分的使用说明部分本来想在网上寻找原创来源，但是结果中最早发布于百度文库，所以
+        - separator [ref=e151]
+        - paragraph [ref=e152]:
+          - text: 另存的早期版本：
+          - link "Z-Blog 恢复版本" [ref=e153]:
+            - /url: /wp-recovered/yemao/65/
+          - text: 。
+      - list [ref=e155]:
+        - listitem [ref=e156]:
+          - link "WordPress恢复" [ref=e157]:
+            - /url: /tags/WordPress%E6%81%A2%E5%A4%8D/
+        - listitem [ref=e158]:
+          - link "lie to me" [ref=e159]:
+            - /url: /tags/lie-to-me/
+        - listitem [ref=e160]:
+          - link "wp恢复" [ref=e161]:
+            - /url: /tags/wp%E6%81%A2%E5%A4%8D/
+        - listitem [ref=e162]:
+          - link "保罗艾克曼" [ref=e163]:
+            - /url: /tags/%E4%BF%9D%E7%BD%97%E8%89%BE%E5%85%8B%E6%9B%BC/
+        - listitem [ref=e164]:
+          - link "别对我说谎" [ref=e165]:
+            - /url: /tags/%E5%88%AB%E5%AF%B9%E6%88%91%E8%AF%B4%E8%B0%8E/
+        - listitem [ref=e166]:
+          - link "微表情选训练系统" [ref=e167]:
+            - /url: /tags/%E5%BE%AE%E8%A1%A8%E6%83%85%E9%80%89%E8%AE%AD%E7%BB%83%E7%B3%BB%E7%BB%9F/
+      - generic [ref=e168]:
+        - link "保罗·艾克曼《说谎》,《情绪的解析》系列与“微表情训练系统”" [ref=e169]:
+          - /url: /wp-recovered/yemao/48/
+        - link "感动你的耳朵，耳机知识大扫盲" [ref=e170]:
+          - /url: /wp-recovered/yemao/43/
+    - generic [ref=e172]:
+      - search [ref=e174]:
+        - generic [aria-hidden]: 
+        - searchbox "Search / 搜索" [ref=e175]
+      - generic [ref=e177]:
+        - link [ref=e178]:
+          - /url: /about/
+          - img "LaySay cat" [ref=e179]
+        - paragraph [ref=e180]: To be a better man.
+        - link "" [ref=e181]:
+          - /url: mailto:mail@laysay.com
+        - link "" [ref=e183]:
+          - /url: https://github.com/jiahecairen/
+      - generic [ref=e185]:
+        - generic [ref=e186]:
+          - generic [ref=e187]: 
+          - text: Tags
+        - generic [ref=e188]:
+          - link "Lamb chops, recipes, oven" [ref=e189]:
+            - /url: /tags/%E7%83%A4%E7%BE%8A%E6%8E%92-%E8%8F%9C%E8%B0%B1-%E7%83%A4%E7%AE%B1/
+          - link "Chili Chicken" [ref=e190]:
+            - /url: /tags/%E8%BE%A3%E5%AD%90%E9%B8%A1/
+          - link "Sichuan Cooking" [ref=e191]:
+            - /url: /tags/%E5%B7%9D%E8%8F%9C/
+          - link "Writing" [ref=e192]:
+            - /url: /tags/writing/
+          - link "Hidden Corner" [ref=e193]:
+            - /url: /tags/%E9%9A%90%E7%A7%98%E7%9A%84%E8%A7%92%E8%90%BD/
+          - link "Essays" [ref=e194]:
+            - /url: /tags/%E9%9A%8F%E7%AC%94/
+          - link "Feelings" [ref=e195]:
+            - /url: /tags/%E6%83%85%E6%84%9F/
+          - link "Action" [ref=e196]:
+            - /url: /tags/action/
+          - link "Preparation" [ref=e197]:
+            - /url: /tags/preparation/
+          - link "Energy" [ref=e198]:
+            - /url: /tags/energy/
+          - link "Sleep" [ref=e199]:
+            - /url: /tags/sleeping/
+          - link "Civil Service" [ref=e200]:
+            - /url: /tags/%E5%85%AC%E5%8A%A1%E5%91%98/
+          - link "Living Forever" [ref=e201]:
+            - /url: /tags/%E6%B0%B8%E7%94%9F/
+          - link "Drawing" [ref=e202]:
+            - /url: /tags/%E7%94%BB%E7%94%BB/
+          - link "Music" [ref=e203]:
+            - /url: /tags/%E9%9F%B3%E4%B9%90/
+          - link "Sharing" [ref=e204]:
+            - /url: /tags/%E5%88%86%E4%BA%AB/
+          - link "Rants" [ref=e205]:
+            - /url: /tags/%E5%90%90%E6%A7%BD/
+          - link "Perfectionism" [ref=e206]:
+            - /url: /tags/Perfectist/
+          - link "wp恢复" [ref=e207]:
+            - /url: /tags/wp%E6%81%A2%E5%A4%8D/
+          - link "保罗艾克曼" [ref=e208]:
+            - /url: /tags/%E4%BF%9D%E7%BD%97%E8%89%BE%E5%85%8B%E6%9B%BC/
+          - link "微表情" [ref=e209]:
+            - /url: /tags/%E5%BE%AE%E8%A1%A8%E6%83%85/
+          - link "别对我说谎" [ref=e210]:
+            - /url: /tags/%E5%88%AB%E5%AF%B9%E6%88%91%E8%AF%B4%E8%B0%8E/
+          - link "lie to me" [ref=e211]:
+            - /url: /tags/lie-to-me/
+          - link "说谎" [ref=e212]:
+            - /url: /tags/%E8%AF%B4%E8%B0%8E/
+          - link "心理学" [ref=e213]:
+            - /url: /tags/%E5%BF%83%E7%90%86%E5%AD%A6/
+          - link "《天才在左疯子在右》" [ref=e214]:
+            - /url: /tags/%E3%80%8A%E5%A4%A9%E6%89%8D%E5%9C%A8%E5%B7%A6%E7%96%AF%E5%AD%90%E5%9C%A8%E5%8F%B3%E3%80%8B/
+          - link "夜鸦公社书评" [ref=e215]:
+            - /url: /tags/%E5%A4%9C%E9%B8%A6%E5%85%AC%E7%A4%BE%E4%B9%A6%E8%AF%84/
+          - link "《天才在左疯子在右》怎么样" [ref=e216]:
+            - /url: /tags/%E3%80%8A%E5%A4%A9%E6%89%8D%E5%9C%A8%E5%B7%A6%E7%96%AF%E5%AD%90%E5%9C%A8%E5%8F%B3%E3%80%8B%E6%80%8E%E4%B9%88%E6%A0%B7/
+          - link "快递" [ref=e217]:
+            - /url: /tags/%E5%BF%AB%E9%80%92/
+          - link "什么是hifi" [ref=e218]:
+            - /url: /tags/%E4%BB%80%E4%B9%88%E6%98%AFhifi/
+          - link "什么是发烧音乐" [ref=e219]:
+            - /url: /tags/%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%91%E7%83%A7%E9%9F%B3%E4%B9%90/
+          - link "发烧友如何挑选耳机" [ref=e220]:
+            - /url: /tags/%E5%8F%91%E7%83%A7%E5%8F%8B%E5%A6%82%E4%BD%95%E6%8C%91%E9%80%89%E8%80%B3%E6%9C%BA/
+          - link "怎么选耳机" [ref=e221]:
+            - /url: /tags/%E6%80%8E%E4%B9%88%E9%80%89%E8%80%B3%E6%9C%BA/
+          - link "好耳机怎么选" [ref=e222]:
+            - /url: /tags/%E5%A5%BD%E8%80%B3%E6%9C%BA%E6%80%8E%E4%B9%88%E9%80%89/
+          - link "如何选耳机" [ref=e223]:
+            - /url: /tags/%E5%A6%82%E4%BD%95%E9%80%89%E8%80%B3%E6%9C%BA/
+          - link "买什么耳机" [ref=e224]:
+            - /url: /tags/%E4%B9%B0%E4%BB%80%E4%B9%88%E8%80%B3%E6%9C%BA/
+          - link "如何挑选耳机" [ref=e225]:
+            - /url: /tags/%E5%A6%82%E4%BD%95%E6%8C%91%E9%80%89%E8%80%B3%E6%9C%BA/
+          - link "情绪的解析" [ref=e226]:
+            - /url: /tags/%E6%83%85%E7%BB%AA%E7%9A%84%E8%A7%A3%E6%9E%90/
+          - link "心理学家的面相术：解读情绪的密码" [ref=e227]:
+            - /url: /tags/%E5%BF%83%E7%90%86%E5%AD%A6%E5%AE%B6%E7%9A%84%E9%9D%A2%E7%9B%B8%E6%9C%AF%EF%BC%9A%E8%A7%A3%E8%AF%BB%E6%83%85%E7%BB%AA%E7%9A%84%E5%AF%86%E7%A0%81/
+          - link "微表情训练系统" [ref=e228]:
+            - /url: /tags/%E5%BE%AE%E8%A1%A8%E6%83%85%E8%AE%AD%E7%BB%83%E7%B3%BB%E7%BB%9F/
+          - link "Paul Ekman SETT" [ref=e229]:
+            - /url: /tags/Paul-Ekman-SETT/
+          - link "Paul Ekman METT" [ref=e230]:
+            - /url: /tags/Paul-Ekman-METT/
+          - link "Paul Ekman FACS" [ref=e231]:
+            - /url: /tags/Paul-Ekman-FACS/
+          - link "别对我说谎的" [ref=e232]:
+            - /url: /tags/%E5%88%AB%E5%AF%B9%E6%88%91%E8%AF%B4%E8%B0%8E%E7%9A%84/
+          - link "别对我说谎是真的么" [ref=e233]:
+            - /url: /tags/%E5%88%AB%E5%AF%B9%E6%88%91%E8%AF%B4%E8%B0%8E%E6%98%AF%E7%9C%9F%E7%9A%84%E4%B9%88/
+          - link "别对我说谎的卡尔莱特曼" [ref=e234]:
+            - /url: /tags/%E5%88%AB%E5%AF%B9%E6%88%91%E8%AF%B4%E8%B0%8E%E7%9A%84%E5%8D%A1%E5%B0%94%E8%8E%B1%E7%89%B9%E6%9B%BC/
+          - link "玉丽珠宝" [ref=e235]:
+            - /url: /tags/%E7%8E%89%E4%B8%BD%E7%8F%A0%E5%AE%9D/
+          - link "公交车骗术" [ref=e236]:
+            - /url: /tags/%E5%85%AC%E4%BA%A4%E8%BD%A6%E9%AA%97%E6%9C%AF/
+          - link "电视购物骗术" [ref=e237]:
+            - /url: /tags/%E7%94%B5%E8%A7%86%E8%B4%AD%E7%89%A9%E9%AA%97%E6%9C%AF/
+          - link "公交车电视购物" [ref=e238]:
+            - /url: /tags/%E5%85%AC%E4%BA%A4%E8%BD%A6%E7%94%B5%E8%A7%86%E8%B4%AD%E7%89%A9/
+          - link "夜鸦公社" [ref=e239]:
+            - /url: /tags/%E5%A4%9C%E9%B8%A6%E5%85%AC%E7%A4%BE/
+          - link "电话选址" [ref=e240]:
+            - /url: /tags/%E7%94%B5%E8%AF%9D%E9%80%89%E5%9D%80/
+          - link "选址注意事项" [ref=e241]:
+            - /url: /tags/%E9%80%89%E5%9D%80%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/
+          - link "开店注意事项" [ref=e242]:
+            - /url: /tags/%E5%BC%80%E5%BA%97%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/
+          - link "转让注意事项" [ref=e243]:
+            - /url: /tags/%E8%BD%AC%E8%AE%A9%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/
+          - link "店铺转让" [ref=e244]:
+            - /url: /tags/%E5%BA%97%E9%93%BA%E8%BD%AC%E8%AE%A9/
+          - link "饭店转让注意事项" [ref=e245]:
+            - /url: /tags/%E9%A5%AD%E5%BA%97%E8%BD%AC%E8%AE%A9%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/
+          - link "饭店转让需要注意什么" [ref=e246]:
+            - /url: /tags/%E9%A5%AD%E5%BA%97%E8%BD%AC%E8%AE%A9%E9%9C%80%E8%A6%81%E6%B3%A8%E6%84%8F%E4%BB%80%E4%B9%88/
+          - link "转让店铺需要注意什么" [ref=e247]:
+            - /url: /tags/%E8%BD%AC%E8%AE%A9%E5%BA%97%E9%93%BA%E9%9C%80%E8%A6%81%E6%B3%A8%E6%84%8F%E4%BB%80%E4%B9%88/
+          - link "快餐店选址注意事项" [ref=e248]:
+            - /url: /tags/%E5%BF%AB%E9%A4%90%E5%BA%97%E9%80%89%E5%9D%80%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/
+          - link "快餐店选址应该注意哪些事项" [ref=e249]:
+            - /url: /tags/%E5%BF%AB%E9%A4%90%E5%BA%97%E9%80%89%E5%9D%80%E5%BA%94%E8%AF%A5%E6%B3%A8%E6%84%8F%E5%93%AA%E4%BA%9B%E4%BA%8B%E9%A1%B9/
+          - link "快餐店选址需要注意什么" [ref=e250]:
+            - /url: /tags/%E5%BF%AB%E9%A4%90%E5%BA%97%E9%80%89%E5%9D%80%E9%9C%80%E8%A6%81%E6%B3%A8%E6%84%8F%E4%BB%80%E4%B9%88/
+          - link "选址" [ref=e251]:
+            - /url: /tags/%E9%80%89%E5%9D%80/
+          - link "转让费" [ref=e252]:
+            - /url: /tags/%E8%BD%AC%E8%AE%A9%E8%B4%B9/
+          - link "转让费怎么算" [ref=e253]:
+            - /url: /tags/%E8%BD%AC%E8%AE%A9%E8%B4%B9%E6%80%8E%E4%B9%88%E7%AE%97/
+          - link "转让费多少" [ref=e254]:
+            - /url: /tags/%E8%BD%AC%E8%AE%A9%E8%B4%B9%E5%A4%9A%E5%B0%91/
+          - link "多少转让费" [ref=e255]:
+            - /url: /tags/%E5%A4%9A%E5%B0%91%E8%BD%AC%E8%AE%A9%E8%B4%B9/
+          - link "饭店选址" [ref=e256]:
+            - /url: /tags/%E9%A5%AD%E5%BA%97%E9%80%89%E5%9D%80/
+          - link "快餐店选址" [ref=e257]:
+            - /url: /tags/%E5%BF%AB%E9%A4%90%E5%BA%97%E9%80%89%E5%9D%80/
+          - link "转让费应该" [ref=e258]:
+            - /url: /tags/%E8%BD%AC%E8%AE%A9%E8%B4%B9%E5%BA%94%E8%AF%A5/
+          - link "转让费怎么" [ref=e259]:
+            - /url: /tags/%E8%BD%AC%E8%AE%A9%E8%B4%B9%E6%80%8E%E4%B9%88/
+          - link "qq邮件列表不能用了" [ref=e260]:
+            - /url: /tags/qq%E9%82%AE%E4%BB%B6%E5%88%97%E8%A1%A8%E4%B8%8D%E8%83%BD%E7%94%A8%E4%BA%86/
+          - link "如何申请qq邮件列表" [ref=e261]:
+            - /url: /tags/%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7qq%E9%82%AE%E4%BB%B6%E5%88%97%E8%A1%A8/
+          - link "腾讯qq邮件列表申请" [ref=e262]:
+            - /url: /tags/%E8%85%BE%E8%AE%AFqq%E9%82%AE%E4%BB%B6%E5%88%97%E8%A1%A8%E7%94%B3%E8%AF%B7/
+          - link "qq邮件列表申请" [ref=e263]:
+            - /url: /tags/qq%E9%82%AE%E4%BB%B6%E5%88%97%E8%A1%A8%E7%94%B3%E8%AF%B7/
+          - link "qq邮件列表怎么申请" [ref=e264]:
+            - /url: /tags/qq%E9%82%AE%E4%BB%B6%E5%88%97%E8%A1%A8%E6%80%8E%E4%B9%88%E7%94%B3%E8%AF%B7/
+          - link "qq邮件列表不能申请" [ref=e265]:
+            - /url: /tags/qq%E9%82%AE%E4%BB%B6%E5%88%97%E8%A1%A8%E4%B8%8D%E8%83%BD%E7%94%B3%E8%AF%B7/
+          - link "qq邮件列表申请不了" [ref=e266]:
+            - /url: /tags/qq%E9%82%AE%E4%BB%B6%E5%88%97%E8%A1%A8%E7%94%B3%E8%AF%B7%E4%B8%8D%E4%BA%86/
+          - link "qq邮件列表无法申请" [ref=e267]:
+            - /url: /tags/qq%E9%82%AE%E4%BB%B6%E5%88%97%E8%A1%A8%E6%97%A0%E6%B3%95%E7%94%B3%E8%AF%B7/
+          - link "WordPress恢复" [ref=e268]:
+            - /url: /tags/WordPress%E6%81%A2%E5%A4%8D/
+          - link "人流量的类型" [ref=e269]:
+            - /url: /tags/%E4%BA%BA%E6%B5%81%E9%87%8F%E7%9A%84%E7%B1%BB%E5%9E%8B/
+          - link "饭店经营经验" [ref=e270]:
+            - /url: /tags/%E9%A5%AD%E5%BA%97%E7%BB%8F%E8%90%A5%E7%BB%8F%E9%AA%8C/
+          - link "SEO的副作用" [ref=e271]:
+            - /url: /tags/SEO%E7%9A%84%E5%89%AF%E4%BD%9C%E7%94%A8/
+          - link "落魄大厨的启示" [ref=e272]:
+            - /url: /tags/%E8%90%BD%E9%AD%84%E5%A4%A7%E5%8E%A8%E7%9A%84%E5%90%AF%E7%A4%BA/
+          - link "心浮气躁" [ref=e273]:
+            - /url: /tags/%E5%BF%83%E6%B5%AE%E6%B0%94%E8%BA%81/
+          - link "博客建设" [ref=e274]:
+            - /url: /tags/%E5%8D%9A%E5%AE%A2%E5%BB%BA%E8%AE%BE/
+          - link "字幕网与版权保护" [ref=e275]:
+            - /url: /tags/%E5%AD%97%E5%B9%95%E7%BD%91%E4%B8%8E%E7%89%88%E6%9D%83%E4%BF%9D%E6%8A%A4/
+          - link "经营错位的后果" [ref=e276]:
+            - /url: /tags/%E7%BB%8F%E8%90%A5%E9%94%99%E4%BD%8D%E7%9A%84%E5%90%8E%E6%9E%9C/
+          - link "吐槽人生" [ref=e277]:
+            - /url: /tags/%E5%90%90%E6%A7%BD%E4%BA%BA%E7%94%9F/
+          - link "穷B+装B=傻B" [ref=e278]:
+            - /url: /tags/%E7%A9%B7B-%E8%A3%85B-%E5%82%BBB/
+          - link "色即是空" [ref=e279]:
+            - /url: /tags/%E8%89%B2%E5%8D%B3%E6%98%AF%E7%A9%BA/
+          - link "优柔寡断的教训" [ref=e280]:
+            - /url: /tags/%E4%BC%98%E6%9F%94%E5%AF%A1%E6%96%AD%E7%9A%84%E6%95%99%E8%AE%AD/
+          - link "做博客的坏处" [ref=e281]:
+            - /url: /tags/%E5%81%9A%E5%8D%9A%E5%AE%A2%E7%9A%84%E5%9D%8F%E5%A4%84/
+          - link "SEO" [ref=e282]:
+            - /url: /tags/SEO/
+          - link "友情链接陷阱" [ref=e283]:
+            - /url: /tags/%E5%8F%8B%E6%83%85%E9%93%BE%E6%8E%A5%E9%99%B7%E9%98%B1/
+          - link "健身心得" [ref=e284]:
+            - /url: /tags/%E5%81%A5%E8%BA%AB%E5%BF%83%E5%BE%97/
+          - link "创业经验" [ref=e285]:
+            - /url: /tags/%E5%88%9B%E4%B8%9A%E7%BB%8F%E9%AA%8C/
+          - link "开店技巧" [ref=e286]:
+            - /url: /tags/%E5%BC%80%E5%BA%97%E6%8A%80%E5%B7%A7/
+          - link "选址经验" [ref=e287]:
+            - /url: /tags/%E9%80%89%E5%9D%80%E7%BB%8F%E9%AA%8C/
+          - link "创业风险" [ref=e288]:
+            - /url: /tags/%E5%88%9B%E4%B8%9A%E9%A3%8E%E9%99%A9/
+      - generic [ref=e289]:
+        - generic [ref=e290]:
+          - generic [ref=e291]: 
+          - text: Recent
+        - list [ref=e292]:
+          - listitem [ref=e293]:
+            - link "A Perfectionist’s Mug" [ref=e294]:
+              - /url: /2023/12/16/thinks/Mug-Of-perfectist/
+          - listitem [ref=e295]:
+            - link "Action Is Better Than Preparation" [ref=e296]:
+              - /url: /2023/12/05/thinks/Action-is-Better-than-Preparedness/
+          - listitem [ref=e297]:
+            - link "How to Keep Your Energy Up" [ref=e298]:
+              - /url: /2023/09/14/thinks/How-to-maintain-good-sleep/
+          - listitem [ref=e299]:
+            - link "My First English Diary" [ref=e300]:
+              - /url: /2023/09/13/diary/My-first-English-diary/
+          - listitem [ref=e301]:
+            - link "幻境再美终是梦，珍惜眼前始为真" [ref=e302]:
+              - /url: /2022/03/26/thinks/%E5%B9%BB%E5%A2%83%E5%86%8D%E7%BE%8E%E7%BB%88%E6%98%AF%E6%A2%A6%EF%BC%8C%E7%8F%8D%E6%83%9C%E7%9C%BC%E5%89%8D%E5%A7%8B%E4%B8%BA%E7%9C%9F/
+          - listitem [ref=e303]:
+            - link "新手机礼物给我的警示" [ref=e304]:
+              - /url: /2022/03/15/thinks/%E6%96%B0%E6%89%8B%E6%9C%BA%E7%A4%BC%E7%89%A9%E7%BB%99%E6%88%91%E7%9A%84%E8%AD%A6%E7%A4%BA/
+          - listitem [ref=e305]:
+            - link "进度即是成败" [ref=e306]:
+              - /url: /2022/03/15/thinks/%E8%BF%9B%E5%BA%A6%E5%8D%B3%E6%98%AF%E6%88%90%E8%B4%A5/
+          - listitem [ref=e307]:
+            - link "原来魔方是这么丢的啊！" [ref=e308]:
+              - /url: /2022/03/09/thinks/%E5%8E%9F%E6%9D%A5%E9%AD%94%E6%96%B9%E6%98%AF%E8%BF%99%E4%B9%88%E4%B8%A2%E7%9A%84%E5%95%8A%EF%BC%81/
+          - listitem [ref=e309]:
+            - link "我终于淘到了LOKI硬币！" [ref=e310]:
+              - /url: /2022/03/04/thinks/%E6%88%91%E7%BB%88%E4%BA%8E%E6%B7%98%E5%88%B0%E4%BA%86LOKI%E7%A1%AC%E5%B8%81%EF%BC%81/
+          - listitem [ref=e311]:
+            - link "橙香烤羊排" [ref=e312]:
+              - /url: /2022/03/03/cookbook/%E6%A9%99%E9%A6%99%E7%83%A4%E7%BE%8A%E6%8E%92/
+    - generic [ref=e313]:
+      - text: Copyright © 2023
+      - link "Lay🌓Say" [ref=e314]:
+        - /url: /.
+        - text: Lay
+      - button "Back to top" [ref=e315] [cursor=pointer]: 🌒
+      - link "Lay🌓Say" [ref=e316]:
+        - /url: /.
+        - text: Say.
+      - link "Theme" [ref=e317]:
+        - /url: https://github.com/tufu9441/maupassant-hexo
+      - text: by
+      - link "Cho." [ref=e318]:
+        - /url: https://github.com/pagecho

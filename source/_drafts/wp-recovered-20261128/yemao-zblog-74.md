@@ -3,8 +3,12 @@ title: "超人的实力到底有多强"
 title_zh: "超人的实力到底有多强"
 date: "2014-09-17 18:53:14"
 permalink: "wp-recovered/yemao/74/"
-categories: ["百科"]
-tags: ["wp恢复","超人的一拳有多少杀伤力","超人大战蝙蝠侠","超人和蝙蝠侠谁厉害","超人的实力到底有多强"]
+categories: [ "百科" ]
+tags:
+  - 超人的一拳有多少杀伤力
+  - 超人大战蝙蝠侠
+  - 超人和蝙蝠侠谁厉害
+  - 超人的实力到底有多强
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,9 @@ recovery_source_url: "http://sqc.im/post/74.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

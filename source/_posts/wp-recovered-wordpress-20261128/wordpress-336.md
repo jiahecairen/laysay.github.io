@@ -4,8 +4,10 @@ title_zh: "人是精子，爱是牺牲。"
 author: "Feiyin Wang"
 date: "2014-12-26 17:42:23"
 permalink: "wp-recovered/wordpress/336/"
-categories: ["闲扯"]
-tags: ["wp恢复", "WordPress恢复", "frank", "色即是空"]
+categories: [ "闲扯" ]
+tags:
+  - frank
+  - 色即是空
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

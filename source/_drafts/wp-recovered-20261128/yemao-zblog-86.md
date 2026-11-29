@@ -3,8 +3,11 @@ title: "在美华人医生严重的中国医疗现状"
 title_zh: "在美华人医生严重的中国医疗现状"
 date: "2014-10-07 05:11:19"
 permalink: "wp-recovered/yemao/86/"
-categories: ["偏见"]
-tags: ["wp恢复","中国医生","黑心医生","医药回扣"]
+categories: [ "偏见" ]
+tags:
+  - 中国医生
+  - 黑心医生
+  - 医药回扣
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +18,9 @@ recovery_source_url: "http://sqc.im/post/86.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

@@ -3,8 +3,11 @@ title: "将死之人，负固不服也枉然"
 title_zh: "将死之人，负固不服也枉然"
 date: "2015-02-02 00:40:39"
 permalink: "wp-recovered/wordpress/462/"
-categories: ["创业"]
-tags: ["wp恢复", "WordPress恢复", "转让费", "选址经验", "面香小厨"]
+categories: [ "创业" ]
+tags:
+  - 转让费
+  - 选址经验
+  - 面香小厨
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

@@ -3,8 +3,9 @@ title: "3招教你在梦境中清醒地控制自己"
 title_zh: "3招教你在梦境中清醒地控制自己"
 date: "2014-06-30 13:50:18"
 permalink: "wp-recovered/yemao/30/"
-categories: ["百科"]
-tags: ["wp恢复","清醒梦境"]
+categories: [ "百科" ]
+tags:
+  - 清醒梦境
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +16,9 @@ recovery_source_url: "http://sqc.im/post/30.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

@@ -3,8 +3,9 @@ title: "快餐店选址的要点"
 title_zh: "快餐店选址的要点"
 date: "2014-12-15 12:42:37"
 permalink: "wp-recovered/wordpress/298/"
-categories: ["创业"]
-tags: ["wp恢复", "WordPress恢复", "快餐店选址"]
+categories: [ "创业" ]
+tags:
+  - 快餐店选址
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

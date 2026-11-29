@@ -3,8 +3,12 @@ title: "公交车骗子3分钟骗160元，重现电视购物版推销"
 title_zh: "公交车骗子3分钟骗160元，重现电视购物版推销"
 date: "2014-07-28 23:11:39"
 permalink: "wp-recovered/yemao/64/"
-categories: ["杂烩"]
-tags: ["wp恢复","玉丽珠宝","公交车骗术","电视购物骗术","公交车电视购物"]
+categories: [ "杂烩" ]
+tags:
+  - 玉丽珠宝
+  - 公交车骗术
+  - 电视购物骗术
+  - 公交车电视购物
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,8 @@ recovery_source_url: "http://sqc.im/post/64.html"
 recovery_source_status: "0"
 recovery_authorship_status: "original_or_personal"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reason: "Personal voice or experience, shop/site operations
+  writing, or a user-confirmed micro-expression article."
 recovery_authorship_reviewed_at: "2026-11-28"
 ---
 

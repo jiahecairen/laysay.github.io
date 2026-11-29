@@ -3,8 +3,12 @@ title: "技术分析三国《舌战群儒》策略"
 title_zh: "技术分析三国《舌战群儒》策略"
 date: "2014-10-08 00:25:38"
 permalink: "wp-recovered/yemao/96/"
-categories: ["百科"]
-tags: ["wp恢复","诸葛亮舌战群儒","三国演义舌战群儒","舌战群儒是真的么","舌战群儒原版"]
+categories: [ "百科" ]
+tags:
+  - 诸葛亮舌战群儒
+  - 三国演义舌战群儒
+  - 舌战群儒是真的么
+  - 舌战群儒原版
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,9 @@ recovery_source_url: "http://sqc.im/post/96.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

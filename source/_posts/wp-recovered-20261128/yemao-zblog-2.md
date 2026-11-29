@@ -4,8 +4,9 @@ title_zh: "【书评】人人都是神经病——《天才在左疯子在右》
 author: "Feiyin Wang"
 date: "2014-11-09 03:54:35"
 permalink: "wp-recovered/yemao/2/"
-categories: ["文艺"]
-tags: ["wp恢复","《天才在左疯子在右》","夜鸦公社书评","《天才在左疯子在右》怎么样"]
+categories: [ "文艺" ]
+tags:
+  - 夜鸦公社书评
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -16,7 +17,8 @@ recovery_source_url: "http://sqc.im/post/2.html"
 recovery_source_status: "0"
 recovery_authorship_status: "original_or_personal"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reason: "Personal voice or experience, shop/site operations
+  writing, or a user-confirmed micro-expression article."
 recovery_authorship_reviewed_at: "2026-11-28"
 ---
 

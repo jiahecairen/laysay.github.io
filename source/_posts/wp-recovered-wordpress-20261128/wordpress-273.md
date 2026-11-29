@@ -3,8 +3,9 @@ title: "做博客的坏处×3"
 title_zh: "做博客的坏处×3"
 date: "2014-12-05 08:48:23"
 permalink: "wp-recovered/wordpress/273/"
-categories: ["闲扯"]
-tags: ["wp恢复", "WordPress恢复", "做博客的坏处"]
+categories: [ "闲扯" ]
+tags:
+  - 做博客的坏处
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

@@ -3,8 +3,9 @@ title: "人人、射手之死——医治知识产权的腹心之疾"
 title_zh: "人人、射手之死——医治知识产权的腹心之疾"
 date: "2014-11-23 05:04:08"
 permalink: "wp-recovered/wordpress/169/"
-categories: ["偏见"]
-tags: ["wp恢复", "WordPress恢复", "字幕网与版权保护"]
+categories: [ "偏见" ]
+tags:
+  - 字幕网与版权保护
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

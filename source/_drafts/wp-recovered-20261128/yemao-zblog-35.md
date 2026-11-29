@@ -3,8 +3,16 @@ title: "让心理学家教你如何把妹"
 title_zh: "让心理学家教你如何把妹"
 date: "2014-07-09 12:16:20"
 permalink: "wp-recovered/yemao/35/"
-categories: ["百科"]
-tags: ["wp恢复","怎么找对象","教你找对象","如何谈恋爱","怎么把妹","如何找对象","如何把妹","教你谈恋爱","教你把妹"]
+categories: [ "百科" ]
+tags:
+  - 怎么找对象
+  - 教你找对象
+  - 如何谈恋爱
+  - 怎么把妹
+  - 如何找对象
+  - 如何把妹
+  - 教你谈恋爱
+  - 教你把妹
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +23,8 @@ recovery_source_url: "http://sqc.im/post/35.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "Distinctive text matched an independently published page; the recovered article is an external copy or adaptation."
+recovery_authorship_reason: "Distinctive text matched an independently published
+  page; the recovered article is an external copy or adaptation."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

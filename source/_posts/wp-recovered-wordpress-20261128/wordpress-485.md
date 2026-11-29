@@ -3,8 +3,11 @@ title: "夜猫不死"
 title_zh: "夜猫不死"
 date: "2015-02-12 17:04:44"
 permalink: "wp-recovered/wordpress/485/"
-categories: ["闲扯"]
-tags: ["wp恢复", "WordPress恢复", "wordpress换数据库", "夜猫公社", "网站搬家"]
+categories: [ "闲扯" ]
+tags:
+  - wordpress换数据库
+  - 夜猫公社
+  - 网站搬家
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

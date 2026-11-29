@@ -3,8 +3,20 @@ title: "保罗·艾克曼《说谎》,《情绪的解析》系列与“微表情
 title_zh: "保罗·艾克曼《说谎》,《情绪的解析》系列与“微表情训练系统”"
 date: "2014-07-16 22:24:07"
 permalink: "wp-recovered/yemao/48/"
-categories: ["百科"]
-tags: ["wp恢复","说谎","情绪的解析","心理学家的面相术：解读情绪的密码","心理学","保罗艾克曼","微表情训练系统","Paul Ekman SETT","Paul Ekman METT","Paul Ekman FACS","别对我说谎的","别对我说谎是真的么","别对我说谎的卡尔莱特曼"]
+categories: [ "百科" ]
+tags:
+  - 说谎
+  - 情绪的解析
+  - 心理学家的面相术：解读情绪的密码
+  - 心理学
+  - 保罗艾克曼
+  - 微表情训练系统
+  - Paul Ekman SETT
+  - Paul Ekman METT
+  - Paul Ekman FACS
+  - 别对我说谎的
+  - 别对我说谎是真的么
+  - 别对我说谎的卡尔莱特曼
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +27,8 @@ recovery_source_url: "http://sqc.im/post/48.html"
 recovery_source_status: "0"
 recovery_authorship_status: "original_or_personal"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reason: "Personal voice or experience, shop/site operations
+  writing, or a user-confirmed micro-expression article."
 recovery_authorship_reviewed_at: "2026-11-28"
 ---
 

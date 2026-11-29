@@ -3,8 +3,11 @@ title: "多巴胺决定了我们的行动？"
 title_zh: "多巴胺决定了我们的行动？"
 date: "2014-10-14 17:45:30"
 permalink: "wp-recovered/yemao/106/"
-categories: ["百科"]
-tags: ["wp恢复","多巴胺是什么","欲望是有什么决定的","多巴胺有什么用"]
+categories: [ "百科" ]
+tags:
+  - 多巴胺是什么
+  - 欲望是有什么决定的
+  - 多巴胺有什么用
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +18,9 @@ recovery_source_url: "http://sqc.im/post/106.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

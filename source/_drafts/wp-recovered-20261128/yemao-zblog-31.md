@@ -3,8 +3,9 @@ title: "神奇的延时移轴摄影"
 title_zh: "神奇的延时移轴摄影"
 date: "2014-07-07 23:27:50"
 permalink: "wp-recovered/yemao/31/"
-categories: ["文艺"]
-tags: ["wp恢复","延时移轴摄影"]
+categories: [ "文艺" ]
+tags:
+  - 延时移轴摄影
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +16,9 @@ recovery_source_url: "http://sqc.im/post/31.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

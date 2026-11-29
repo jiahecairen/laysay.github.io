@@ -3,8 +3,10 @@ title: "全世界的钱加一起有多少？"
 title_zh: "全世界的钱加一起有多少？"
 date: "2014-10-07 23:54:39"
 permalink: "wp-recovered/yemao/91/"
-categories: ["百科"]
-tags: ["wp恢复","全世界有多少钱","世界上一共有多少钱"]
+categories: [ "百科" ]
+tags:
+  - 全世界有多少钱
+  - 世界上一共有多少钱
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +17,9 @@ recovery_source_url: "http://sqc.im/post/91.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

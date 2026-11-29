@@ -3,8 +3,15 @@ title: "猫主人比狗主人更聪明？"
 title_zh: "猫主人比狗主人更聪明？"
 date: "2014-10-08 00:54:47"
 permalink: "wp-recovered/yemao/99/"
-categories: ["百科"]
-tags: ["wp恢复","养猫的人","养狗的人","猫和狗哪个好","养猫好还是养狗好","养狗好还是养猫好","狗和猫哪个好","养狗还是养猫"]
+categories: [ "百科" ]
+tags:
+  - 养猫的人
+  - 养狗的人
+  - 猫和狗哪个好
+  - 养猫好还是养狗好
+  - 养狗好还是养猫好
+  - 狗和猫哪个好
+  - 养狗还是养猫
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +22,8 @@ recovery_source_url: "http://sqc.im/post/99.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

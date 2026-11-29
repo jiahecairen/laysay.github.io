@@ -3,8 +3,7 @@ title: "不能只有广告"
 title_zh: "不能只有广告"
 date: "2015-04-26 01:13:06"
 permalink: "wp-recovered/wordpress/547/"
-categories: ["创业"]
-tags: ["wp恢复", "WordPress恢复"]
+categories: [ "创业" ]
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

@@ -4,8 +4,9 @@ title_zh: "业缘"
 author: "Feiyin Wang"
 date: "2014-12-01 00:00:38"
 permalink: "wp-recovered/wordpress/230/"
-categories: ["闲扯"]
-tags: ["wp恢复", "WordPress恢复", "色即是空"]
+categories: [ "闲扯" ]
+tags:
+  - 色即是空
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

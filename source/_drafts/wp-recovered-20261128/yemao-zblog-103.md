@@ -3,8 +3,12 @@ title: "7个关于脱发的谣言"
 title_zh: "7个关于脱发的谣言"
 date: "2014-10-12 23:42:30"
 permalink: "wp-recovered/yemao/103/"
-categories: ["百科"]
-tags: ["wp恢复","脱发","生发","会脱发么","掉头发"]
+categories: [ "百科" ]
+tags:
+  - 脱发
+  - 生发
+  - 会脱发么
+  - 掉头发
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,9 @@ recovery_source_url: "http://sqc.im/post/103.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

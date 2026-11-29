@@ -3,8 +3,10 @@ title: "想吃什么？用3D打印出来！"
 title_zh: "想吃什么？用3D打印出来！"
 date: "2014-10-08 00:06:02"
 permalink: "wp-recovered/yemao/94/"
-categories: ["百科"]
-tags: ["wp恢复","3d打印机","用3d打印机做饭"]
+categories: [ "百科" ]
+tags:
+  - 3d打印机
+  - 用3d打印机做饭
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +17,9 @@ recovery_source_url: "http://sqc.im/post/94.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

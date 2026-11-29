@@ -3,8 +3,10 @@ title: "机器人会让我们失业吗？"
 title_zh: "机器人会让我们失业吗？"
 date: "2014-10-08 00:52:38"
 permalink: "wp-recovered/yemao/98/"
-categories: ["偏见"]
-tags: ["wp恢复","机器人危机","机器人威胁"]
+categories: [ "偏见" ]
+tags:
+  - 机器人危机
+  - 机器人威胁
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +17,8 @@ recovery_source_url: "http://sqc.im/post/98.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

@@ -3,8 +3,10 @@ title: "人类的进化导致身体对身体的疼痛更加敏感么？"
 title_zh: "人类的进化导致身体对身体的疼痛更加敏感么？"
 date: "2014-10-14 17:40:49"
 permalink: "wp-recovered/yemao/105/"
-categories: ["百科"]
-tags: ["wp恢复","人类的进化","人类进化之后"]
+categories: [ "百科" ]
+tags:
+  - 人类的进化
+  - 人类进化之后
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +17,8 @@ recovery_source_url: "http://sqc.im/post/105.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

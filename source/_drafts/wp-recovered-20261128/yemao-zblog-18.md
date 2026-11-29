@@ -3,8 +3,13 @@ title: "欧逸文：中国进入“个人主义”时代"
 title_zh: "欧逸文：中国进入“个人主义”时代"
 date: "2014-06-27 05:10:19"
 permalink: "wp-recovered/yemao/18/"
-categories: ["偏见"]
-tags: ["wp恢复","中国特色","有色眼镜","欧逸文","个人主义","人权"]
+categories: [ "偏见" ]
+tags:
+  - 中国特色
+  - 有色眼镜
+  - 欧逸文
+  - 个人主义
+  - 人权
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +20,8 @@ recovery_source_url: "http://sqc.im/post/18.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

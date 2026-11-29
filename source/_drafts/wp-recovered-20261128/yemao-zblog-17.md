@@ -3,8 +3,10 @@ title: "北京大学生慎谈的历史——天安门事件"
 title_zh: "北京大学生慎谈的历史——天安门事件"
 date: "2014-06-27 04:13:32"
 permalink: "wp-recovered/yemao/17/"
-categories: ["偏见"]
-tags: ["wp恢复","学运","64运动","天安门事件"]
+categories: [ "偏见" ]
+tags:
+  - 学运
+  - 天安门事件
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +17,8 @@ recovery_source_url: "http://sqc.im/post/17.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

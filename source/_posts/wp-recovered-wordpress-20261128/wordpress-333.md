@@ -3,8 +3,10 @@ title: "圣诞节送我的孤单"
 title_zh: "圣诞节送我的孤单"
 date: "2014-12-25 22:23:08"
 permalink: "wp-recovered/wordpress/333/"
-categories: ["闲扯"]
-tags: ["wp恢复", "WordPress恢复", "单身", "圣诞节"]
+categories: [ "闲扯" ]
+tags:
+  - 单身
+  - 圣诞节
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

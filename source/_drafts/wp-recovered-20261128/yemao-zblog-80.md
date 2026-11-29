@@ -3,8 +3,11 @@ title: "如何用飞机和云作画？"
 title_zh: "如何用飞机和云作画？"
 date: "2014-10-06 07:29:24"
 permalink: "wp-recovered/yemao/80/"
-categories: ["百科"]
-tags: ["wp恢复","飞机云","什么是飞机云","飞机云是什么"]
+categories: [ "百科" ]
+tags:
+  - 飞机云
+  - 什么是飞机云
+  - 飞机云是什么
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +18,9 @@ recovery_source_url: "http://sqc.im/post/80.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

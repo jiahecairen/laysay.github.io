@@ -3,8 +3,16 @@ title: "感动你的耳朵，耳机知识大扫盲"
 title_zh: "感动你的耳朵，耳机知识大扫盲"
 date: "2014-07-12 14:40:52"
 permalink: "wp-recovered/yemao/43/"
-categories: ["百科"]
-tags: ["wp恢复","什么是hifi","什么是发烧音乐","发烧友如何挑选耳机","怎么选耳机","好耳机怎么选","如何选耳机","买什么耳机","如何挑选耳机"]
+categories: [ "百科" ]
+tags:
+  - 什么是hifi
+  - 什么是发烧音乐
+  - 发烧友如何挑选耳机
+  - 怎么选耳机
+  - 好耳机怎么选
+  - 如何选耳机
+  - 买什么耳机
+  - 如何挑选耳机
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +23,8 @@ recovery_source_url: "http://sqc.im/post/43.html"
 recovery_source_status: "0"
 recovery_authorship_status: "original_or_personal"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reason: "Personal voice or experience, shop/site operations
+  writing, or a user-confirmed micro-expression article."
 recovery_authorship_reviewed_at: "2026-11-28"
 ---
 

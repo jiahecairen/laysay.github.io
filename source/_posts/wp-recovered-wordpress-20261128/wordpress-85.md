@@ -3,8 +3,12 @@ title: "保罗艾克曼“微表情训练系统”与抓谎书籍"
 title_zh: "保罗艾克曼“微表情训练系统”与抓谎书籍"
 date: "2014-07-16 02:24:38"
 permalink: "wp-recovered/wordpress/85/"
-categories: ["百科"]
-tags: ["wp恢复", "WordPress恢复", "lie to me", "保罗艾克曼", "别对我说谎", "微表情选训练系统"]
+categories: [ "百科" ]
+tags:
+  - lie to me
+  - 保罗艾克曼
+  - 别对我说谎
+  - 微表情选训练系统
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

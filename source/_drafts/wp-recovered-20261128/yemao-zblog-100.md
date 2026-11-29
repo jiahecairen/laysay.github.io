@@ -3,8 +3,7 @@ title: "章鱼触手为何不会打结？"
 title_zh: "章鱼触手为何不会打结？"
 date: "2014-10-08 01:17:14"
 permalink: "wp-recovered/yemao/100/"
-categories: ["百科"]
-tags: ["wp恢复"]
+categories: [ "百科" ]
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +14,9 @@ recovery_source_url: "http://sqc.im/post/100.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

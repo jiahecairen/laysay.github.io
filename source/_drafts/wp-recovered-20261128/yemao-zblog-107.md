@@ -3,8 +3,11 @@ title: "为什么中彩票的人都爱Cosplay"
 title_zh: "为什么中彩票的人都爱Cosplay"
 date: "2014-10-16 11:49:58"
 permalink: "wp-recovered/yemao/107/"
-categories: ["杂烩"]
-tags: ["wp恢复","中彩票了怎么办","为什么中彩票的","中彩票的为什么"]
+categories: [ "杂烩" ]
+tags:
+  - 中彩票了怎么办
+  - 为什么中彩票的
+  - 中彩票的为什么
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +18,9 @@ recovery_source_url: "http://sqc.im/post/107.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

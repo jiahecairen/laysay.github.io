@@ -3,8 +3,12 @@ title: "纹身解锁手机：摩托罗拉纹身密码"
 title_zh: "纹身解锁手机：摩托罗拉纹身密码"
 date: "2014-07-30 23:47:40"
 permalink: "wp-recovered/yemao/66/"
-categories: ["百科"]
-tags: ["wp恢复","摩托罗拉纹身解锁手机","摩托罗拉概念手机","纹身解锁手机","摩托罗拉纹身"]
+categories: [ "百科" ]
+tags:
+  - 摩托罗拉纹身解锁手机
+  - 摩托罗拉概念手机
+  - 纹身解锁手机
+  - 摩托罗拉纹身
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,9 @@ recovery_source_url: "http://sqc.im/post/66.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

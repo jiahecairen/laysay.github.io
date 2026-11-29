@@ -3,8 +3,9 @@ title: "辛的征程"
 title_zh: "辛的征程"
 date: "2015-03-17 01:57:08"
 permalink: "wp-recovered/wordpress/528/"
-categories: ["创业"]
-tags: ["wp恢复", "WordPress恢复", "新店开张"]
+categories: [ "创业" ]
+tags:
+  - 新店开张
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

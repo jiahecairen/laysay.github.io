@@ -3,8 +3,11 @@ title: "钱真的有“铜臭”味么？"
 title_zh: "钱真的有“铜臭”味么？"
 date: "2014-10-08 00:04:29"
 permalink: "wp-recovered/yemao/93/"
-categories: ["百科"]
-tags: ["wp恢复","铜臭味","为什么说钱有铜臭","铜臭是怎么来的"]
+categories: [ "百科" ]
+tags:
+  - 铜臭味
+  - 为什么说钱有铜臭
+  - 铜臭是怎么来的
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +18,8 @@ recovery_source_url: "http://sqc.im/post/93.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

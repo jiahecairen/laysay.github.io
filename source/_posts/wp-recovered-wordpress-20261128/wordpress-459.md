@@ -3,8 +3,7 @@ title: "孤芳自赏"
 title_zh: "孤芳自赏"
 date: "2015-02-01 22:37:38"
 permalink: "wp-recovered/wordpress/459/"
-categories: ["闲扯"]
-tags: ["wp恢复", "WordPress恢复"]
+categories: [ "闲扯" ]
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

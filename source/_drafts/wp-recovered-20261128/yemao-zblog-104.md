@@ -3,8 +3,12 @@ title: "成功励志地对着镜子说“你能行”管用么？"
 title_zh: "成功励志地对着镜子说“你能行”管用么？"
 date: "2014-10-14 17:31:43"
 permalink: "wp-recovered/yemao/104/"
-categories: ["偏见"]
-tags: ["wp恢复","成功学是精神鸦片","励志书有用么","成功学是骗人的么","成功学的书是骗人的么"]
+categories: [ "偏见" ]
+tags:
+  - 成功学是精神鸦片
+  - 励志书有用么
+  - 成功学是骗人的么
+  - 成功学的书是骗人的么
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,8 @@ recovery_source_url: "http://sqc.im/post/104.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

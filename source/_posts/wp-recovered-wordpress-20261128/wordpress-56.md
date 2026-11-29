@@ -3,8 +3,12 @@ title: "如何突破腾讯QQ邮件列表申请限制？"
 title_zh: "如何突破腾讯QQ邮件列表申请限制？"
 date: "2014-11-12 02:51:18"
 permalink: "wp-recovered/wordpress/56/"
-categories: ["分享"]
-tags: ["wp恢复", "WordPress恢复", "qq邮件列表不能用了", "qq邮件列表注册", "申请QQ邮件列表账号", "突破腾讯限制申请邮件列表账号"]
+categories: [ "分享" ]
+tags:
+  - qq邮件列表不能用了
+  - qq邮件列表注册
+  - 申请QQ邮件列表账号
+  - 突破腾讯限制申请邮件列表账号
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

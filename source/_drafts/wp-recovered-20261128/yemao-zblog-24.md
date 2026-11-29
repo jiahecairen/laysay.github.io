@@ -3,8 +3,9 @@ title: "B格教程——“手冲咖啡”"
 title_zh: "B格教程——“手冲咖啡”"
 date: "2014-06-29 08:30:24"
 permalink: "wp-recovered/yemao/24/"
-categories: ["百科"]
-tags: ["wp恢复","手冲咖啡"]
+categories: [ "百科" ]
+tags:
+  - 手冲咖啡
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +16,8 @@ recovery_source_url: "http://sqc.im/post/24.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "Distinctive text matched an independently published page; the recovered article is an external copy or adaptation."
+recovery_authorship_reason: "Distinctive text matched an independently published
+  page; the recovered article is an external copy or adaptation."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

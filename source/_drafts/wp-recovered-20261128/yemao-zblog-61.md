@@ -3,8 +3,12 @@ title: "防碰瓷宝典，代表女司机消灭它们"
 title_zh: "防碰瓷宝典，代表女司机消灭它们"
 date: "2014-07-25 21:22:12"
 permalink: "wp-recovered/yemao/61/"
-categories: ["百科"]
-tags: ["wp恢复","遇到碰瓷怎么办","如何预防碰瓷","怎么防碰瓷","女司机压死碰瓷"]
+categories: [ "百科" ]
+tags:
+  - 遇到碰瓷怎么办
+  - 如何预防碰瓷
+  - 怎么防碰瓷
+  - 女司机压死碰瓷
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,9 @@ recovery_source_url: "http://sqc.im/post/61.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

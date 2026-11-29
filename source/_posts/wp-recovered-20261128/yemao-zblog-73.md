@@ -3,8 +3,11 @@ title: "快餐店选址注意哪些事项（一）"
 title_zh: "快餐店选址注意哪些事项（一）"
 date: "2014-09-17 02:33:45"
 permalink: "wp-recovered/yemao/73/"
-categories: ["创业"]
-tags: ["wp恢复","快餐店选址注意事项","快餐店选址应该注意哪些事项","快餐店选址需要注意什么"]
+categories: [ "创业" ]
+tags:
+  - 快餐店选址注意事项
+  - 快餐店选址应该注意哪些事项
+  - 快餐店选址需要注意什么
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +18,8 @@ recovery_source_url: "http://sqc.im/post/73.html"
 recovery_source_status: "0"
 recovery_authorship_status: "original_or_personal"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reason: "Personal voice or experience, shop/site operations
+  writing, or a user-confirmed micro-expression article."
 recovery_authorship_reviewed_at: "2026-11-28"
 ---
 

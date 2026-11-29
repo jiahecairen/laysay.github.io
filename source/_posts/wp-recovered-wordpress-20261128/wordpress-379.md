@@ -3,8 +3,9 @@ title: "我的2014"
 title_zh: "我的2014"
 date: "2014-12-31 23:58:57"
 permalink: "wp-recovered/wordpress/379/"
-categories: ["闲扯"]
-tags: ["wp恢复", "WordPress恢复", "我在2014年"]
+categories: [ "闲扯" ]
+tags:
+  - 我在2014年
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

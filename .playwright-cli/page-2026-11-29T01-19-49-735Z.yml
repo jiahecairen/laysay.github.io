@@ -1,0 +1,1123 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - link "Lay🌓Say" [ref=e5]:
+        - /url: /.
+        - text: LAY Y
+      - button "Click for day/night · Hold 3s for Moonlit Ivory" [ref=e108] [cursor=pointer]: 🌕
+      - link "Lay🌓Say" [ref=e7]:
+        - /url: /.
+        - text: S S AY
+      - paragraph [ref=e8]: Take what I say with a grain of salt.
+      - status [ref=e9]
+    - generic [ref=e10]:
+      - button "Search / 搜索" [ref=e13] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e14]: 
+      - link " Home" [ref=e15]:
+        - /url: /.
+        - generic [ref=e16]: 
+        - text: Home
+      - link " Archive" [ref=e17]:
+        - /url: /archives/
+        - generic [ref=e18]: 
+        - text: Archive
+      - link " About" [ref=e19]:
+        - /url: /about/
+        - generic [ref=e20]: 
+        - text: About
+  - generic [ref=e21]:
+    - generic [ref=e24]:
+      - heading "W h e r e t h e H e a r t F i n d s R e s t , t h e W i l l R e a c h e s M o u n t a i n s a n d S e a s 心 有 所 栖 ， 志 在 山 海" [level=1] [ref=e109]:
+        - generic [ref=e600]:
+          - generic [ref=e601]:
+            - generic [ref=e602]: W
+            - generic [ref=e603]: h
+            - generic [ref=e604]: e
+            - generic [ref=e605]: r
+            - generic [ref=e606]: e
+          - generic [ref=e607]:
+            - generic [ref=e608]: t
+            - generic [ref=e609]: h
+            - generic [ref=e610]: e
+          - generic [ref=e611]:
+            - generic [ref=e612]: H
+            - generic [ref=e613]: e
+            - generic [ref=e614]: a
+            - generic [ref=e615]: r
+            - generic [ref=e616]: t
+          - generic [ref=e617]:
+            - generic [ref=e618]: F
+            - generic [ref=e619]: i
+            - generic [ref=e620]: "n"
+            - generic [ref=e621]: d
+            - generic [ref=e622]: s
+          - generic [ref=e623]:
+            - generic [ref=e624]: R
+            - generic [ref=e625]: e
+            - generic [ref=e626]: s
+            - generic [ref=e627]: t
+            - generic [ref=e628]: ","
+          - generic [ref=e629]:
+            - generic [ref=e630]: t
+            - generic [ref=e631]: h
+            - generic [ref=e632]: e
+          - generic [ref=e633]:
+            - generic [ref=e634]: W
+            - generic [ref=e635]: i
+            - generic [ref=e636]: l
+            - generic [ref=e637]: l
+          - generic [ref=e638]:
+            - generic [ref=e639]: R
+            - generic [ref=e640]: e
+            - generic [ref=e641]: a
+            - generic [ref=e642]: c
+            - generic [ref=e643]: h
+            - generic [ref=e644]: e
+            - generic [ref=e645]: s
+          - generic [ref=e646]:
+            - generic [ref=e647]: M
+            - generic [ref=e648]: o
+            - generic [ref=e649]: u
+            - generic [ref=e650]: "n"
+            - generic [ref=e651]: t
+            - generic [ref=e652]: a
+            - generic [ref=e653]: i
+            - generic [ref=e654]: "n"
+            - generic [ref=e655]: s
+          - generic [ref=e656]:
+            - generic [ref=e657]: a
+            - generic [ref=e658]: "n"
+            - generic [ref=e659]: d
+          - generic [ref=e660]:
+            - generic [ref=e661]: S
+            - generic [ref=e662]: e
+            - generic [ref=e663]: a
+            - generic [ref=e664]: s
+        - generic:
+          - generic:
+            - generic: 心
+            - generic: 有
+            - generic: 所
+            - generic: 栖
+            - generic: ，
+            - generic: 志
+            - generic: 在
+            - generic: 山
+            - generic: 海
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - text: 2026-07-19 |
+          - generic [ref=e29]:
+            - text: 
+            - link "Essays" [ref=e30]:
+              - /url: /categories/%E9%97%B2%E6%89%AF/
+        - group "Text size / 文字大小" [ref=e31]:
+          - button "Smaller text / 缩小文字" [ref=e32] [cursor=pointer]: A−
+          - button "Reset text size / 恢复字号" [ref=e33] [cursor=pointer]: 100%
+          - button "Larger text / 放大文字" [ref=e34] [cursor=pointer]: A+
+      - generic [ref=e36]:
+        - paragraph [ref=e37]:
+          - button "Chinese version" [ref=e665] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e39]: 
+        - generic [ref=e41]:
+          - generic [ref=e42]:
+            - paragraph [ref=e43]:
+              - generic [ref=e666]:
+                - generic [ref=e667]:
+                  - generic [ref=e668]: A
+                  - generic [ref=e669]: f
+                  - generic [ref=e670]: t
+                  - generic [ref=e671]: e
+                  - generic [ref=e672]: r
+                - generic [ref=e673]:
+                  - generic [ref=e674]: w
+                  - generic [ref=e675]: a
+                  - generic [ref=e676]: i
+                  - generic [ref=e677]: t
+                  - generic [ref=e678]: i
+                  - generic [ref=e679]: "n"
+                  - generic [ref=e680]: g
+                - generic [ref=e681]:
+                  - generic [ref=e682]: f
+                  - generic [ref=e683]: o
+                  - generic [ref=e684]: r
+                - generic [ref=e685]:
+                  - generic [ref=e686]: t
+                  - generic [ref=e687]: h
+                  - generic [ref=e688]: i
+                  - generic [ref=e689]: s
+                - generic [ref=e690]:
+                  - generic [ref=e691]: m
+                  - generic [ref=e692]: o
+                  - generic [ref=e693]: m
+                  - generic [ref=e694]: e
+                  - generic [ref=e695]: "n"
+                  - generic [ref=e696]: t
+                - generic [ref=e697]:
+                  - generic [ref=e698]: f
+                  - generic [ref=e699]: o
+                  - generic [ref=e700]: r
+                - generic [ref=e701]:
+                  - generic [ref=e702]: s
+                  - generic [ref=e703]: o
+                - generic [ref=e704]:
+                  - generic [ref=e705]: m
+                  - generic [ref=e706]: a
+                  - generic [ref=e707]: "n"
+                  - generic [ref=e708]: "y"
+                - generic [ref=e709]:
+                  - generic [ref=e710]: "y"
+                  - generic [ref=e711]: e
+                  - generic [ref=e712]: a
+                  - generic [ref=e713]: r
+                  - generic [ref=e714]: s
+                  - generic [ref=e715]: ","
+                - generic [ref=e716]: I
+                - generic [ref=e718]:
+                  - generic [ref=e719]: a
+                  - generic [ref=e720]: m
+                - generic [ref=e721]:
+                  - generic [ref=e722]: f
+                  - generic [ref=e723]: i
+                  - generic [ref=e724]: "n"
+                  - generic [ref=e725]: a
+                  - generic [ref=e726]: l
+                  - generic [ref=e727]: l
+                  - generic [ref=e728]: "y"
+                - generic [ref=e729]:
+                  - generic [ref=e730]: g
+                  - generic [ref=e731]: e
+                  - generic [ref=e732]: t
+                  - generic [ref=e733]: t
+                  - generic [ref=e734]: i
+                  - generic [ref=e735]: "n"
+                  - generic [ref=e736]: g
+                - generic [ref=e737]:
+                  - generic [ref=e738]: w
+                  - generic [ref=e739]: h
+                  - generic [ref=e740]: a
+                  - generic [ref=e741]: t
+                - generic [ref=e742]: I
+                - generic [ref=e744]:
+                  - generic [ref=e745]: w
+                  - generic [ref=e746]: i
+                  - generic [ref=e747]: s
+                  - generic [ref=e748]: h
+                  - generic [ref=e749]: e
+                  - generic [ref=e750]: d
+                - generic [ref=e751]:
+                  - generic [ref=e752]: f
+                  - generic [ref=e753]: o
+                  - generic [ref=e754]: r
+                  - generic [ref=e755]: .
+                - generic [ref=e756]:
+                  - generic [ref=e757]: "Y"
+                  - generic [ref=e758]: e
+                  - generic [ref=e759]: t
+                - generic [ref=e760]: I
+                - generic [ref=e762]:
+                  - generic [ref=e763]: a
+                  - generic [ref=e764]: l
+                  - generic [ref=e765]: m
+                  - generic [ref=e766]: o
+                  - generic [ref=e767]: s
+                  - generic [ref=e768]: t
+                - generic [ref=e769]:
+                  - generic [ref=e770]: w
+                  - generic [ref=e771]: i
+                  - generic [ref=e772]: s
+                  - generic [ref=e773]: h
+                - generic [ref=e774]:
+                  - generic [ref=e775]: i
+                  - generic [ref=e776]: t
+                - generic [ref=e777]:
+                  - generic [ref=e778]: h
+                  - generic [ref=e779]: a
+                  - generic [ref=e780]: d
+                - generic [ref=e781]:
+                  - generic [ref=e782]: c
+                  - generic [ref=e783]: o
+                  - generic [ref=e784]: m
+                  - generic [ref=e785]: e
+                - generic [ref=e786]: a
+                - generic [ref=e788]:
+                  - generic [ref=e789]: l
+                  - generic [ref=e790]: i
+                  - generic [ref=e791]: t
+                  - generic [ref=e792]: t
+                  - generic [ref=e793]: l
+                  - generic [ref=e794]: e
+                - generic [ref=e795]:
+                  - generic [ref=e796]: l
+                  - generic [ref=e797]: a
+                  - generic [ref=e798]: t
+                  - generic [ref=e799]: e
+                  - generic [ref=e800]: r
+                  - generic [ref=e801]: .
+            - paragraph [ref=e44]:
+              - generic [ref=e802]:
+                - generic [ref=e803]:
+                  - generic [ref=e804]: P
+                  - generic [ref=e805]: e
+                  - generic [ref=e806]: o
+                  - generic [ref=e807]: p
+                  - generic [ref=e808]: l
+                  - generic [ref=e809]: e
+                - generic [ref=e810]:
+                  - generic [ref=e811]: a
+                  - generic [ref=e812]: r
+                  - generic [ref=e813]: e
+                - generic [ref=e814]:
+                  - generic [ref=e815]: t
+                  - generic [ref=e816]: r
+                  - generic [ref=e817]: u
+                  - generic [ref=e818]: l
+                  - generic [ref=e819]: "y"
+                - generic [ref=e820]:
+                  - generic [ref=e821]: i
+                  - generic [ref=e822]: "n"
+                  - generic [ref=e823]: t
+                  - generic [ref=e824]: e
+                  - generic [ref=e825]: r
+                  - generic [ref=e826]: e
+                  - generic [ref=e827]: s
+                  - generic [ref=e828]: t
+                  - generic [ref=e829]: i
+                  - generic [ref=e830]: "n"
+                  - generic [ref=e831]: g
+                  - generic [ref=e832]: .
+            - paragraph [ref=e45]:
+              - generic [ref=e833]:
+                - generic [ref=e834]:
+                  - generic [ref=e835]: F
+                  - generic [ref=e836]: o
+                  - generic [ref=e837]: r
+                - generic [ref=e838]:
+                  - generic [ref=e839]: "y"
+                  - generic [ref=e840]: e
+                  - generic [ref=e841]: a
+                  - generic [ref=e842]: r
+                  - generic [ref=e843]: s
+                  - generic [ref=e844]: ","
+                - generic [ref=e845]: I
+                - generic [ref=e847]:
+                  - generic [ref=e848]: w
+                  - generic [ref=e849]: a
+                  - generic [ref=e850]: "n"
+                  - generic [ref=e851]: t
+                  - generic [ref=e852]: e
+                  - generic [ref=e853]: d
+                - generic [ref=e854]:
+                  - generic [ref=e855]: t
+                  - generic [ref=e856]: i
+                  - generic [ref=e857]: m
+                  - generic [ref=e858]: e
+                - generic [ref=e859]:
+                  - generic [ref=e860]: t
+                  - generic [ref=e861]: o
+                - generic [ref=e862]:
+                  - generic [ref=e863]: m
+                  - generic [ref=e864]: o
+                  - generic [ref=e865]: v
+                  - generic [ref=e866]: e
+                - generic [ref=e867]:
+                  - generic [ref=e868]: f
+                  - generic [ref=e869]: a
+                  - generic [ref=e870]: s
+                  - generic [ref=e871]: t
+                  - generic [ref=e872]: e
+                  - generic [ref=e873]: r
+                - generic [ref=e874]:
+                  - generic [ref=e875]: s
+                  - generic [ref=e876]: o
+                - generic [ref=e877]:
+                  - generic [ref=e878]: t
+                  - generic [ref=e879]: h
+                  - generic [ref=e880]: a
+                  - generic [ref=e881]: t
+                - generic [ref=e882]:
+                  - generic [ref=e883]: w
+                  - generic [ref=e884]: e
+                - generic [ref=e885]:
+                  - generic [ref=e886]: c
+                  - generic [ref=e887]: o
+                  - generic [ref=e888]: u
+                  - generic [ref=e889]: l
+                  - generic [ref=e890]: d
+                - generic [ref=e891]:
+                  - generic [ref=e892]: c
+                  - generic [ref=e893]: a
+                  - generic [ref=e894]: r
+                  - generic [ref=e895]: r
+                  - generic [ref=e896]: "y"
+                - generic [ref=e897]:
+                  - generic [ref=e898]: o
+                  - generic [ref=e899]: u
+                  - generic [ref=e900]: t
+                - generic [ref=e901]:
+                  - generic [ref=e902]: o
+                  - generic [ref=e903]: u
+                  - generic [ref=e904]: r
+                - generic [ref=e905]:
+                  - generic [ref=e906]: p
+                  - generic [ref=e907]: l
+                  - generic [ref=e908]: a
+                  - generic [ref=e909]: "n"
+                - generic [ref=e910]:
+                  - generic [ref=e911]: a
+                  - generic [ref=e912]: s
+                - generic [ref=e913]:
+                  - generic [ref=e914]: s
+                  - generic [ref=e915]: o
+                  - generic [ref=e916]: o
+                  - generic [ref=e917]: "n"
+                - generic [ref=e918]:
+                  - generic [ref=e919]: a
+                  - generic [ref=e920]: s
+                - generic [ref=e921]:
+                  - generic [ref=e922]: p
+                  - generic [ref=e923]: o
+                  - generic [ref=e924]: s
+                  - generic [ref=e925]: s
+                  - generic [ref=e926]: i
+                  - generic [ref=e927]: b
+                  - generic [ref=e928]: l
+                  - generic [ref=e929]: e
+                  - generic [ref=e930]: .
+                - generic [ref=e931]:
+                  - generic [ref=e932]: "N"
+                  - generic [ref=e933]: o
+                  - generic [ref=e934]: w
+                - generic [ref=e935]:
+                  - generic [ref=e936]: t
+                  - generic [ref=e937]: h
+                  - generic [ref=e938]: a
+                  - generic [ref=e939]: t
+                - generic [ref=e940]:
+                  - generic [ref=e941]: w
+                  - generic [ref=e942]: e
+                - generic [ref=e943]:
+                  - generic [ref=e944]: a
+                  - generic [ref=e945]: r
+                  - generic [ref=e946]: e
+                - generic [ref=e947]:
+                  - generic [ref=e948]: c
+                  - generic [ref=e949]: l
+                  - generic [ref=e950]: o
+                  - generic [ref=e951]: s
+                  - generic [ref=e952]: e
+                - generic [ref=e953]:
+                  - generic [ref=e954]: t
+                  - generic [ref=e955]: o
+                - generic [ref=e956]:
+                  - generic [ref=e957]: s
+                  - generic [ref=e958]: a
+                  - generic [ref=e959]: "y"
+                  - generic [ref=e960]: i
+                  - generic [ref=e961]: "n"
+                  - generic [ref=e962]: g
+                - generic [ref=e963]:
+                  - generic [ref=e964]: g
+                  - generic [ref=e965]: o
+                  - generic [ref=e966]: o
+                  - generic [ref=e967]: d
+                  - generic [ref=e968]: b
+                  - generic [ref=e969]: "y"
+                  - generic [ref=e970]: e
+                  - generic [ref=e971]: ","
+                - generic [ref=e972]:
+                  - generic [ref=e973]: t
+                  - generic [ref=e974]: h
+                  - generic [ref=e975]: e
+                - generic [ref=e976]:
+                  - generic [ref=e977]: s
+                  - generic [ref=e978]: a
+                  - generic [ref=e979]: m
+                  - generic [ref=e980]: e
+                - generic [ref=e981]:
+                  - generic [ref=e982]: t
+                  - generic [ref=e983]: w
+                  - generic [ref=e984]: e
+                  - generic [ref=e985]: "n"
+                  - generic [ref=e986]: t
+                  - generic [ref=e987]: "y"
+                  - generic [ref=e988]: "-"
+                  - generic [ref=e989]: f
+                  - generic [ref=e990]: o
+                  - generic [ref=e991]: u
+                  - generic [ref=e992]: r
+                - generic [ref=e993]:
+                  - generic [ref=e994]: h
+                  - generic [ref=e995]: o
+                  - generic [ref=e996]: u
+                  - generic [ref=e997]: r
+                  - generic [ref=e998]: s
+                - generic [ref=e999]:
+                  - generic [ref=e1000]: e
+                  - generic [ref=e1001]: a
+                  - generic [ref=e1002]: c
+                  - generic [ref=e1003]: h
+                - generic [ref=e1004]:
+                  - generic [ref=e1005]: d
+                  - generic [ref=e1006]: a
+                  - generic [ref=e1007]: "y"
+                - generic [ref=e1008]:
+                  - generic [ref=e1009]: s
+                  - generic [ref=e1010]: u
+                  - generic [ref=e1011]: d
+                  - generic [ref=e1012]: d
+                  - generic [ref=e1013]: e
+                  - generic [ref=e1014]: "n"
+                  - generic [ref=e1015]: l
+                  - generic [ref=e1016]: "y"
+                - generic [ref=e1017]:
+                  - generic [ref=e1018]: f
+                  - generic [ref=e1019]: e
+                  - generic [ref=e1020]: e
+                  - generic [ref=e1021]: l
+                - generic [ref=e1022]:
+                  - generic [ref=e1023]: f
+                  - generic [ref=e1024]: a
+                  - generic [ref=e1025]: r
+                - generic [ref=e1026]:
+                  - generic [ref=e1027]: t
+                  - generic [ref=e1028]: o
+                  - generic [ref=e1029]: o
+                - generic [ref=e1030]:
+                  - generic [ref=e1031]: s
+                  - generic [ref=e1032]: h
+                  - generic [ref=e1033]: o
+                  - generic [ref=e1034]: r
+                  - generic [ref=e1035]: t
+                  - generic [ref=e1036]: .
+            - paragraph [ref=e46]:
+              - generic [ref=e1037]:
+                - generic [ref=e1038]:
+                  - generic [ref=e1039]: T
+                  - generic [ref=e1040]: h
+                  - generic [ref=e1041]: e
+                - generic [ref=e1042]:
+                  - generic [ref=e1043]: t
+                  - generic [ref=e1044]: h
+                  - generic [ref=e1045]: i
+                  - generic [ref=e1046]: "n"
+                  - generic [ref=e1047]: g
+                - generic [ref=e1048]: I
+                - generic [ref=e1050]:
+                  - generic [ref=e1051]: w
+                  - generic [ref=e1052]: o
+                  - generic [ref=e1053]: r
+                  - generic [ref=e1054]: r
+                  - generic [ref=e1055]: "y"
+                - generic [ref=e1056]:
+                  - generic [ref=e1057]: a
+                  - generic [ref=e1058]: b
+                  - generic [ref=e1059]: o
+                  - generic [ref=e1060]: u
+                  - generic [ref=e1061]: t
+                - generic [ref=e1062]:
+                  - generic [ref=e1063]: m
+                  - generic [ref=e1064]: o
+                  - generic [ref=e1065]: s
+                  - generic [ref=e1066]: t
+                - generic [ref=e1067]:
+                  - generic [ref=e1068]: i
+                  - generic [ref=e1069]: s
+                - generic [ref=e1070]:
+                  - generic [ref=e1071]: m
+                  - generic [ref=e1072]: "y"
+                - generic [ref=e1073]:
+                  - generic [ref=e1074]: l
+                  - generic [ref=e1075]: i
+                  - generic [ref=e1076]: t
+                  - generic [ref=e1077]: t
+                  - generic [ref=e1078]: l
+                  - generic [ref=e1079]: e
+                - generic [ref=e1080]:
+                  - generic [ref=e1081]: c
+                  - generic [ref=e1082]: a
+                  - generic [ref=e1083]: t
+                  - generic [ref=e1084]: .
+            - paragraph [ref=e47]:
+              - generic [ref=e1085]:
+                - generic [ref=e1086]:
+                  - generic [ref=e1087]: W
+                  - generic [ref=e1088]: o
+                  - generic [ref=e1089]: r
+                  - generic [ref=e1090]: k
+                - generic [ref=e1091]:
+                  - generic [ref=e1092]: i
+                  - generic [ref=e1093]: s
+                - generic [ref=e1094]:
+                  - generic [ref=e1095]: a
+                  - generic [ref=e1096]: l
+                  - generic [ref=e1097]: r
+                  - generic [ref=e1098]: e
+                  - generic [ref=e1099]: a
+                  - generic [ref=e1100]: d
+                  - generic [ref=e1101]: "y"
+                - generic [ref=e1102]:
+                  - generic [ref=e1103]: h
+                  - generic [ref=e1104]: a
+                  - generic [ref=e1105]: r
+                  - generic [ref=e1106]: d
+                - generic [ref=e1107]:
+                  - generic [ref=e1108]: e
+                  - generic [ref=e1109]: "n"
+                  - generic [ref=e1110]: o
+                  - generic [ref=e1111]: u
+                  - generic [ref=e1112]: g
+                  - generic [ref=e1113]: h
+                - generic [ref=e1114]:
+                  - generic [ref=e1115]: f
+                  - generic [ref=e1116]: o
+                  - generic [ref=e1117]: r
+                - generic [ref=e1118]:
+                  - generic [ref=e1119]: h
+                  - generic [ref=e1120]: e
+                  - generic [ref=e1121]: r
+                  - generic [ref=e1122]: .
+                - generic [ref=e1123]:
+                  - generic [ref=e1124]: W
+                  - generic [ref=e1125]: h
+                  - generic [ref=e1126]: e
+                  - generic [ref=e1127]: "n"
+                - generic [ref=e1128]:
+                  - generic [ref=e1129]: s
+                  - generic [ref=e1130]: h
+                  - generic [ref=e1131]: e
+                - generic [ref=e1132]:
+                  - generic [ref=e1133]: c
+                  - generic [ref=e1134]: o
+                  - generic [ref=e1135]: m
+                  - generic [ref=e1136]: e
+                  - generic [ref=e1137]: s
+                - generic [ref=e1138]:
+                  - generic [ref=e1139]: h
+                  - generic [ref=e1140]: o
+                  - generic [ref=e1141]: m
+                  - generic [ref=e1142]: e
+                - generic [ref=e1143]:
+                  - generic [ref=e1144]: i
+                  - generic [ref=e1145]: "n"
+                - generic [ref=e1146]:
+                  - generic [ref=e1147]: t
+                  - generic [ref=e1148]: h
+                  - generic [ref=e1149]: e
+                - generic [ref=e1150]:
+                  - generic [ref=e1151]: f
+                  - generic [ref=e1152]: u
+                  - generic [ref=e1153]: t
+                  - generic [ref=e1154]: u
+                  - generic [ref=e1155]: r
+                  - generic [ref=e1156]: e
+                  - generic [ref=e1157]: ","
+                - generic [ref=e1158]:
+                  - generic [ref=e1159]: t
+                  - generic [ref=e1160]: h
+                  - generic [ref=e1161]: e
+                  - generic [ref=e1162]: r
+                  - generic [ref=e1163]: e
+                - generic [ref=e1164]:
+                  - generic [ref=e1165]: w
+                  - generic [ref=e1166]: i
+                  - generic [ref=e1167]: l
+                  - generic [ref=e1168]: l
+                - generic [ref=e1169]:
+                  - generic [ref=e1170]: b
+                  - generic [ref=e1171]: e
+                - generic [ref=e1172]:
+                  - generic [ref=e1173]: "n"
+                  - generic [ref=e1174]: o
+                - generic [ref=e1175]:
+                  - generic [ref=e1176]: o
+                  - generic [ref=e1177]: "n"
+                  - generic [ref=e1178]: e
+                - generic [ref=e1179]:
+                  - generic [ref=e1180]: t
+                  - generic [ref=e1181]: o
+                - generic [ref=e1182]:
+                  - generic [ref=e1183]: a
+                  - generic [ref=e1184]: s
+                  - generic [ref=e1185]: k
+                - generic [ref=e1186]:
+                  - generic [ref=e1187]: t
+                  - generic [ref=e1188]: o
+                - generic [ref=e1189]:
+                  - generic [ref=e1190]: c
+                  - generic [ref=e1191]: u
+                  - generic [ref=e1192]: t
+                - generic [ref=e1193]:
+                  - generic [ref=e1194]: s
+                  - generic [ref=e1195]: o
+                  - generic [ref=e1196]: m
+                  - generic [ref=e1197]: e
+                - generic [ref=e1198]:
+                  - generic [ref=e1199]: f
+                  - generic [ref=e1200]: r
+                  - generic [ref=e1201]: u
+                  - generic [ref=e1202]: i
+                  - generic [ref=e1203]: t
+                - generic [ref=e1204]:
+                  - generic [ref=e1205]: o
+                  - generic [ref=e1206]: r
+                - generic [ref=e1207]:
+                  - generic [ref=e1208]: p
+                  - generic [ref=e1209]: r
+                  - generic [ref=e1210]: e
+                  - generic [ref=e1211]: p
+                  - generic [ref=e1212]: a
+                  - generic [ref=e1213]: r
+                  - generic [ref=e1214]: e
+                - generic [ref=e1215]:
+                  - generic [ref=e1216]: w
+                  - generic [ref=e1217]: a
+                  - generic [ref=e1218]: r
+                  - generic [ref=e1219]: m
+                - generic [ref=e1220]:
+                  - generic [ref=e1221]: w
+                  - generic [ref=e1222]: a
+                  - generic [ref=e1223]: t
+                  - generic [ref=e1224]: e
+                  - generic [ref=e1225]: r
+                - generic [ref=e1226]:
+                  - generic [ref=e1227]: f
+                  - generic [ref=e1228]: o
+                  - generic [ref=e1229]: r
+                - generic [ref=e1230]:
+                  - generic [ref=e1231]: h
+                  - generic [ref=e1232]: e
+                  - generic [ref=e1233]: r
+                - generic [ref=e1234]:
+                  - generic [ref=e1235]: f
+                  - generic [ref=e1236]: e
+                  - generic [ref=e1237]: e
+                  - generic [ref=e1238]: t
+                  - generic [ref=e1239]: .
+            - paragraph [ref=e48]:
+              - generic [ref=e1240]:
+                - generic [ref=e1241]:
+                  - generic [ref=e1242]: W
+                  - generic [ref=e1243]: h
+                  - generic [ref=e1244]: a
+                  - generic [ref=e1245]: t
+                - generic [ref=e1246]:
+                  - generic [ref=e1247]: w
+                  - generic [ref=e1248]: i
+                  - generic [ref=e1249]: l
+                  - generic [ref=e1250]: l
+                - generic [ref=e1251]:
+                  - generic [ref=e1252]: s
+                  - generic [ref=e1253]: h
+                  - generic [ref=e1254]: e
+                - generic [ref=e1255]:
+                  - generic [ref=e1256]: d
+                  - generic [ref=e1257]: o
+                - generic [ref=e1258]:
+                  - generic [ref=e1259]: w
+                  - generic [ref=e1260]: h
+                  - generic [ref=e1261]: e
+                  - generic [ref=e1262]: "n"
+                - generic [ref=e1263]:
+                  - generic [ref=e1264]: s
+                  - generic [ref=e1265]: h
+                  - generic [ref=e1266]: e
+                - generic [ref=e1267]:
+                  - generic [ref=e1268]: f
+                  - generic [ref=e1269]: e
+                  - generic [ref=e1270]: e
+                  - generic [ref=e1271]: l
+                  - generic [ref=e1272]: s
+                - generic [ref=e1273]:
+                  - generic [ref=e1274]: w
+                  - generic [ref=e1275]: r
+                  - generic [ref=e1276]: o
+                  - generic [ref=e1277]: "n"
+                  - generic [ref=e1278]: g
+                  - generic [ref=e1279]: e
+                  - generic [ref=e1280]: d
+                  - generic [ref=e1281]: "?"
+                - generic [ref=e1282]:
+                  - generic [ref=e1283]: W
+                  - generic [ref=e1284]: h
+                  - generic [ref=e1285]: a
+                  - generic [ref=e1286]: t
+                - generic [ref=e1287]:
+                  - generic [ref=e1288]: i
+                  - generic [ref=e1289]: f
+                - generic [ref=e1290]:
+                  - generic [ref=e1291]: s
+                  - generic [ref=e1292]: h
+                  - generic [ref=e1293]: e
+                - generic [ref=e1294]:
+                  - generic [ref=e1295]: g
+                  - generic [ref=e1296]: e
+                  - generic [ref=e1297]: t
+                  - generic [ref=e1298]: s
+                - generic [ref=e1299]:
+                  - generic [ref=e1300]: s
+                  - generic [ref=e1301]: i
+                  - generic [ref=e1302]: c
+                  - generic [ref=e1303]: k
+                  - generic [ref=e1304]: "?"
+                - generic [ref=e1305]:
+                  - generic [ref=e1306]: W
+                  - generic [ref=e1307]: h
+                  - generic [ref=e1308]: a
+                  - generic [ref=e1309]: t
+                - generic [ref=e1310]:
+                  - generic [ref=e1311]: i
+                  - generic [ref=e1312]: f
+                - generic [ref=e1313]:
+                  - generic [ref=e1314]: s
+                  - generic [ref=e1315]: h
+                  - generic [ref=e1316]: e
+                - generic [ref=e1317]:
+                  - generic [ref=e1318]: w
+                  - generic [ref=e1319]: a
+                  - generic [ref=e1320]: "n"
+                  - generic [ref=e1321]: t
+                  - generic [ref=e1322]: s
+                - generic [ref=e1323]:
+                  - generic [ref=e1324]: s
+                  - generic [ref=e1325]: o
+                  - generic [ref=e1326]: m
+                  - generic [ref=e1327]: e
+                  - generic [ref=e1328]: t
+                  - generic [ref=e1329]: h
+                  - generic [ref=e1330]: i
+                  - generic [ref=e1331]: "n"
+                  - generic [ref=e1332]: g
+                - generic [ref=e1333]:
+                  - generic [ref=e1334]: d
+                  - generic [ref=e1335]: e
+                  - generic [ref=e1336]: l
+                  - generic [ref=e1337]: i
+                  - generic [ref=e1338]: c
+                  - generic [ref=e1339]: i
+                  - generic [ref=e1340]: o
+                  - generic [ref=e1341]: u
+                  - generic [ref=e1342]: s
+                  - generic [ref=e1343]: "?"
+            - paragraph [ref=e49]: Those two little creatures at home will probably only know how to eat and sleep. We cannot expect much help from them.
+            - paragraph [ref=e50]: I wish I could learn how to make a double of myself.
+            - paragraph [ref=e51]: Still, after planning our two-legged journey for so many years, the other leg is finally about to step forward.
+            - paragraph [ref=e52]: What I am most grateful to my little cat for is not simply that she supports my plan to go abroad. It is that, when I had no impressive results to show, she was still willing to believe in me and plan with me for the years, even the decades, ahead.
+            - paragraph [ref=e53]: I have always believed in myself.
+            - paragraph [ref=e54]: Although these past few years have not gone very well, I have never doubted that I could achieve something one day.
+            - paragraph [ref=e55]: I just never expected there to be another person in this world who believed in me as much as I did.
+            - paragraph [ref=e56]: We are an interesting pair. One of us dares to imagine, and the other dares to believe. Put us together, and we really do dare to act.
+            - paragraph [ref=e57]: Sometimes I truly feel that we were made for each other. While other people are still wondering whether something is worth doing, we may already have packed our bags.
+            - paragraph [ref=e58]: I have always thought that we would be an unusual couple.
+            - paragraph [ref=e59]: It is not that we must achieve some earth-shaking success. There are simply so many places we want to visit and so many things we want to do in this life. By chance, I met someone who is willing to make a fuss and try things with me.
+            - paragraph [ref=e60]: As for the days ahead, I am slowly beginning to look forward to them.
+            - paragraph [ref=e61]: In the past, my mind was full of strange and interesting ideas, but I rarely had a chance to put them into practice. Now I finally have the opportunity to explore the fields that interest me. Just thinking about it makes twenty-four hours feel far from enough.
+            - paragraph [ref=e62]: Hardship?
+            - paragraph [ref=e63]: I actually hope the days ahead will be full and meaningful. If every difficulty brings us a little closer to the life we want, then what is there to complain about?
+            - paragraph [ref=e64]: I want to use my own abilities to make our little home a better place.
+            - paragraph [ref=e65]: I want my little cat to have fewer worries and more freedom when she makes choices in the future. I want the strange ideas we once discussed in bed until midnight to become part of our ordinary life one day.
+            - paragraph [ref=e66]: Thinking about it makes my heart race again.
+            - paragraph [ref=e67]: After more than thirty years, I still have not seen what I look like when I give something my absolute best.
+            - paragraph [ref=e68]: So let the rest of my life be the deadline. Let us see how much space in this world my abilities can win for the person I love.
+          - generic:
+            - paragraph:
+              - generic:
+                - generic: 盼
+                - generic: 了
+                - generic: 这
+                - generic: 么
+                - generic: 多
+                - generic: 年
+                - generic: 的
+                - generic: 事
+                - generic: 儿
+                - generic: ，
+                - generic: 如
+                - generic: 今
+                - generic: 终
+                - generic: 于
+                - generic: 如
+                - generic: 愿
+                - generic: 以
+                - generic: 偿
+                - generic: 了
+                - generic: ，
+                - generic: 却
+                - generic: 又
+                - generic: 恨
+                - generic: 不
+                - generic: 得
+                - generic: 这
+                - generic: 一
+                - generic: 天
+                - generic: 能
+                - generic: 来
+                - generic: 得
+                - generic: 晚
+                - generic: 一
+                - generic: 些
+                - generic: 。
+            - paragraph:
+              - generic:
+                - generic: 人
+                - generic: 呐
+                - generic: ，
+                - generic: 还
+                - generic: 真
+                - generic: 是
+                - generic: 有
+                - generic: 趣
+                - generic: 。
+            - paragraph:
+              - generic:
+                - generic: 前
+                - generic: 些
+                - generic: 年
+                - generic: 恨
+                - generic: 不
+                - generic: 得
+                - generic: 日
+                - generic: 子
+                - generic: 能
+                - generic: 过
+                - generic: 得
+                - generic: 快
+                - generic: 一
+                - generic: 些
+                - generic: ，
+                - generic: 早
+                - generic: 日
+                - generic: 实
+                - generic: 现
+                - generic: 咱
+                - generic: 们
+                - generic: 的
+                - generic: 计
+                - generic: 划
+                - generic: 。
+                - generic: 如
+                - generic: 今
+                - generic: 临
+                - generic: 近
+                - generic: 分
+                - generic: 别
+                - generic: ，
+                - generic: 却
+                - generic: 又
+                - generic: 觉
+                - generic: 得
+                - generic: 每
+                - generic: 日
+                - generic: 的
+                - generic: 二
+                - generic: 十
+                - generic: 四
+                - generic: 个
+                - generic: 小
+                - generic: 时
+                - generic: 过
+                - generic: 得
+                - generic: 着
+                - generic: 实
+                - generic: 有
+                - generic: 些
+                - generic: 快
+                - generic: 了
+                - generic: 。
+            - paragraph:
+              - generic:
+                - generic: 最
+                - generic: 放
+                - generic: 心
+                - generic: 不
+                - generic: 下
+                - generic: 的
+                - generic: 自
+                - generic: 然
+                - generic: 是
+                - generic: 我
+                - generic: 家
+                - generic: 小
+                - generic: 猫
+                - generic: 猫
+                - generic: 。
+            - paragraph:
+              - generic:
+                - generic: 平
+                - generic: 日
+                - generic: 里
+                - generic: 工
+                - generic: 作
+                - generic: 就
+                - generic: 那
+                - generic: 么
+                - generic: 辛
+                - generic: 苦
+                - generic: ，
+                - generic: 往
+                - generic: 后
+                - generic: 回
+                - generic: 到
+                - generic: 家
+                - generic: ，
+                - generic: 连
+                - generic: 个
+                - generic: 可
+                - generic: 以
+                - generic: 使
+                - generic: 唤
+                - generic: 着
+                - generic: 削
+                - generic: 水
+                - generic: 果
+                - generic: 、
+                - generic: 打
+                - generic: 洗
+                - generic: 脚
+                - generic: 水
+                - generic: 的
+                - generic: 人
+                - generic: 都
+                - generic: 没
+                - generic: 有
+                - generic: 了
+                - generic: 。
+            - paragraph:
+              - generic:
+                - generic: 受
+                - generic: 了
+                - generic: 委
+                - generic: 屈
+                - generic: 怎
+                - generic: 么
+                - generic: 办
+                - generic: ？
+                - generic: 生
+                - generic: 病
+                - generic: 了
+                - generic: 怎
+                - generic: 么
+                - generic: 办
+                - generic: ？
+                - generic: 想
+                - generic: 吃
+                - generic: 好
+                - generic: 吃
+                - generic: 的
+                - generic: 了
+                - generic: 怎
+                - generic: 么
+                - generic: 办
+                - generic: ？
+            - paragraph:
+              - generic:
+                - generic: 家
+                - generic: 里
+                - generic: 那
+                - generic: 两
+                - generic: 个
+                - generic: 小
+                - generic: 崽
+                - generic: 子
+                - generic: 除
+                - generic: 了
+                - generic: 吃
+                - generic: 饭
+                - generic: 睡
+                - generic: 觉
+                - generic: ，
+                - generic: 怕
+                - generic: 是
+                - generic: 也
+                - generic: 指
+                - generic: 望
+                - generic: 不
+                - generic: 上
+                - generic: 了
+                - generic:
+                  - generic: …
+                  - generic: …
+            - paragraph:
+              - generic:
+                - generic: 唉
+                - generic: ，
+                - generic: 倘
+                - generic: 若
+                - generic: 能
+                - generic: 学
+                - generic: 会
+                - generic: 个
+                - generic: 分
+                - generic: 身
+                - generic: 术
+                - generic: 该
+                - generic: 多
+                - generic: 好
+                - generic: 。
+            - paragraph: 不过筹划了这么多年的「两条腿」计划，另一条腿总算也要迈出去了。
+            - paragraph: 这些年我最感激小猫猫的，倒不是她有多么支持我出国，而是在我尚且拿不出什么像样的成绩时，她依然愿意相信我，同我一起筹划着几年乃至十几年之后的事情。
+            - paragraph: 其实我一直都很相信自己。
+            - paragraph: 虽说这几年混得着实不咋地，却也从未怀疑过自己有朝一日能有所作为。
+            - paragraph: 只是没想到，这世间竟还有一个人和我一样相信我。
+            - paragraph: 我俩也是有趣，一个敢想，一个敢信，凑到一起还真就敢干！
+            - paragraph: 有时候真的觉得，我俩简直是天生一对。旁人还在琢磨一件事情究竟值不值得做的时候，我俩恐怕连行李都收拾好了。
+            - paragraph: 我始终觉得，我俩会是一对不平凡的夫妻。
+            - paragraph: 倒不是非要成就什么惊天动地的大事业，只是这辈子尚有那么多地方想去，那么多事情想做，而我又恰好遇到了一个愿意与我一同折腾的人。
+            - paragraph: 至于接下来的日子，倒也逐渐期待了起来。
+            - paragraph: 前些年脑子里整日装着些稀奇古怪的想法，却鲜有机会付诸实践。如今终于有机会接触那些自己感兴趣的领域，光是想想便觉得一天二十四个小时着实不够用。
+            - paragraph: 吃苦？
+            - paragraph: 我倒是巴不得接下来的日子能充实一些。若是每日所吃的苦都能让咱们离想要的生活近那么一点儿，何苦之有？
+            - paragraph: 我想凭自己的本事，让咱们的小家再好一些。
+            - paragraph: 想让我家小猫猫往后做选择的时候，可以少一些顾虑，多一些随心所欲。想让那些曾经躺在床上聊到半夜的奇思妙想，有朝一日真的成为咱们的寻常生活。
+            - paragraph: 嘿嘿，想着想着，竟又有些心潮澎湃了。
+            - paragraph: 三十余载，尚未见识过自己全力以赴的模样。
+            - paragraph: 既如此，且以余生为期，看看我这一身的本事，究竟能为我所爱之人挣来多大一片天地！
+      - list [ref=e71]:
+        - listitem [ref=e72]:
+          - link "Life Choices" [ref=e73]:
+            - /url: /tags/%E4%BA%BA%E7%94%9F%E9%80%89%E6%8B%A9/
+        - listitem [ref=e74]:
+          - link "Studying Abroad" [ref=e75]:
+            - /url: /tags/%E5%87%BA%E5%9B%BD%E7%95%99%E5%AD%A6/
+        - listitem [ref=e76]:
+          - link "Feelings" [ref=e77]:
+            - /url: /tags/%E6%83%85%E6%84%9F/
+        - listitem [ref=e78]:
+          - link "Essays" [ref=e79]:
+            - /url: /tags/%E9%9A%8F%E7%AC%94/
+      - link "A Perfectionist’s Mug " [ref=e81]:
+        - /url: /2023/12/16/thinks/a-perfectionist-s-mug/
+    - generic [ref=e82]:
+      - generic [ref=e84]:
+        - img "LaySay cat" [ref=e85]:
+          - generic [ref=e90]:
+            - img "Rain, the black cat" [ref=e91]
+            - img [aria-hidden]:
+              - generic:
+                - generic: z
+                - generic: z
+                - generic: z
+        - paragraph [ref=e93]: Rain belongs nowhere but with Rainbow.
+        - link "" [ref=e94]:
+          - /url: mailto:mail@laysay.com
+        - link "" [ref=e96]:
+          - /url: https://github.com/jiahecairen/
+      - group [ref=e98]:
+        - generic " Recent " [ref=e99] [cursor=pointer]:
+          - generic [ref=e100]: 
+          - generic [ref=e101]: Recent
+          - text: 
+    - generic [ref=e102]:
+      - text: Copyright © 2023
+      - link "Lay🌓Say" [ref=e103]:
+        - /url: /.
+        - text: Lay
+      - button "Back to top" [ref=e104] [cursor=pointer]: 🌕
+      - link "Lay🌓Say" [ref=e105]:
+        - /url: /.
+        - text: Say.
+      - link "Theme" [ref=e106]:
+        - /url: https://github.com/tufu9441/maupassant-hexo
+      - text: by
+      - link "Cho." [ref=e107]:
+        - /url: https://github.com/pagecho

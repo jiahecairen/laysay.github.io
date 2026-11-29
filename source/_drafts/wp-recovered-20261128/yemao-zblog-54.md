@@ -3,8 +3,13 @@ title: "叔叔教你做坏事~教你偷电！"
 title_zh: "叔叔教你做坏事~教你偷电！"
 date: "2014-07-20 23:41:04"
 permalink: "wp-recovered/yemao/54/"
-categories: ["百科"]
-tags: ["wp恢复","怎么偷电","如何偷电","怎么偷电才不被发现","如何改电表","怎么改电表才能不被发现"]
+categories: [ "百科" ]
+tags:
+  - 怎么偷电
+  - 如何偷电
+  - 怎么偷电才不被发现
+  - 如何改电表
+  - 怎么改电表才能不被发现
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +20,9 @@ recovery_source_url: "http://sqc.im/post/54.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

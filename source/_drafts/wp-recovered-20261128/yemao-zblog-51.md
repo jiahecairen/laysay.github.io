@@ -3,8 +3,12 @@ title: "逼死强迫症：大脑里的神秘声音，到底是什么？"
 title_zh: "逼死强迫症：大脑里的神秘声音，到底是什么？"
 date: "2014-07-18 14:54:34"
 permalink: "wp-recovered/yemao/51/"
-categories: ["百科"]
-tags: ["wp恢复","听到幻觉","幻听","头脑里面的声音","总是听到奇怪的声音"]
+categories: [ "百科" ]
+tags:
+  - 听到幻觉
+  - 幻听
+  - 头脑里面的声音
+  - 总是听到奇怪的声音
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,9 @@ recovery_source_url: "http://sqc.im/post/51.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

@@ -3,8 +3,11 @@ title: "好莱坞大片——《刺杀金正恩》，朝鲜反应强烈"
 title_zh: "好莱坞大片——《刺杀金正恩》，朝鲜反应强烈"
 date: "2014-06-27 06:57:34"
 permalink: "wp-recovered/yemao/19/"
-categories: ["文艺"]
-tags: ["wp恢复","刺杀金正恩","好莱坞电影","搞笑"]
+categories: [ "文艺" ]
+tags:
+  - 刺杀金正恩
+  - 好莱坞电影
+  - 搞笑
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +18,9 @@ recovery_source_url: "http://sqc.im/post/19.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

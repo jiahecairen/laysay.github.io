@@ -3,8 +3,9 @@ title: "让人又爱又恨的快递公司和他的快递员"
 title_zh: "让人又爱又恨的快递公司和他的快递员"
 date: "2014-06-29 13:34:53"
 permalink: "wp-recovered/yemao/26/"
-categories: ["偏见"]
-tags: ["wp恢复","快递"]
+categories: [ "偏见" ]
+tags:
+  - 快递
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +16,8 @@ recovery_source_url: "http://sqc.im/post/26.html"
 recovery_source_status: "0"
 recovery_authorship_status: "review"
 recovery_authorship_confidence: "low"
-recovery_authorship_reason: "No conclusive repost evidence; kept published for manual review rather than hidden automatically."
+recovery_authorship_reason: "No conclusive repost evidence; kept published for
+  manual review rather than hidden automatically."
 recovery_authorship_reviewed_at: "2026-11-28"
 ---
 

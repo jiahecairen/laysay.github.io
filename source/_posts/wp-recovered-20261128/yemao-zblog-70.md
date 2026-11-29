@@ -3,8 +3,12 @@ title: "电话询问转让店铺需要注意的事项"
 title_zh: "电话询问转让店铺需要注意的事项"
 date: "2014-08-22 23:36:30"
 permalink: "wp-recovered/yemao/70/"
-categories: ["创业"]
-tags: ["wp恢复","电话选址","选址注意事项","开店注意事项","转让注意事项"]
+categories: [ "创业" ]
+tags:
+  - 电话选址
+  - 选址注意事项
+  - 开店注意事项
+  - 转让注意事项
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,8 @@ recovery_source_url: "http://sqc.im/post/70.html"
 recovery_source_status: "0"
 recovery_authorship_status: "original_or_personal"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "Personal voice or experience, shop/site operations writing, or a user-confirmed micro-expression article."
+recovery_authorship_reason: "Personal voice or experience, shop/site operations
+  writing, or a user-confirmed micro-expression article."
 recovery_authorship_reviewed_at: "2026-11-28"
 ---
 

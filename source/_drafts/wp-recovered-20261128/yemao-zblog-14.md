@@ -3,8 +3,10 @@ title: "给你25000美元，你会辞掉现在的工作么？"
 title_zh: "给你25000美元，你会辞掉现在的工作么？"
 date: "2014-06-26 16:30:08"
 permalink: "wp-recovered/yemao/14/"
-categories: ["百科"]
-tags: ["wp恢复","跳槽","工作"]
+categories: [ "百科" ]
+tags:
+  - 跳槽
+  - 工作
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +17,9 @@ recovery_source_url: "http://sqc.im/post/14.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

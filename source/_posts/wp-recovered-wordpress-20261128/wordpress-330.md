@@ -3,8 +3,12 @@ title: "偶尔被转让的骗骗也不错"
 title_zh: "偶尔被转让的骗骗也不错"
 date: "2014-12-30 04:50:26"
 permalink: "wp-recovered/wordpress/330/"
-categories: ["创业"]
-tags: ["wp恢复", "WordPress恢复", "创业经验", "开店创业", "选址技术", "选址经验"]
+categories: [ "创业" ]
+tags:
+  - 创业经验
+  - 开店创业
+  - 选址技术
+  - 选址经验
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-wordpress-20261128"

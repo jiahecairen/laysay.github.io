@@ -3,8 +3,12 @@ title: "科技不光局限于Google——1万美元让你的奥迪自动驾驶"
 title_zh: "科技不光局限于Google——1万美元让你的奥迪自动驾驶"
 date: "2014-06-26 16:18:24"
 permalink: "wp-recovered/yemao/13/"
-categories: ["百科"]
-tags: ["wp恢复","科技","汽车","奥迪","youtube"]
+categories: [ "百科" ]
+tags:
+  - 科技
+  - 汽车
+  - 奥迪
+  - youtube
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,9 @@ recovery_source_url: "http://sqc.im/post/13.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

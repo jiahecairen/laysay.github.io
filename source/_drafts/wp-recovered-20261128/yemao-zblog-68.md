@@ -3,8 +3,11 @@ title: "看看人类对科技都做了什么贡献？PC的进化缩影"
 title_zh: "看看人类对科技都做了什么贡献？PC的进化缩影"
 date: "2014-07-31 14:46:04"
 permalink: "wp-recovered/yemao/68/"
-categories: ["百科"]
-tags: ["wp恢复","PC进化","硬盘进化","科技进化"]
+categories: [ "百科" ]
+tags:
+  - PC进化
+  - 硬盘进化
+  - 科技进化
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +18,9 @@ recovery_source_url: "http://sqc.im/post/68.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The article is an externally authored news, science, tutorial, or translated feature retained with imported publication formatting."
+recovery_authorship_reason: "The article is an externally authored news,
+  science, tutorial, or translated feature retained with imported publication
+  formatting."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

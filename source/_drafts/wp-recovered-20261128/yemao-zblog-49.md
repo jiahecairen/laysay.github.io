@@ -3,8 +3,11 @@ title: "让人忧虑——不爱读书的中国人"
 title_zh: "让人忧虑——不爱读书的中国人"
 date: "2014-07-17 16:01:41"
 permalink: "wp-recovered/yemao/49/"
-categories: ["偏见"]
-tags: ["wp恢复","不爱阅读的中国人","阅读","读书"]
+categories: [ "偏见" ]
+tags:
+  - 不爱阅读的中国人
+  - 阅读
+  - 读书
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +18,8 @@ recovery_source_url: "http://sqc.im/post/49.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "Distinctive text matched an independently published page; the recovered article is an external copy or adaptation."
+recovery_authorship_reason: "Distinctive text matched an independently published
+  page; the recovered article is an external copy or adaptation."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---

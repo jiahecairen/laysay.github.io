@@ -3,8 +3,12 @@ title: "在自己身上爆出“艳照门”咋整？"
 title_zh: "在自己身上爆出“艳照门”咋整？"
 date: "2014-10-26 02:56:49"
 permalink: "wp-recovered/yemao/110/"
-categories: ["杂烩"]
-tags: ["wp恢复","艳照门","裸照","私密艳照","色情网站"]
+categories: [ "杂烩" ]
+tags:
+  - 艳照门
+  - 裸照
+  - 私密艳照
+  - 色情网站
 primary_language: "zh-CN"
 comments: false
 wp_recovery_batch: "yemao-20261128"
@@ -15,7 +19,8 @@ recovery_source_url: "http://sqc.im/post/110.html"
 recovery_source_status: "0"
 recovery_authorship_status: "repost"
 recovery_authorship_confidence: "high"
-recovery_authorship_reason: "The recovered body directly names an external source, publication, author, translator, or states that it was reposted."
+recovery_authorship_reason: "The recovered body directly names an external
+  source, publication, author, translator, or states that it was reposted."
 recovery_authorship_reviewed_at: "2026-11-28"
 published: false
 ---
