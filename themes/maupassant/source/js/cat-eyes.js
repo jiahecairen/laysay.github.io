@@ -436,11 +436,13 @@
   const mottos = [...document.querySelectorAll('.info-motto')];
   const mottoRuns = new Map();
 
-  // Wrap every character of the language on show in its own span, keeping the language spans.
+  // The innermost pieces of text (each line, in each language), in reading order.
+  const textParts = motto => [...motto.querySelectorAll('*')].filter(part => !part.children.length && part.textContent);
+
+  // Wrap every character of the language on show in its own span, keeping the spans around them.
   function splitMotto(motto) {
     const chars = [];
-    const parts = motto.children.length ? [...motto.children] : [motto];
-    for (const part of parts.filter(part => part.getClientRects().length)) {
+    for (const part of textParts(motto).filter(part => part.getClientRects().length)) {
       const letters = Array.from(part.textContent);
       part.textContent = '';
       for (const letter of letters) {
@@ -455,8 +457,8 @@
   }
 
   function joinMotto(motto) {
-    for (const part of motto.children.length ? [...motto.children] : [motto]) {
-      if (part.querySelector('.motto-char')) part.textContent = part.textContent;
+    for (const part of motto.querySelectorAll('*')) {
+      if (part.firstElementChild?.classList.contains('motto-char')) part.textContent = part.textContent;
     }
   }
 

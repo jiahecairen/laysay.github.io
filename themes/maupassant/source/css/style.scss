@@ -413,6 +413,21 @@ div {
                 pointer-events: none;
             }
 
+            .motto-name,
+            .motto-words {
+                display: block;
+            }
+
+            .motto-name {
+                font-weight: 600;
+                font-size: 1.08em;
+                letter-spacing: .03em;
+            }
+
+            .motto-words {
+                margin-top: 2px;
+            }
+
             .motto-char {
                 display: inline-block;
                 white-space: pre;
@@ -3454,5 +3469,50 @@ html[data-moon-theme] body .page-navigator > a:focus-visible {
     #sidebar .widget .author-info .info-avatar .cat-face {
         transition: box-shadow .2s ease;
         transform: none !important;
+    }
+}
+
+// Moonlight on the title: the letters either side of the moon pick up a warm sheen on the side
+// facing it, and a faint glow. How bright depends on the moon's phase (moon.js sets
+// --moonlight, 0..1). The sheen is a copy of the letter filled with a gradient that only
+// shows on the moon's side.
+#header .site-name .site-title-link .moonlit-letter {
+    position: relative;
+    color: inherit;
+    --glow: calc(var(--moonlight, .6) * .6);
+    text-shadow: var(--glow-x, 2px) 0 7px rgba(255, 214, 110, var(--glow));
+    transition: text-shadow .5s ease;
+
+    &::after {
+        content: attr(data-letter);
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: transparent;
+        text-shadow: none;
+        -webkit-background-clip: text;
+        background-clip: text;
+        background-image: linear-gradient(var(--sheen-to, 90deg), transparent 15%, rgba(255, 214, 110, .6) 52%, rgba(255, 240, 190, 1) 100%);
+        opacity: var(--moonlight, .6);
+        pointer-events: none;
+        transition: opacity .5s ease;
+        animation: moonlit-breathe 5s ease-in-out infinite;
+    }
+
+    &.lit-from-left {
+        --sheen-to: 270deg;
+        --glow-x: -2px;
+    }
+}
+
+// The sheen swells and fades a little, like light on a moving surface.
+@keyframes moonlit-breathe {
+    0%, 100% { opacity: calc(var(--moonlight, .6) * .75); }
+    50% { opacity: var(--moonlight, .6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #header .site-name .site-title-link .moonlit-letter::after {
+        animation: none;
     }
 }

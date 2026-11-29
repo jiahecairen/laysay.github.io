@@ -17,8 +17,15 @@
   let longPressed = false;
   let heldKey = null;
 
+  // How much light each phase gives, for the sheen on the title letters beside the moon.
+  const moonlight = {
+    'waxing-gibbous': 0.8, full: 1, 'waning-gibbous': 0.8, 'last-quarter': 0.55,
+    'waning-crescent': 0.3, new: 0.08, 'waxing-crescent': 0.3, 'first-quarter': 0.55
+  };
+
   function renderPhase() {
     const palette = palettes[ids[phaseIndex]];
+    root.style.setProperty('--moonlight', String(moonlight[ids[phaseIndex]] ?? 0.6));
     for (const moon of moons) moon.textContent = palette.emoji;
     document.title = document.title.replace(/(Lay)[🌑🌒🌓🌔🌕🌖🌗🌘](Say)/u, '$1' + palette.emoji + '$2');
     if (moonToggle) {

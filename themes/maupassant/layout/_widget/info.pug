@@ -112,8 +112,13 @@ mixin catArt(c, first)
     //- Each cat has its own line; the one for the cat on show is visible. On a swap the old
     //- line drifts away letter by letter while the new one gathers in its place.
     .info-mottos
-      p.info-motto(data-cat='black')!= bilingual_text(theme.info.discription || 'Where rain wanders.', theme.info.discription_zh || '雨之所往。')
-      p.info-motto(data-cat='white', hidden)!= bilingual_text(theme.info.discription_white || 'Where colors bloom.', theme.info.discription_white_zh || '虹之所绽。')
+      //- Two lines each: the cat's name, then its motto.
+      p.info-motto(data-cat='black')
+        span.motto-name!= bilingual_text(theme.info.name || 'Rain', theme.info.name_zh || theme.info.name || 'Rain')
+        span.motto-words!= bilingual_text(theme.info.discription || 'Where rain wanders.', theme.info.discription_zh || '雨之所往。')
+      p.info-motto(data-cat='white', hidden)
+        span.motto-name!= bilingual_text(theme.info.name_white || 'Rainbow', theme.info.name_white_zh || theme.info.name_white || 'Rainbow')
+        span.motto-words!= bilingual_text(theme.info.discription_white || 'Where colors bloom.', theme.info.discription_white_zh || '虹之所绽。')
     - for (var i in theme.info.outlinkitem)
       a.info-icon(href=theme.info.outlinkitem[i].outlink, title=theme.info.outlinkitem[i].message, target='_blank', style='margin-inline:5px')
         i.fa(class='fa-' + theme.info.outlinkitem[i].name + '-square', style='margin-inline:5px')
