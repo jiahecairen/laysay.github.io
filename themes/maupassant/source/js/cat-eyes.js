@@ -2,7 +2,8 @@
 // the tail swishes on its own, it blinks now and then, circling the pointer around it
 // fast makes it dizzy, stroking it makes it purr, leaving it alone sends it to sleep,
 // its pupils react when the page gets brighter or darker, and it hangs on tight when the
-// footer moon sends the page whooshing back to the top. It also crouches when the pointer
+// footer moon sends the page whooshing back to the top. A click sends it over to steal a
+// kiss from the other cat. It also crouches when the pointer
 // wiggles slowly nearby, watches the caret while you type a search, nods when you finish
 // reading an article, and puffs up its tail when the page scrolls very fast.
 // On wide screens the title moon is its light: the long shadow falls away from the moon.
@@ -31,6 +32,13 @@
   // briefly visible, so the swap always says which one it means.
   function bindCat(chosen) {
     const variant = chosen || headEl.querySelector(`.cat-variant[data-cat="${headEl.dataset.cat}"]`) || headEl.querySelector('.cat-variant');
+    cat = readParts(variant);
+    avatar.style.setProperty('--cat-ring', variant.querySelector('.cat-eyes').dataset.ring);
+    buildSilhouette(cat);
+  }
+
+  // Every live part of one of the two cats.
+  function readParts(variant) {
     const svg = variant.querySelector('.cat-eyes');
     const data = svg.dataset;
     const [gazeX, gazeY] = numbers(data.gaze);
@@ -40,7 +48,7 @@
     const [zzzX, zzzY] = numbers(data.zzz);
     const [heartX, heartY] = numbers(data.hearts);
     const shadowCanvas = variant.querySelector('.cat-shadow');
-    cat = {
+    return {
       name: variant.dataset.cat,
       variant,
       img: variant.querySelector('img'),
@@ -95,8 +103,6 @@
       silhouette: null,
       centroid: { x: CANVAS / 2, y: CANVAS / 2 }
     };
-    avatar.style.setProperty('--cat-ring', data.ring);
-    buildSilhouette(cat);
   }
 
   // ---- Light and shadow: the title moon is the lamp, so the long shadow falls away from it.
@@ -225,6 +231,7 @@
   let happy = 0; // 0..1, eyes half-closed in contentment
   // Long press: hold the avatar to fill the ring and swap cats.
   const HOLD_MS = 1100;
+  const TAP_MS = 260; // let go sooner than this and it is a click
   let hold = null;
   let ringShown = 0;
   // Light reflex: steady pupil size follows page brightness; a sudden change overshoots.
@@ -392,6 +399,7 @@
 
   // End any sleep or wake-up at once, for things that have their own reaction.
   function wakeNow(now) {
+    endKiss();
     wake = null;
     stir = 0;
     stirTwitched = false;
@@ -399,11 +407,24 @@
     lastActive = now;
   }
 
+  // The black cat faces left and the white one right. Close in front means within about an
+  // avatar's width of its face, on the side it is facing, at head height.
+  function closeInFront(point) {
+    if (!point) return false;
+    const { box } = avatarBox();
+    const ahead = (point.x - (box.left + box.width / 2)) * (cat.name === 'black' ? -1 : 1);
+    const height = point.y - (box.top + box.height * 0.6);
+    return ahead > -box.width * 0.1 && ahead < box.width * 1.1 && Math.abs(height) < box.width * 0.55;
+  }
+
   // How the wake-up looks at this moment, or null when it is over.
   function wakeFrame(now) {
     if (!wake) return null;
     const t = now - wake.start;
-    if (t >= WAKE.end) {
+    // It only flinches if something is close, right in front of its face; otherwise it just
+    // finishes opening its eyes.
+    const calm = wake.flinch === false;
+    if (t >= (calm ? WAKE.startle + 700 : WAKE.end)) {
       wake = null;
       lastActive = now;
       blinkAt = now + 1800;
@@ -418,16 +439,20 @@
     if (t > WAKE.blinks[1][1]) lid = 0.42 - 0.2 * smooth((t - WAKE.blinks[1][1]) / (WAKE.startle - WAKE.blinks[1][1]));
     let recoil = 0;
     let wide = 0;
-    if (t >= WAKE.startle) {
-      if (!wake.startled) {
-        wake.startled = true;
-        // It jerks back, away from whatever is there.
-        const { box } = avatarBox();
-        wake.away = pointer && pointer.x > box.left + box.width / 2 ? -1 : 1;
+    if (t >= WAKE.startle && wake.flinch === undefined) {
+      wake.flinch = closeInFront(pointer);
+      // It jerks back, away from what is in front of it.
+      wake.away = cat.name === 'black' ? 1 : -1;
+      if (wake.flinch) {
         startled = 1;
         puff = Math.max(puff, 0.55);
         flick.velocity += 150;
       }
+    }
+    if (t >= WAKE.startle && wake.flinch === false) {
+      lid = 0.22 * (1 - smooth((t - WAKE.startle) / 500));
+    }
+    if (t >= WAKE.startle && wake.flinch) {
       const since = t - WAKE.startle;
       lid = 0;
       // A fast jump back with a little overshoot, a frozen moment, then easing home.
@@ -667,6 +692,201 @@
     setTimeout(() => burst.remove(), 1000);
   }
 
+  // ---- A stolen kiss: click the avatar and the cat on show creeps over to the other cat's
+  // screen and kisses it. The colour sweeping across behind them shows the way travelled
+  // (the white cat's blue lies to the left, the black cat's orange to the right).
+  // Positions are fractions of the cat layer; the kiss point is where the muzzles meet.
+  const KISS = { creep: 500, arrive: 2000, lean: 2450, touch: 2750, part: 3900, leave: 4300, end: 5600 };
+  const KISS_SIZE = 0.72;
+  const KISS_POINT = { x: 0.5, y: 0.6 };
+  const KISS_TILT = 14; // degrees: tipping the head back brings the muzzle forward
+  // For each cat: the point the head turns about, and where its muzzle is once tipped.
+  const FACE = {
+    black: { pivot: { x: 0.433, y: 0.667 }, muzzle: { x: 0.181, y: 0.702 }, faces: -1 },
+    white: { pivot: { x: 0.567, y: 0.667 }, muzzle: { x: 0.813, y: 0.702 }, faces: 1 }
+  };
+  let kiss = null;
+
+  const smoothStep = x => { const c = clamp(x, 0, 1); return c * c * (3 - 2 * c); };
+  const phase = (t, from, to) => smoothStep((t - from) / (to - from));
+  const blend = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, size: a.size + (b.size - a.size) * k, tilt: a.tilt + (b.tilt - a.tilt) * k });
+
+  // Where a cat stands to be touching muzzles (a hair of overlap so they truly meet).
+  function kissPose(name) {
+    const face = FACE[name];
+    return {
+      x: KISS_POINT.x - KISS_SIZE * face.muzzle.x - face.faces * 0.011,
+      y: KISS_POINT.y - KISS_SIZE * face.muzzle.y,
+      size: KISS_SIZE,
+      tilt: -face.faces * KISS_TILT
+    };
+  }
+
+  function placeCat(target, pose) {
+    const { pivot } = FACE[target.name];
+    target.variant.style.transformOrigin = '0 0';
+    target.variant.style.transform = `translate(${(pose.x * 100).toFixed(2)}%, ${(pose.y * 100).toFixed(2)}%) scale(${pose.size.toFixed(3)}) `
+      + `translate(${pivot.x * 100}%, ${pivot.y * 100}%) rotate(${pose.tilt.toFixed(2)}deg) translate(${-pivot.x * 100}%, ${-pivot.y * 100}%)`;
+  }
+
+  function setEyes(target, lid, closedLine, lookX, wide) {
+    for (const eye of target.lids) {
+      const topEdge = eye.start + eye.height * 0.6 * lid;
+      const bottomEdge = eye.end - eye.height * 0.4 * lid;
+      eye.top.setAttribute('d', lidPath(eye, topEdge, eye.arch, eye.start - LID_SPARE));
+      eye.bottom.setAttribute('d', lidPath(eye, bottomEdge, eye.arch * lid, eye.end + LID_SPARE));
+    }
+    for (const line of target.shut) line.style.opacity = closedLine.toFixed(3);
+    for (const pupil of target.pupils) {
+      const x = pupil.cx + lookX * pupil.maxX;
+      pupil.node.style.opacity = '1';
+      pupil.node.setAttribute('transform', `translate(${x.toFixed(2)} ${pupil.cy}) scale(${wide.toFixed(3)}) translate(${-pupil.cx} ${-pupil.cy})`);
+    }
+  }
+
+  const kissParts = target => ({
+    body: target.svg.querySelector('.cat-kiss-body'),
+    blush: target.svg.querySelector('.cat-blush'),
+    shadows: [target.variant.querySelector('.cat-shadow'), target.svg.querySelector('.cat-tail-shadow')]
+  });
+
+  function startKiss() {
+    if (kiss || wake || panning || hold || sleep > 0.2 || dizzy > 0 || rushing || searchOpenedAt >= 0) return;
+    if (reduceMotion.matches) return;
+    const hostVariant = headEl.querySelector(`.cat-variant:not([data-cat="${cat.name}"])`);
+    const host = readParts(hostVariant);
+    const way = FACE[cat.name].faces; // which way the visitor travels
+    const sky = document.createElement('span');
+    sky.className = 'cat-kiss-sky';
+    sky.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+    headEl.insertBefore(sky, rig);
+    hostVariant.hidden = false;
+    hostVariant.style.zIndex = '1';
+    cat.variant.style.zIndex = '2';
+    rig.style.transform = '';
+    const parts = [kissParts(cat), kissParts(host)];
+    parts.forEach(part => part.body.setAttribute('opacity', '1'));
+    // The visited cat has no drawn shadow yet; both go without while they are together.
+    parts[1].shadows.forEach(node => { node.style.opacity = '0'; });
+    kiss = { start: performance.now(), visitor: cat, host, way, sky, parts, hearts: 0 };
+    pet = 0;
+    stalk = 0;
+    stalkTime = 0;
+    start();
+  }
+
+  function endKiss() {
+    if (!kiss) return;
+    const { visitor, host, sky, parts } = kiss;
+    kiss = null;
+    sky.remove();
+    for (const target of [visitor, host]) {
+      target.variant.style.transform = '';
+      target.variant.style.transformOrigin = '';
+      target.variant.style.zIndex = '';
+    }
+    setEyes(host, 0, 0, 0, 1);
+    host.variant.hidden = true;
+    parts.forEach(part => {
+      part.body.setAttribute('opacity', '0');
+      part.blush.setAttribute('opacity', '0');
+      part.shadows.forEach(node => { node.style.opacity = ''; });
+    });
+    drawnAngle = null;
+    blinkAt = performance.now() + 1200;
+    lastActive = performance.now();
+  }
+
+  // Little hearts floating up from where they kissed.
+  function throwHearts(count) {
+    const box = headEl.getBoundingClientRect();
+    const layer = document.createElement('div');
+    layer.className = 'cat-burst';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.left = `${box.left + box.width * (-0.04 + KISS_POINT.x * 1.08)}px`;
+    layer.style.top = `${box.top + box.height * (-0.04 + (KISS_POINT.y - 0.06) * 1.08)}px`;
+    document.body.append(layer);
+    for (let i = 0; i < count; i++) {
+      const heart = document.createElement('i');
+      heart.textContent = '\u2665';
+      const size = i === 0 ? 30 : 12 + Math.random() * 9;
+      heart.style.cssText = `font-style:normal;line-height:1;font-size:${size}px;color:${i % 3 === 2 ? '#ff8fab' : '#ff4d73'};text-shadow:0 0 3px #fff`;
+      layer.append(heart);
+      const drift = i === 0 ? 0 : (i % 2 ? 1 : -1) * (10 + Math.random() * 34);
+      const rise = i === 0 ? 62 : 38 + Math.random() * 46;
+      const at = (x, y, scale) => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) scale(${scale})`;
+      heart.animate([
+        { transform: at(0, 0, 0.2), opacity: 0 },
+        { transform: at(drift * 0.35, -rise * 0.35, 1.15), opacity: 1, offset: 0.22 },
+        { transform: at(drift * 0.85, -rise * 0.75, 1), opacity: 0.95, offset: 0.7 },
+        { transform: at(drift, -rise, 0.85), opacity: 0 }
+      ], { duration: 1200 + Math.random() * 400, delay: i * 90, easing: 'ease-out', fill: 'both' });
+    }
+    setTimeout(() => layer.remove(), 2600);
+  }
+
+  function runKiss(now, dt) {
+    const t = now - kiss.start;
+    if (t >= KISS.end) {
+      endKiss();
+      return;
+    }
+    const { visitor, host, way, sky, parts } = kiss;
+    lastActive = now;
+    // Out on the way there (0 -> 1), and back again afterwards.
+    const out = phase(t, KISS.creep, KISS.arrive) * (1 - phase(t, KISS.leave, KISS.end));
+    const lean = phase(t, KISS.lean, KISS.touch) * (1 - phase(t, KISS.part, KISS.leave));
+
+    // The seam between the two colours crosses the circle as the visitor travels.
+    const seam = way < 0 ? -20 + out * 140 : 120 - out * 140;
+    sky.style.background = `linear-gradient(90deg, #04b6f9 ${(seam - 16).toFixed(1)}%, #fdac01 ${(seam + 16).toFixed(1)}%)`;
+
+    const home = { x: 0, y: 0, size: 1, tilt: 0 };
+    const meet = kissPose(visitor.name);
+    const near = { x: meet.x - way * 0.11, y: meet.y, size: meet.size, tilt: -way * 2 };
+    const pose = blend(blend(home, near, out), meet, lean);
+    // Three tiptoe hops on the way, a duck of the head before setting off.
+    const travelling = t > KISS.creep && t < KISS.arrive ? (t - KISS.creep) / (KISS.arrive - KISS.creep) : 0;
+    pose.y -= Math.abs(Math.sin(travelling * Math.PI * 3)) * 0.035;
+    pose.y += Math.sin(phase(t, 0, KISS.creep) * Math.PI) * 0.025;
+    // A soft squeeze as they touch.
+    const kissing = t > KISS.touch && t < KISS.part;
+    const press = kissing ? Math.max(0, Math.sin(((t - KISS.touch) / (KISS.part - KISS.touch)) * Math.PI * 2)) : 0;
+    pose.x += way * press * 0.012;
+    placeCat(visitor, pose);
+
+    // The other cat slides into view from its own side and tips its face to meet the kiss.
+    const spot = kissPose(host.name);
+    const away = { x: spot.x + way * 0.82, y: spot.y, size: spot.size, tilt: 0 };
+    const waiting = { x: spot.x, y: spot.y, size: spot.size, tilt: 0 };
+    const hostPose = blend(blend(away, waiting, out), spot, lean);
+    hostPose.x -= way * press * 0.006;
+    placeCat(host, hostPose);
+
+    // Both close their eyes for the kiss and open them again after pulling apart.
+    const closed = phase(t, KISS.lean + 80, KISS.touch) * (1 - phase(t, KISS.part + 120, KISS.part + 420));
+    const line = clamp((closed - 0.75) * 4, 0, 1);
+    const glance = t < KISS.arrive ? way : 0;
+    setEyes(visitor, closed, line, glance || way * 0.6, 1.04);
+    // Unaware at first, looking elsewhere; wide-eyed for a moment as the visitor leans in.
+    const surprised = t > KISS.arrive && t < KISS.lean + 80 ? 1.2 : 1;
+    const hostBlink = t > 1500 && t < 1700 ? Math.sin(((t - 1500) / 200) * Math.PI) : 0;
+    setEyes(host, Math.max(closed, hostBlink), line, t < KISS.arrive ? way * 0.8 : -way * 0.7, surprised);
+
+    const rosy = phase(t, KISS.touch, KISS.touch + 300) * (1 - phase(t, KISS.leave + 500, KISS.end - 200));
+    parts.forEach(part => part.blush.setAttribute('opacity', (rosy * 0.8).toFixed(3)));
+    parts[0].shadows.forEach(node => { node.style.opacity = (1 - clamp(out * 4, 0, 1)).toFixed(3); });
+
+    if (kiss.hearts === 0 && t >= KISS.touch) {
+      kiss.hearts = 1;
+      throwHearts(6);
+    } else if (kiss.hearts === 1 && t >= KISS.touch + 600) {
+      kiss.hearts = 2;
+      throwHearts(4);
+    }
+    drawTail(now, dt, false);
+  }
+
   // Swap to the other cat like a camera panning across: the current cat slides out of the
   // circle, the other slides in, and the background colour fades between them.
   let panning = false;
@@ -711,6 +931,11 @@
     frame = 0;
     const dt = Math.min(now - last, 64) / 16.7;
     last = now;
+    if (kiss) {
+      runKiss(now, dt);
+      if (visible && !document.hidden) frame = requestAnimationFrame(step);
+      return;
+    }
     const still = reduceMotion.matches;
     const wantDizzy = !still && now < dizzyUntil ? 1 : 0;
     dizzy = ease(dizzy, wantDizzy, 0.08 * dt);
@@ -718,7 +943,7 @@
 
     // Long press: the ring fills while held, then the cats swap.
     if (hold) {
-      const progress = clamp((now - hold.start) / HOLD_MS, 0, 1);
+      const progress = clamp((now - hold.start - TAP_MS) / (HOLD_MS - TAP_MS), 0, 1);
       ringShown = progress;
       lastActive = now;
       if (progress >= 1) {
@@ -945,6 +1170,7 @@
   // Back and Forward can bring a page back as it was left; follow the latest choice.
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
+    endKiss();
     let choice;
     try {
       choice = localStorage.getItem('laysay-cat') || 'black';
@@ -1020,13 +1246,17 @@
     start();
   }
   avatar.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || kiss) return;
     hold = { start: performance.now(), x: event.clientX, y: event.clientY };
     avatar.dataset.holdCat = cat.name; // decides which way the ring fills
     avatar.classList.add('is-holding');
     start();
   });
-  window.addEventListener('pointerup', cancelHold);
+  window.addEventListener('pointerup', event => {
+    const clicked = hold && performance.now() - hold.start < TAP_MS && avatar.contains(event.target);
+    cancelHold();
+    if (clicked) startKiss();
+  });
   window.addEventListener('pointercancel', cancelHold);
   window.addEventListener('blur', cancelHold);
   avatar.addEventListener('contextmenu', event => event.preventDefault());

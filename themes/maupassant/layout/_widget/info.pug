@@ -8,6 +8,8 @@
     {
       name: 'black', img: 'img/avatar-cat-black.png', label: 'Rain, the black cat',
       bg: '#fdac01', ring: '#04b6f9', shadow: 0.28,
+      // Only seen while visiting for a kiss: body and tail carried on below the artwork.
+      extend: { body: 'M43 188 L109 188 L124 340 L28 340 Z', tail: 'M157 196 C152 232 128 252 88 256' }, blush: '70 154',
       gaze: '62 120', stars: '82 62 34 9', zzz: '118 74', hearts: '8 78',
       tail: { d: 'M157 198 C178 176 174 130 148.5 118', base: '157 198', pose: '178 176 174 130 148.5 118', width: 11.5, color: '#000' },
       iris: '#fdfc05', pupil: '#000', glint: '#fdfdfd', lid: '#000', shut: '#fdfc05',
@@ -19,6 +21,7 @@
     {
       name: 'white', img: 'img/avatar-cat-white.png', label: 'Rainbow, the white cat',
       bg: '#04b6f9', ring: '#fdac01', shadow: 0.15,
+      extend: { body: 'M77 188 L144 188 L159 340 L62 340 Z', tail: 'M42 197 C48 232 72 252 112 256' }, blush: '119 153',
       gaze: '136 117', stars: '100 60 34 9', zzz: '128 66', hearts: '6 80',
       tail: { d: 'M42 200 C14 178 18 122 45 113.5', base: '42 200', pose: '14 178 18 122 45 113.5', width: 13.5, color: '#fff' },
       iris: '#72e6e0', pupil: '#0b0f11', glint: '#fff', lid: '#fff', shut: '#2b3a40',
@@ -36,7 +39,7 @@ mixin catArt(c, first)
       //- Each cat carries its own shadow, so it slides along with the cat during a swap.
       canvas.cat-shadow(width='240', height='240', aria-hidden='true')
       img.nofancybox(src=url_for(c.img), width='120', height='120', alt=c.label, decoding='async', draggable='false')
-      svg.cat-eyes(viewBox='-24 -48 240 240', aria-hidden='true', focusable='false', data-bg=c.bg, data-ring=c.ring, data-shadow=c.shadow, data-gaze=c.gaze, data-stars=c.stars, data-zzz=c.zzz, data-hearts=c.hearts, data-tail-base=c.tail.base, data-tail-pose=c.tail.pose, data-tail-width=c.tail.width)
+      svg.cat-eyes(style='overflow: visible', viewBox='-24 -48 240 240', aria-hidden='true', focusable='false', data-bg=c.bg, data-ring=c.ring, data-shadow=c.shadow, data-gaze=c.gaze, data-stars=c.stars, data-zzz=c.zzz, data-hearts=c.hearts, data-tail-base=c.tail.base, data-tail-pose=c.tail.pose, data-tail-width=c.tail.width)
         defs
           each e in c.eyes
             clipPath(id='cat-eye-' + e.key + '-' + c.name)
@@ -54,6 +57,9 @@ mixin catArt(c, first)
           g(opacity='.11')
             - for (var i = 1; i <= 5; i++)
               use.cat-tail-shadow-copy(href='#cat-tail-path-' + c.name, data-step=i)
+        g.cat-kiss-body(opacity='0')
+          path(d=c.extend.body, fill=c.tail.color)
+          path(d=c.extend.tail, fill='none', stroke=c.tail.color, stroke-width=c.tail.width, stroke-linecap='round')
         //- Bristles drawn behind the tail; they show when a fast scroll makes the fur stand up.
         path.cat-tail-fur(d=c.tail.d, fill='none', stroke=c.tail.color, stroke-width=c.tail.width, stroke-dasharray='1.2 1.5 0.8 2.1 1.6 1.2 1 1.8', opacity='0')
         path.cat-tail(id='cat-tail-path-' + c.name, d=c.tail.d, fill='none', stroke=c.tail.color, stroke-width=c.tail.width, stroke-linecap='round')
@@ -71,6 +77,8 @@ mixin catArt(c, first)
               path.cat-lid(data-edge='top', data-start=e.start, data-end=e.end, data-cx=e.cx, data-reach=e.reach, data-arch=e.arch, fill=c.lid)
               path.cat-lid(data-edge='bottom', data-start=e.start, data-end=e.end, data-cx=e.cx, data-reach=e.reach, data-arch=e.arch, fill=c.lid)
               path.cat-shut(d=e.shutD, fill='none', stroke=c.shut, stroke-width=e.shutW, stroke-linecap='round')
+        - var cheek = c.blush.split(' ')
+        ellipse.cat-blush(cx=cheek[0], cy=cheek[1], rx='11', ry='5.5', fill='#ff6f8d', opacity='0')
         g.cat-zzz
           - for (var z = 0; z < 3; z++)
             text(x='0', y='0', fill='#fff', font-family='Georgia, serif', font-weight='700', font-size='16', text-anchor='middle') z
