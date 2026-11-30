@@ -355,13 +355,88 @@
     return d;
   }
 
-  function poke(now) {
-    lastActive = now;
-    if (sleep > 0.4) {
-      startled = 1;
-      flick.velocity += 160;
-      blinkAt = now + 2500;
+  // Waking takes some disturbing. While it sleeps, movement and noise add up in `stir` (and
+  // drain away again when things go quiet). A little only makes the tail twitch; enough of
+  // it wakes the cat: it opens its eyes groggily, blinks twice, then notices you, jerks back
+  // with its pupils blown wide, and settles down.
+  const WAKE = { blinks: [[560, 790], [900, 1130]], startle: 1330, hold: 1750, back: 2600, end: 3400 };
+  let stir = 0;
+  let stirTwitched = false;
+  let wake = null; // { start, startled } while the wake-up plays
+
+  const asleep = () => sleep > 0.4 && !wake;
+
+  // Something happened. `noise` is how much it would disturb a sleeping cat (1 wakes it).
+  function poke(now, noise = 0) {
+    if (wake) return;
+    if (!asleep()) {
+      lastActive = now;
+      return;
     }
+    stir += noise;
+    if (stir >= 0.5 && !stirTwitched) {
+      stirTwitched = true;
+      flick.velocity += 45; // half-heard it: the tail flicks in its sleep
+    }
+    if (stir >= 1) beginWake(now);
+  }
+
+  function beginWake(now) {
+    stir = 0;
+    stirTwitched = false;
+    lastActive = now;
+    pet = 0;
+    if (!reduceMotion.matches) wake = { start: now, startled: false, away: 1 };
+    start();
+  }
+
+  // End any sleep or wake-up at once, for things that have their own reaction.
+  function wakeNow(now) {
+    wake = null;
+    stir = 0;
+    stirTwitched = false;
+    sleep = 0;
+    lastActive = now;
+  }
+
+  // How the wake-up looks at this moment, or null when it is over.
+  function wakeFrame(now) {
+    if (!wake) return null;
+    const t = now - wake.start;
+    if (t >= WAKE.end) {
+      wake = null;
+      lastActive = now;
+      blinkAt = now + 1800;
+      return null;
+    }
+    const smooth = x => { const c = Math.min(Math.max(x, 0), 1); return c * c * (3 - 2 * c); };
+    // Lids: drift from shut to half open, two heavy blinks, then snap wide at the startle.
+    let lid = 1 - smooth(t / 520) * 0.58;
+    for (const [from, to] of WAKE.blinks) {
+      if (t > from && t < to) lid = Math.max(lid, 0.42 + 0.58 * Math.sin(((t - from) / (to - from)) * Math.PI));
+    }
+    if (t > WAKE.blinks[1][1]) lid = 0.42 - 0.2 * smooth((t - WAKE.blinks[1][1]) / (WAKE.startle - WAKE.blinks[1][1]));
+    let recoil = 0;
+    let wide = 0;
+    if (t >= WAKE.startle) {
+      if (!wake.startled) {
+        wake.startled = true;
+        // It jerks back, away from whatever is there.
+        const { box } = avatarBox();
+        wake.away = pointer && pointer.x > box.left + box.width / 2 ? -1 : 1;
+        startled = 1;
+        puff = Math.max(puff, 0.55);
+        flick.velocity += 150;
+      }
+      const since = t - WAKE.startle;
+      lid = 0;
+      // A fast jump back with a little overshoot, a frozen moment, then easing home.
+      const out = Math.min(since / 150, 1);
+      const jump = 1 + 2.2 * (out - 1) ** 3 + 1.2 * (out - 1) ** 2;
+      recoil = t < WAKE.hold ? jump : 1 - smooth((t - WAKE.hold) / (WAKE.back - WAKE.hold));
+      wide = smooth(since / 110) * (t < WAKE.hold ? 1 : 1 - smooth((t - WAKE.hold) / (WAKE.end - WAKE.hold)));
+    }
+    return { lid, recoil, wide, away: wake.away, noticed: t >= WAKE.startle };
   }
 
   // Moving the pointer across the cat strokes it; the faster the stroke, the more it likes it.
@@ -613,7 +688,7 @@
     bindCat(incoming);
     showMotto(next, way);
     startled = 0.5;
-    lastActive = performance.now();
+    wakeNow(performance.now());
     if (reduceMotion.matches || !incoming.animate) {
       outgoing.hidden = true;
       return;
@@ -669,9 +744,12 @@
     petLean = ease(petLean, 0, 0.03 * dt);
     happy = ease(happy, dizzy ? 0 : clamp((pet - 0.3) * 1.6, 0, 1), 0.12 * dt);
     if (happy < 0.01) happy = 0;
-    const wantSleep = now - lastActive > SLEEP_AFTER ? 1 : 0;
-    // Drift off slowly; wake up at once.
-    sleep = wantSleep ? ease(sleep, 1, 0.012 * dt) : ease(sleep, 0, 0.35 * dt);
+    const waking = wakeFrame(now);
+    stir = Math.max(0, stir - 0.0045 * dt);
+    if (stir < 0.2) stirTwitched = false;
+    const wantSleep = !waking && now - lastActive > SLEEP_AFTER ? 1 : 0;
+    // Drift off slowly; come round gently while waking, otherwise at once.
+    sleep = wantSleep ? ease(sleep, 1, 0.012 * dt) : ease(sleep, 0, (waking ? 0.05 : 0.35) * dt);
     if (sleep < 0.01) sleep = 0;
     startled = ease(startled, 0, 0.05 * dt);
     if (startled < 0.01) startled = 0;
@@ -682,7 +760,7 @@
     const slowPhase = t % 2.8;
     const slowBlink = happy > 0.5 && slowPhase < 0.9 ? Math.sin((slowPhase / 0.9) * Math.PI) * happy : 0;
     const nodLid = nodStart >= 0 ? Math.sin(Math.PI * clamp((now - nodStart) / 900, 0, 1)) * 0.5 : 0;
-    const lid = Math.max(clamp(sleep * 1.15, 0, 1), slowBlink, nodLid, dizzy ? 0 : blinkShape(now)) * (1 - startled);
+    const lid = waking ? waking.lid : Math.max(clamp(sleep * 1.15, 0, 1), slowBlink, nodLid, dizzy ? 0 : blinkShape(now)) * (1 - startled);
     for (const eye of cat.lids) {
       const topShut = Math.max(lid, 0.8 * happy * (1 - startled), glare);
       const bottomShut = Math.max(lid, 0.4 * happy * (1 - startled), glare * 0.5);
@@ -693,7 +771,7 @@
       eye.bottom.setAttribute('d', lidPath(eye, bottomEdge, eye.arch * bottomShut, eye.end + LID_SPARE));
     }
     // Asleep, a thin line marks each closed eye.
-    const shutOpacity = clamp((sleep - 0.75) * 4, 0, 1) * (1 - startled) * (1 - happy);
+    const shutOpacity = waking ? 0 : clamp((sleep - 0.75) * 4, 0, 1) * (1 - startled) * (1 - happy);
     for (const line of cat.shut) line.style.opacity = shutOpacity.toFixed(3);
     const heartOpacity = clamp((happy - 0.6) * 3, 0, 1) * (1 - startled);
 
@@ -713,11 +791,11 @@
     const fast = rushing ? 0 : clamp((scrollSpeed - 2500) / 3000, 0, 1);
     puff = fast > puff ? ease(puff, fast, 0.3 * dt) : ease(puff, 0, 0.015 * dt);
     if (puff < 0.01) puff = 0;
-    if (fast > 0) startled = Math.max(startled, fast * 0.9);
+    if (fast > 0 && !asleep() && !waking) startled = Math.max(startled, fast * 0.9);
 
     // Stalking: the pointer creeping slowly a little way off, never on the cat itself.
     let stalking = false;
-    if (pointer && lastMove && now - lastMove < 250 && !rushing && !happy && sleep < 0.2 && !dizzy) {
+    if (pointer && lastMove && now - lastMove < 250 && !rushing && !happy && sleep < 0.2 && !dizzy && !waking) {
       const { box } = avatarBox();
       const away = Math.hypot(pointer.x - (box.left + box.width / 2), pointer.y - (box.top + box.height / 2)) / box.width;
       stalking = away > 0.65 && away < 3.5 && pointerSpeed > 15 && pointerSpeed < 350;
@@ -762,7 +840,8 @@
       y: pointerLook.y * (1 - rush) - rush,
       tilt: pointerLook.tilt * (1 - rush)
     };
-    const awake = 1 - sleep;
+    // Groggy eyes stay put; once it has noticed you they fix on the pointer.
+    const awake = waking ? (waking.noticed ? 1 : 0.1) : 1 - sleep;
     reflex = ease(reflex, 0, 0.022 * dt);
     glare = ease(glare, 0, 0.04 * dt);
     // Steady size is the painted size on a bright page and a little wider on a dark one;
@@ -772,8 +851,10 @@
     const excited = startled * 0.18 + stalk * 0.1 + curious * 0.1;
     const wantX = clamp(steadyX + reflex * 0.55 + excited, 0.32, 1.25);
     const wantY = clamp(steadyY + reflex * 0.12 + excited, 0.85, 1.22);
-    iris.x = ease(iris.x, wantX, 0.12 * dt);
-    iris.y = ease(iris.y, wantY, 0.12 * dt);
+    // Startled awake, the pupils blow up far past their usual size, then shrink back.
+    const blown = waking ? waking.wide : 0;
+    iris.x = ease(iris.x, wantX + (1.42 - wantX) * blown, (blown ? 0.45 : 0.12) * dt);
+    iris.y = ease(iris.y, wantY + (1.32 - wantY) * blown, (blown ? 0.45 : 0.12) * dt);
     for (const pupil of cat.pupils) {
       const free = (1 - dizzy) * awake * (1 - happy);
       pupil.x = ease(pupil.x, look.x * pupil.maxX * free, 0.25 * dt);
@@ -833,8 +914,11 @@
     // Crouching flattens it a little, like a cat lowering itself.
     const squashX = 1 + (rush * 0.035 + stalk * 0.025) * sway;
     const squashY = 1 - (rush * 0.045 + stalk * 0.035) * sway;
-    const turn = head.tilt + wobble;
-    rig.style.transform = `translate(${(head.shiftX + orbitX + purr + lunge.x * sway).toFixed(2)}px, ${(head.shiftY + orbitY + landing.offset * sway + lunge.y * sway).toFixed(2)}px) rotate(${turn.toFixed(2)}deg) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)})`;
+    // The jerk backwards on waking: away, up a touch, leaning back and drawn in.
+    const jerk = waking ? waking.recoil * sway : 0;
+    const side = waking ? waking.away : 1;
+    const turn = head.tilt + wobble + side * jerk * 9;
+    rig.style.transform = `translate(${(head.shiftX + orbitX + purr + lunge.x * sway + side * jerk * 8).toFixed(2)}px, ${(head.shiftY + orbitY + landing.offset * sway + lunge.y * sway - jerk * 3).toFixed(2)}px) rotate(${turn.toFixed(2)}deg) scale(${(squashX * (1 - jerk * 0.05)).toFixed(3)}, ${(squashY * (1 + jerk * 0.035)).toFixed(3)})`;
 
     // The shadow falls away from the moon. The cat's own tilt is undone, so the shadow keeps
     // its direction however the head moves.
@@ -897,11 +981,21 @@
         stalkTime = 0;
       }
     }
+    // How much this movement would disturb a sleeping cat: it takes a good deal of moving
+    // about, and less of it when close to the cat.
+    let noise = 0;
+    if (pointer && asleep()) {
+      const { box } = avatarBox();
+      const near = Math.hypot(event.clientX - (box.left + box.width / 2), event.clientY - (box.top + box.height / 2)) < box.width * 1.5;
+      noise = (Math.min(Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y), 120) / 2200) * (near ? 2 : 1);
+    }
     lastMove = now;
     pointer = { x: event.clientX, y: event.clientY };
-    poke(performance.now());
-    trackPetting(event.clientX, event.clientY);
-    if (!reduceMotion.matches) trackCircling(event.clientX, event.clientY, performance.now());
+    poke(performance.now(), noise);
+    if (!asleep() && !wake) {
+      trackPetting(event.clientX, event.clientY);
+      if (!reduceMotion.matches) trackCircling(event.clientX, event.clientY, performance.now());
+    }
     start();
   }, { passive: true });
   // Relax back to the painted pose when the pointer leaves the page.
@@ -909,8 +1003,13 @@
     pointer = null;
     lastPointer = null;
   });
-  for (const type of ['scroll', 'keydown', 'pointerdown', 'wheel', 'touchstart']) {
-    window.addEventListener(type, () => poke(performance.now()), { passive: true });
+  // Other disturbances, each with how much it bothers a sleeping cat.
+  for (const [type, noise] of [['scroll', 0.04], ['wheel', 0], ['keydown', 0.2], ['pointerdown', 0.35], ['touchstart', 0.25]]) {
+    window.addEventListener(type, event => {
+      // Tapping the cat itself wakes it straight into the wake-up.
+      const onCat = type === 'pointerdown' && avatar.contains(event.target);
+      poke(performance.now(), onCat ? 1 : noise);
+    }, { passive: true });
   }
 
   // Long press on the avatar: the ring fills, then the other cat takes its place.
@@ -961,8 +1060,7 @@
       if (searchOpenedAt >= 0) return;
       const now = performance.now();
       searchOpenedAt = now;
-      sleep = 0;
-      lastActive = now;
+      wakeNow(now);
       if (!reduceMotion.matches) {
         // The jolt: eyes wide, a hop, fur up and a lash of the tail.
         startled = 1;
@@ -985,6 +1083,7 @@
       if (!entries[0].isIntersecting || rushing || window.scrollY < window.innerHeight * 0.4) return;
       reader.disconnect();
       if (reduceMotion.matches) return;
+      if (asleep() || wake) return;
       nodStart = performance.now();
       poke(nodStart);
       start();
@@ -1001,8 +1100,7 @@
   window.addEventListener('backtotop', () => {
     if (reduceMotion.matches || window.scrollY <= 2) return;
     const now = performance.now();
-    if (sleep > 0.2) poke(now);
-    lastActive = now;
+    wakeNow(now);
     rushing = true;
     rushStarted = now;
     start();
