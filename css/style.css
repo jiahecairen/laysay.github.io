@@ -3429,8 +3429,8 @@ html.lb-open {
   --lb-top: calc(52px + env(safe-area-inset-top, 0px));
   --lb-thumb: 58px;
   --lb-strip: calc(var(--lb-thumb) + 26px + env(safe-area-inset-bottom, 0px));
-  --lb-rail: 13px;
-  --lb-mat: 17px;
+  --lb-rail: 0px;
+  --lb-mat: 0px;
   --lb-side: 64px;
   position: fixed;
   inset: 0;
@@ -3488,7 +3488,7 @@ html.lb-open {
 }
 .lb-close:focus-visible,
 .lb-nav:focus-visible {
-  outline: 2px solid #f2d27a;
+  outline: 2px solid rgba(255, 255, 255, 0.9);
   outline-offset: 2px;
 }
 
@@ -3536,11 +3536,10 @@ html.lb-open {
   max-height: 100%;
   display: flex;
   flex-direction: column;
-  padding: var(--lb-mat) var(--lb-mat) calc(var(--lb-mat) * 0.75);
-  background: linear-gradient(#f7f2e5, #efe8d6);
-  border: var(--lb-rail) solid;
-  border-image: linear-gradient(135deg, #f1dc9b 0%, #a37a31 22%, #6d4d1b 45%, #d9bb6c 62%, #8b6527 82%, #e6cf8a 100%) 1;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.5), inset 0 3px 14px rgba(70, 50, 15, 0.35), 0 24px 60px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(0, 0, 0, 0.5);
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
   transition: opacity 0.2s ease;
   will-change: transform;
   touch-action: none;
@@ -3548,21 +3547,15 @@ html.lb-open {
 .lb-frame.is-loading {
   opacity: 0.55;
 }
-.lb-frame::after {
-  content: "";
-  position: absolute;
-  inset: calc(var(--lb-mat) - 4px) calc(var(--lb-mat) - 4px) auto;
-  height: 0;
-  pointer-events: none;
-}
 
 .lb-photo {
   position: relative;
   min-height: 0;
   overflow: hidden;
   line-height: 0;
-  background: #1b1b1b;
-  box-shadow: 0 0 0 1px rgba(60, 45, 15, 0.55), inset 0 0 8px rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+  background: #151518;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 2px 6px rgba(0, 0, 0, 0.35), 0 28px 70px -12px rgba(0, 0, 0, 0.75);
   touch-action: none;
 }
 
@@ -3592,12 +3585,12 @@ html.lb-open {
 
 .lb-caption {
   margin: 0;
-  padding-top: 9px;
+  padding-top: 14px;
   min-height: 15px;
   text-align: center;
   font-size: 13px;
   line-height: 1.4;
-  color: #5b4a2c;
+  color: rgba(255, 255, 255, 0.72);
   letter-spacing: 0.02em;
 }
 
@@ -3661,12 +3654,12 @@ html.lb-open {
 }
 .lb-thumb.is-current {
   opacity: 1;
-  border-color: #f0d082;
+  border-color: rgba(255, 255, 255, 0.9);
   transform: translateY(-3px);
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
 }
 .lb-thumb:focus-visible {
-  outline: 2px solid #f2d27a;
+  outline: 2px solid rgba(255, 255, 255, 0.9);
   outline-offset: 2px;
 }
 
@@ -3686,8 +3679,8 @@ html.lb-open {
 @media (max-width: 48em) {
   .lb {
     --lb-side: 10px;
-    --lb-rail: 7px;
-    --lb-mat: 9px;
+    --lb-rail: 0px;
+    --lb-mat: 0px;
     --lb-thumb: 44px;
   }
   .lb-stage {
@@ -3735,7 +3728,7 @@ html.lb-open {
   margin: 0.4rem 0 0.8rem;
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--moon-heading, #555);
+  color: var(--moon-heading, inherit);
 }
 .moments .moments-list,
 .moments .moments-year-list {
@@ -3751,12 +3744,12 @@ html.lb-open {
   margin: 0.2rem 0 0.8rem;
   padding: 0.55rem 0;
   border: 0;
-  border-bottom: 1px solid var(--moon-border, #e5e5e5);
+  border-bottom: 1px solid var(--moon-border, rgba(128, 128, 128, 0.28));
   background: none;
   font: inherit;
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--moon-muted, #777);
+  color: var(--moon-muted, #8c8c8c);
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -3778,7 +3771,19 @@ html.lb-open {
   display: grid;
   grid-template-columns: 3.6rem minmax(0, 1fr);
   column-gap: 0.9rem;
-  margin: 0 0 1.5rem;
+  margin: 0;
+  padding: 1.1rem 0;
+  background: linear-gradient(var(--moon-border, rgba(128, 128, 128, 0.28)), var(--moon-border, rgba(128, 128, 128, 0.28))) 4.5rem 100%/calc(100% - 4.5rem) 1px no-repeat;
+}
+.moments .moment:first-child {
+  padding-top: 0.2rem;
+}
+.moments .moment:last-child {
+  background: none;
+}
+.moments .moment:has(+ .moment > .moment-date:not(.is-repeat)) {
+  background-position: 0 100%;
+  background-size: 100% 1px;
 }
 .moments .moment-date {
   display: flex;
@@ -3787,7 +3792,7 @@ html.lb-open {
   align-content: flex-start;
   gap: 0 0.25rem;
   line-height: 1.1;
-  color: var(--moon-heading, #444);
+  color: var(--moon-heading, inherit);
 }
 .moments .moment-date-day {
   font-size: 1.7rem;
@@ -3809,13 +3814,13 @@ html.lb-open {
 .moments .moment-text-wrap.is-bare {
   padding: 0.6rem 0.8rem;
   border-radius: 0.5rem;
-  background: var(--moon-surface, #f3f3f3);
+  background: var(--moon-surface, rgba(128, 128, 128, 0.14));
 }
 .moments .moment-text {
   margin: 0;
   font-size: 1rem;
   line-height: 1.65;
-  color: var(--moon-text, #444);
+  color: var(--moon-text, inherit);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -3860,7 +3865,7 @@ html.lb-open {
   overflow: hidden;
   aspect-ratio: 1;
   border-radius: 3px;
-  background: var(--moon-surface, #f0f0f0);
+  background: var(--moon-surface, rgba(128, 128, 128, 0.14));
 }
 .moments .moment-cell img {
   display: block;
@@ -3888,7 +3893,7 @@ html.lb-open {
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--moon-muted, #999);
+  color: var(--moon-muted, #8c8c8c);
 }
 .moments .moment-grid-one .moment-cell {
   aspect-ratio: 3/4;
@@ -3899,7 +3904,7 @@ html.lb-open {
   gap: 0 0.6rem;
   margin-top: 0.45rem;
   font-size: 0.8rem;
-  color: var(--moon-muted, #888);
+  color: var(--moon-muted, #8c8c8c);
 }
 .moments .moment-time {
   font-variant-numeric: tabular-nums;
@@ -3909,14 +3914,14 @@ html.lb-open {
   margin-top: 0.5rem;
   text-align: center;
   font-size: 0.85rem;
-  color: var(--moon-muted, #888);
+  color: var(--moon-muted, #8c8c8c);
 }
 .moments .moments-status.is-loading::after {
   content: "";
   display: inline-block;
   width: 1.1rem;
   height: 1.1rem;
-  border: 2px solid var(--moon-border, #ccc);
+  border: 2px solid var(--moon-border, rgba(128, 128, 128, 0.28));
   border-top-color: var(--moon-accent, #356b9b);
   border-radius: 50%;
   animation: moments-spin 0.8s linear infinite;
@@ -3927,7 +3932,7 @@ html.lb-open {
 }
 .moments .moments-retry {
   padding: 0.2rem 0.7rem;
-  border: 1px solid var(--moon-border, #ccc);
+  border: 1px solid var(--moon-border, rgba(128, 128, 128, 0.28));
   border-radius: 1rem;
   background: none;
   font: inherit;
@@ -3944,6 +3949,15 @@ html.lb-open {
   .moments .moment {
     grid-template-columns: 3.1rem minmax(0, 1fr);
     column-gap: 0.7rem;
+    background-position: 3.8rem 100%;
+    background-size: calc(100% - 3.8rem) 1px;
+  }
+  .moments .moment:has(+ .moment > .moment-date:not(.is-repeat)) {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+  .moments .moment:last-child {
+    background: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

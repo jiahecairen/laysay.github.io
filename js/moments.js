@@ -81,10 +81,13 @@
     const count = moment.images.length;
     const grid = el('div', `moment-grid moment-grid-${count === 1 ? 'one' : count === 2 || count === 4 ? 'two' : 'three'}`);
     grid.dataset.gallery = '';
-    moment.images.forEach((src, i) => {
+    moment.images.forEach((item, i) => {
+      const { src, focus } = typeof item === 'string' ? { src: item } : item;
       const cell = el('div', 'moment-cell');
       const img = new Image();
       img.src = src;
+      // Crop the square thumbnail around the subject the author marked (left% top%).
+      if (focus) img.style.objectPosition = focus;
       img.alt = '';
       img.loading = i < 3 && !seen.size ? 'eager' : 'lazy';
       img.decoding = 'async';
