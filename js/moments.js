@@ -7,6 +7,9 @@
   const list = box.querySelector('.moments-list');
   const status = box.querySelector('.moments-status');
   const sentinel = box.querySelector('.moments-sentinel');
+  // One gallery for the whole timeline: swiping past the last picture of a moment goes on to
+  // the next moment.
+  list.dataset.gallery = '';
   const root = document.documentElement;
   const zh = () => root.lang === 'zh-CN';
   const t = (en, cn) => (zh() ? cn : en);
@@ -80,7 +83,6 @@
   function pictures(moment) {
     const count = moment.images.length;
     const grid = el('div', `moment-grid moment-grid-${count === 1 ? 'one' : count === 2 || count === 4 ? 'two' : 'three'}`);
-    grid.dataset.gallery = '';
     moment.images.forEach((item, i) => {
       const { src, focus } = typeof item === 'string' ? { src: item } : item;
       const cell = el('div', 'moment-cell');
@@ -89,6 +91,8 @@
       // Crop the square thumbnail around the subject the author marked (left% top%).
       if (focus) img.style.objectPosition = focus;
       img.alt = '';
+      // The gallery shows the words of the moment over the picture.
+      if (moment.text) img.dataset.caption = moment.text;
       img.loading = i < 3 && !seen.size ? 'eager' : 'lazy';
       img.decoding = 'async';
       img.addEventListener('load', () => cell.classList.add('is-loaded'), { once: true });

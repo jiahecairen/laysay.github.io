@@ -68,8 +68,10 @@
       <div class="lb-stage">
         <button type="button" class="lb-nav lb-prev" aria-label="${say('previous')}"><span aria-hidden="true">&#8249;</span></button>
         <figure class="lb-frame">
-          <div class="lb-photo"><img class="lb-image" alt="" draggable="false"></div>
-          <figcaption class="lb-caption"></figcaption>
+          <div class="lb-photo">
+            <img class="lb-image" alt="" draggable="false">
+            <figcaption class="lb-caption" hidden></figcaption>
+          </div>
         </figure>
         <button type="button" class="lb-nav lb-next" aria-label="${say('next')}"><span aria-hidden="true">&#8250;</span></button>
       </div>
@@ -122,7 +124,7 @@
 
   // Show picture `index`. `way` is -1/1 for the direction travelled, 0 for the first picture.
   // The newest request always wins, however quickly pictures are flicked through.
-  function show(view, index, way = 0) {
+  function show(view, index, way = 0, from = 0) {
     const count = view.pictures.length;
     const next = (index + count) % count;
     const ticket = (view.ticket = (view.ticket || 0) + 1);
@@ -130,8 +132,9 @@
     const picture = view.pictures[next];
     const src = sourceOf(picture);
     view.count.textContent = count > 1 ? `${next + 1} / ${count}` : '';
-    view.caption.textContent = picture.alt || '';
-    view.caption.hidden = !picture.alt;
+    const words = picture.dataset.caption || picture.alt || '';
+    view.caption.textContent = words;
+    view.caption.hidden = !words;
     view.thumbs.forEach((thumb, i) => {
       thumb.classList.toggle('is-current', i === next);
       thumb.setAttribute('aria-current', i === next ? 'true' : 'false');
@@ -148,28 +151,36 @@
       if (ticket !== view.ticket || !loaded || !left) return;
       clearTimeout(slow);
       view.frame.getAnimations().forEach(a => a.cancel());
+      view.frame.style.transform = '';
       view.image.src = src;
-      view.image.alt = picture.alt || '';
+      view.image.alt = picture.alt || picture.dataset.caption || '';
       resetZoom(view);
       view.frame.classList.remove('is-loading');
       if (way === 0) enter(view);
       else if (animated) {
+        // The new picture glides in from the side it was swiped towards: a plain horizontal
+        // pan, no fading or scaling.
         view.frame.animate([
-          { opacity: 0, transform: `translateX(${way * 46}px) scale(.97)` },
-          { opacity: 1, transform: 'none' }
-        ], { duration: 260, easing: 'cubic-bezier(.2, .8, .25, 1)' });
+          { transform: `translateX(${way * window.innerWidth}px)` },
+          { transform: 'translateX(0)' }
+        ], { duration: 300, easing: 'cubic-bezier(.22, .8, .25, 1)' });
       }
     };
     const slow = setTimeout(() => { if (ticket === view.ticket) view.frame.classList.add('is-loading'); }, 160);
     if (animated) {
+      // The current picture slides off from wherever the finger left it.
       view.frame.getAnimations().forEach(a => a.cancel());
-      view.frame.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-way * 46}px) scale(.97)` }],
-        { duration: 150, easing: 'ease-in', fill: 'forwards' });
-      setTimeout(() => { left = true; place(); }, 150);
+      view.frame.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${-way * window.innerWidth}px)` }],
+        { duration: 190, easing: 'cubic-bezier(.4, 0, .6, 1)', fill: 'forwards' });
+      view.frame.style.transform = '';
+      setTimeout(() => { left = true; place(); }, 190);
     }
     const load = new Image();
     load.decoding = 'async';
-    load.onload = load.onerror = () => { loaded = true; place(); };
+    const ready = () => { loaded = true; place(); };
+    // Decode first, so a big picture never shows up half painted.
+    load.onload = () => (load.decode ? load.decode().then(ready, ready) : ready());
+    load.onerror = ready;
     load.src = src;
     // A picture that never arrives should not leave the gallery stuck.
     setTimeout(() => { loaded = true; left = true; place(); }, 6000);
@@ -341,10 +352,12 @@
       const quick = performance.now() - drag.start < 260;
       const mode = drag.mode;
       drag = null;
-      frame.style.transform = '';
       el.style.removeProperty('--lb-fade');
+      const swipeAway = mode === 'swipe' && (Math.abs(dx) > 70 || (quick && Math.abs(dx) > 28));
+      // A committed swipe keeps the picture where the finger left it; show() slides it on from there.
+      if (!swipeAway) frame.style.transform = '';
       if (mode === 'swipe') {
-        if (Math.abs(dx) > 70 || (quick && Math.abs(dx) > 28)) show(view, view.index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+        if (swipeAway) show(view, view.index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, dx);
         else if (!reduceMotion.matches && frame.animate) frame.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
       } else if (mode === 'dismiss') {
         if (dy > 110 || (quick && dy > 50)) close();
