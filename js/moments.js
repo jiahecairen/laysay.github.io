@@ -16,7 +16,9 @@
   let next = 2;
   let loading = false;
   let failed = false;
-  let lastMonth = '';
+  let lastDate = '';
+  let lastYear = '';
+  let yearList = list;
   const seen = new Set();
 
   const MORE_LINES = 6;
@@ -35,22 +37,37 @@
     });
   }
 
-  function dayLabel(moment) {
+  function dateColumn(moment) {
     const [y, m, d] = moment.date.split('-').map(Number);
-    const day = new Date(y, m - 1, d);
     const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const diff = Math.round((today - day) / 86400000);
-    if (diff === 0) return t('Today', '今天');
-    if (diff === 1) return t('Yesterday', '昨天');
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    return zh() ? `${m}月${d}日` : `${months[m - 1]} ${d}`;
+    const diff = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(y, m - 1, d)) / 86400000);
+    const cell = el('div', 'moment-date');
+    if (diff === 0 || diff === 1) {
+      cell.append(el('span', 'moment-date-word', diff === 0 ? t('Today', '今天') : t('Yesterday', '昨天')));
+    } else {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      cell.append(el('span', 'moment-date-day', String(d).padStart(2, '0')), el('span', 'moment-date-month', zh() ? `${m}月` : months[m - 1]));
+    }
+    return cell;
   }
 
-  function monthHeading(moment) {
-    const [y, m] = moment.date.split('-').map(Number);
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    return zh() ? `${y}年${m}月` : `${months[m - 1]} ${y}`;
+  // One collapsible section per year, like the year picker of a photo album.
+  function yearSection(year) {
+    const section = el('li', 'moments-year');
+    const head = el('button', 'moments-year-head');
+    head.type = 'button';
+    head.append(el('span', 'moments-year-label', zh() ? `${year}年` : String(year)), el('span', 'moments-year-chevron'));
+    head.setAttribute('aria-expanded', 'true');
+    const inner = el('ol', 'moments-year-list');
+    head.addEventListener('click', () => {
+      const open = head.getAttribute('aria-expanded') !== 'true';
+      head.setAttribute('aria-expanded', String(open));
+      section.classList.toggle('is-collapsed', !open);
+      inner.hidden = !open;
+    });
+    section.append(head, inner);
+    list.append(section);
+    return inner;
   }
 
   function el(tag, className, text) {
@@ -107,23 +124,33 @@
   function render(moment) {
     if (seen.has(moment.id)) return;
     seen.add(moment.id);
-    const month = moment.date.slice(0, 7);
-    if (month !== lastMonth) {
-      lastMonth = month;
-      const heading = el('li', 'moments-month', monthHeading(moment));
-      heading.dataset.month = month;
-      list.append(heading);
+    const year = moment.date.slice(0, 4);
+    if (year !== lastYear) {
+      lastYear = year;
+      lastDate = '';
+      yearList = yearSection(year);
     }
     const item = el('li', 'moment');
-    const meta = el('div', 'moment-meta');
-    meta.append(el('span', 'moment-day', dayLabel(moment)), el('time', 'moment-time', moment.clock));
-    meta.lastChild.dateTime = `${moment.date}T${moment.clock}`;
-    if (moment.place) meta.append(el('span', 'moment-place', moment.place));
     item.dataset.date = moment.date;
-    item.append(meta);
-    if (moment.text) item.append(body(moment));
-    if (moment.images.length) item.append(pictures(moment));
-    list.append(item);
+    // The date shows once per day; later moments of the same day line up under it.
+    const side = moment.date === lastDate ? el('div', 'moment-date is-repeat') : dateColumn(moment);
+    lastDate = moment.date;
+    const main = el('div', 'moment-main');
+    const hasPictures = moment.images.length > 0;
+    if (moment.text) {
+      const text = body(moment);
+      text.classList.toggle('is-bare', !hasPictures);
+      main.append(text);
+    }
+    if (hasPictures) main.append(pictures(moment));
+    const meta = el('div', 'moment-meta');
+    const time = el('time', 'moment-time', moment.clock);
+    time.dateTime = `${moment.date}T${moment.clock}`;
+    meta.append(time);
+    if (moment.place) meta.append(el('span', 'moment-place', moment.place));
+    main.append(meta);
+    item.append(side, main);
+    yearList.append(item);
   }
 
   function say(message, retry) {

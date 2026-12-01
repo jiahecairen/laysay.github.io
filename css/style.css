@@ -3732,78 +3732,89 @@ html.lb-open {
   padding: 0 0 3rem;
 }
 .moments .moments-title {
-  margin: 0.4rem 0 1.2rem;
+  margin: 0.4rem 0 0.8rem;
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--moon-heading, #555);
 }
-.moments .moments-list {
+.moments .moments-list,
+.moments .moments-year-list {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 1.35rem;
-  position: relative;
+  padding: 0;
 }
-.moments .moments-list::before {
-  content: "";
-  position: absolute;
-  left: 0.35rem;
-  top: 0.4rem;
-  bottom: 0;
-  width: 2px;
-  border-radius: 1px;
-  background: linear-gradient(to bottom, transparent, var(--moon-border, #ddd) 1.2rem, var(--moon-border, #ddd) calc(100% - 2rem), transparent);
-}
-.moments .moments-month {
-  position: relative;
-  margin: 1.6rem 0 1rem;
-  font-size: 0.95rem;
+.moments .moments-year-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0.2rem 0 0.8rem;
+  padding: 0.55rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--moon-border, #e5e5e5);
+  background: none;
+  font: inherit;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
   color: var(--moon-muted, #777);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.moments .moments-month:first-child {
-  margin-top: 0;
+.moments .moments-year-chevron {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.2rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+}
+.moments .moments-year.is-collapsed .moments-year-chevron {
+  margin-top: 0.1rem;
+  transform: rotate(-45deg);
 }
 .moments .moment {
-  position: relative;
-  margin: 0 0 1.9rem;
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  column-gap: 0.9rem;
+  margin: 0 0 1.5rem;
 }
-.moments .moment::before {
-  content: "";
-  position: absolute;
-  left: -1.35rem;
-  top: 0.32rem;
-  width: 0.75rem;
-  height: 0.75rem;
-  box-sizing: border-box;
-  border-radius: 50%;
-  border: 2px solid var(--moon-accent, #356b9b);
-  background: var(--moon-background, #fff);
-}
-.moments .moment-meta {
+.moments .moment-date {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.1rem 0.6rem;
-  margin-bottom: 0.4rem;
-  font-size: 0.82rem;
-  color: var(--moon-muted, #777);
+  align-content: flex-start;
+  gap: 0 0.25rem;
+  line-height: 1.1;
+  color: var(--moon-heading, #444);
 }
-.moments .moment-day {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--moon-heading, #555);
-}
-.moments .moment-time {
+.moments .moment-date-day {
+  font-size: 1.7rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.moments .moment-place::before {
-  content: "· ";
+.moments .moment-date-month {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.moments .moment-date-word {
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding-top: 0.25rem;
+}
+.moments .moment-main {
+  min-width: 0;
+}
+.moments .moment-text-wrap.is-bare {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--moon-surface, #f3f3f3);
 }
 .moments .moment-text {
   margin: 0;
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--moon-text, #444);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -3819,8 +3830,8 @@ html.lb-open {
   color: var(--moon-link, #356b9b);
 }
 .moments .moment-more {
-  margin: 0.2rem 0 0;
-  padding: 0.35rem 0;
+  margin: 0.1rem 0 0;
+  padding: 0.3rem 0;
   border: 0;
   background: none;
   font: inherit;
@@ -3831,16 +3842,15 @@ html.lb-open {
 .moments .moment-grid {
   display: grid;
   gap: 4px;
-  margin-top: 0.6rem;
-  max-width: 100%;
+  margin-top: 0.5rem;
 }
 .moments .moment-grid-one {
   grid-template-columns: minmax(0, 1fr);
-  max-width: 78%;
+  width: 70%;
 }
 .moments .moment-grid-two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 78%;
+  width: 82%;
 }
 .moments .moment-grid-three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3856,7 +3866,10 @@ html.lb-open {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
   margin: 0;
+  padding: 0;
+  border: 0;
   object-fit: cover;
   cursor: zoom-in;
   opacity: 0;
@@ -3878,8 +3891,18 @@ html.lb-open {
   color: var(--moon-muted, #999);
 }
 .moments .moment-grid-one .moment-cell {
-  aspect-ratio: 4/3;
-  max-height: 70vh;
+  aspect-ratio: 3/4;
+}
+.moments .moment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--moon-muted, #888);
+}
+.moments .moment-time {
+  font-variant-numeric: tabular-nums;
 }
 .moments .moments-status {
   min-height: 1.5rem;
@@ -3918,16 +3941,14 @@ html.lb-open {
   }
 }
 @media screen and (max-width: 48em) {
-  .moments {
-    padding-right: 0.1rem;
-  }
-  .moments .moment-grid-one,
-  .moments .moment-grid-two {
-    max-width: 88%;
+  .moments .moment {
+    grid-template-columns: 3.1rem minmax(0, 1fr);
+    column-gap: 0.7rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .moments .moment-cell img {
+  .moments .moment-cell img,
+  .moments .moments-year-chevron {
     transition: none;
   }
   .moments .moments-status.is-loading::after {
