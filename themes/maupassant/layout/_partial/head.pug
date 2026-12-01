@@ -1,5 +1,6 @@
 head
   meta(http-equiv='content-type', content='text/html; charset=utf-8')
+  meta(name='robots', content='noindex, nofollow')
   style.
     html[lang='en'] [data-site-lang='zh-CN'],
     html[lang='zh-CN'] [data-site-lang='en'],
@@ -22,7 +23,7 @@ head
     if (explicitLanguage) document.documentElement.lang = explicitLanguage;
     try {
       if (explicitLanguage) localStorage.setItem('laysay-language', explicitLanguage);
-      const language = explicitLanguage || localStorage.getItem('laysay-language') || sessionStorage.getItem('laysay-ip-language');
+      const language = explicitLanguage || localStorage.getItem('laysay-language');
       if (language === 'zh-CN' || language === 'en') document.documentElement.lang = language;
     } catch {}
     const moonPalettes = JSON.parse(document.getElementById('moon-palettes').textContent);
@@ -59,10 +60,11 @@ head
   meta(name='keywords', content=site_keywords(page))
   block title
   script(defer, src=url_for(theme.js) + '/moon.js?v=16')
-  script(defer, src=url_for(theme.js) + '/language.js?v=2')
+  script(defer, src=url_for(theme.js) + '/language.js?v=3')
+  script(defer, src=url_for(theme.js) + '/music-player.js?v=1')
   script(defer, src=url_for(theme.js) + '/text-size.js?v=2')
   script(defer, src=url_for(theme.js) + '/sticky-layout.js?v=3')
-  link(rel='stylesheet', type='text/css', href=url_for(theme.css) + '/style.css?v=' + theme.version + '-search-popover-v37')
+  link(rel='stylesheet', type='text/css', href=url_for(theme.css) + '/style.css?v=' + theme.version + '-search-popover-v42')
   link(rel='stylesheet', href=url_for('css/moon-palettes.css') + '?v=1')
   link(rel='stylesheet', type='text/css', href='https://unpkg.com/normalize.css')
   link(rel='stylesheet', type='text/css', href='https://unpkg.com/purecss/build/pure-min.css')
@@ -79,6 +81,9 @@ head
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', '#{theme.google_analytics}');
+
+  if theme.cloudflare_analytics
+    script(defer, src='https://static.cloudflareinsights.com/beacon.min.js', data-cf-beacon=JSON.stringify({ token: String(theme.cloudflare_analytics) }))
 
   if theme.baidu_analytics
     script.

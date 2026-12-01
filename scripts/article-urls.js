@@ -22,11 +22,14 @@ hexo.extend.filter.register('post_permalink', function (post) {
 // Existing bookmarks and links inside old articles continue to work.
 hexo.extend.generator.register('article_url_redirects', function (locals) {
   const posts = locals.posts.toArray();
-  const activePaths = new Set(posts.map(post => post.path.replace(/^\//, '')));
+  // Compare without case: on a case-insensitive disk (macOS) a redirect at "My-Post/" would
+  // overwrite the article at "my-post/" and redirect it to itself forever.
+  const key = path => path.replace(/^\//, '').toLowerCase();
+  const activePaths = new Set(posts.map(post => key(post.path)));
   return posts.flatMap(post => {
     const oldPath = originalPermalink.call(hexo, post).replace(/^\//, '');
-    if (oldPath === post.path || activePaths.has(oldPath)) return [];
+    if (activePaths.has(key(oldPath))) return [];
     const target = '/' + post.path.replace(/^\//, '');
-    return [{ path: oldPath + 'index.html', data: '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' + escapeHTML(target) + '"><link rel="canonical" href="' + escapeHTML(target) + '"><a href="' + escapeHTML(target) + '">Continue / 继续阅读</a>' }];
+    return [{ path: oldPath + 'index.html', data: '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url=' + escapeHTML(target) + '"><link rel="canonical" href="' + escapeHTML(target) + '"><a href="' + escapeHTML(target) + '">Continue / 继续阅读</a>' }];
   });
 });

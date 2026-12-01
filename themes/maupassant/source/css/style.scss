@@ -3281,9 +3281,36 @@ html.dark-mode .text-size-controls button {
         margin: 0;
     }
 
-    .text-size-controls {
-        margin: 0 0 0 auto;
+    // Language and text-size buttons stay together at the right-hand end.
+    .article-tools {
+        display: flex;
+        align-items: stretch;
+        gap: 10px;
+        margin-left: auto;
     }
+
+    .text-size-controls {
+        margin: 0;
+    }
+
+    // One width for every value from 80% to 160%, so the buttons never shift.
+    .text-size-controls #text-reset {
+        box-sizing: border-box;
+        width: 58px;
+        padding-left: 0;
+        padding-right: 0;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.article-tools .article-lang-toggle {
+    height: 100%;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    border-radius: 4px;
+    font-size: 13px;
+    white-space: nowrap;
 }
 
 .article-page > .post-content {
@@ -3681,13 +3708,17 @@ html[data-theme-shift="dawn"] {
     }
 }
 
+// flow-root keeps the first and last paragraphs' margins inside, at rest as well as while the
+// height animates. Otherwise they stop collapsing during the animation and whatever follows
+// jumps at both ends.
 .article-lang-stage {
     position: relative;
+    display: flow-root;
 }
 
 // The old language, lifted over the new one while its letters drift off.
 .article-lang-stage > .article-lang-body.is-leaving {
-    display: block !important;
+    display: flow-root !important;
     position: absolute;
     top: 0;
     left: 0;
@@ -3732,7 +3763,7 @@ html[lang='zh-CN'] .article-title:not([data-show]) > [data-title-lang='zh-CN'],
 // The language on show, for the body and for the button's label.
 @mixin article-language($lang) {
     .article-lang-stage > .article-lang-body[data-article-lang="#{$lang}"] {
-        display: block;
+        display: flow-root;
     }
 
     .article-lang-label[data-for="#{$lang}"] {
@@ -3749,6 +3780,51 @@ html[lang="zh-CN"] .article-lang:not([data-show]),
 .article-lang[data-primary="zh-CN"]:not([data-show]),
 .article-lang[data-show="zh-CN"] {
     @include article-language("zh-CN");
+}
+
+// The same choice of label for the button in the row under the title.
+.article-lang-control .article-lang-label {
+    display: none;
+}
+html[lang="en"] .article-lang-control[data-primary="en"]:not([data-show]) [data-for="en"],
+.article-lang-control[data-show="en"] [data-for="en"],
+html[lang="zh-CN"] .article-lang-control:not([data-show]) [data-for="zh-CN"],
+.article-lang-control[data-primary="zh-CN"]:not([data-show]) [data-for="zh-CN"],
+.article-lang-control[data-show="zh-CN"] [data-for="zh-CN"] {
+    display: inline;
+}
+
+// Phones: just the icon, in a small square beside the text-size buttons.
+@media screen and (max-width: 48em) {
+    .article-meta-row .article-tools {
+        gap: 6px;
+    }
+
+    // Phones keep only A− and A+. The size button stays in the page for text-size.js.
+    .article-meta-row .text-size-controls #text-reset {
+        display: none;
+    }
+
+    .article-tools .article-lang-toggle {
+        justify-content: center;
+        width: 34px;
+        padding-left: 0;
+        padding-right: 0;
+        font-size: 15px;
+
+        .article-lang-label {
+            display: none !important;
+        }
+    }
+}
+
+.article-shared-player {
+    margin: 0 0 1em;
+
+    iframe {
+        display: block;
+        max-width: 100%;
+    }
 }
 
 // While the languages swap, bullets and list numbers fade with --deco (article-language.js).

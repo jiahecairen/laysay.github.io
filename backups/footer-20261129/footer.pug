@@ -1,0 +1,17 @@
+#footer
+  != bilingual_text("Copyright © 2023", "版权所有 © 2023")
+  = " "
+  - const titleParts = config.title.split('🌓')
+  if titleParts.length > 1
+    a(href=url_for('.'), rel='nofollow', aria-label=config.title)= titleParts[0]
+    button#footerMoon.moon-toggle.footer-moon(type='button', title='Back to top', aria-label='Back to top') 🌔
+    script.
+      if (window.laysayMoonPhase) document.getElementById('footerMoon').textContent = window.laysayMoonPhase.emoji;
+    a(href=url_for('.'), rel='nofollow', aria-label=config.title)= titleParts.slice(1).join('🌓') + '.'
+  else
+    a(href=url_for('.'), rel='nofollow')= config.title + '.'
+  a(rel='nofollow', target='_blank', href='https://github.com/tufu9441/maupassant-hexo')!= bilingual_text(' Theme', ' 主题')
+  != bilingual_text(" by", " 作者")
+  a(rel='nofollow', target='_blank', href='https://github.com/pagecho')  Cho.
+  if theme.icp
+    a(rel='nofollow', target='_blank', href='https://beian.miit.gov.cn/')= theme.icp

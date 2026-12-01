@@ -64,6 +64,22 @@ function preview(html, length) {
   return text.length > length ? text.slice(0, length) + '…' : text;
 }
 
+// <iframe data-shared …> is shown once above the text, whatever the language, so switching
+// languages does not hide it or stop the music. The mark is on the iframe itself so that it
+// survives editing in a rich-text editor. A copy of the same address in both languages shows once.
+function sharedPlayers(content) {
+  const players = new Map();
+  const rest = String(content || '')
+    .replace(/<iframe\b[^>]*?\sdata-shared(?=[\s=>\/])[^>]*>[\s\S]*?<\/iframe>/gi, frame => {
+      const src = /\ssrc\s*=\s*["']([^"']*)["']/i.exec(frame)?.[1] || frame;
+      if (!players.has(src)) players.set(src, frame);
+      return '';
+    })
+    .replace(/<p>\s*<\/p>/g, '');
+  return { players: [...players.values()].join('\n'), rest };
+}
+hexo.extend.helper.register('site_shared', sharedPlayers);
+
 hexo.extend.helper.register('bilingual_text', bilingual);
 hexo.extend.helper.register('site_terms', terms);
 hexo.extend.helper.register('site_keywords', page => {

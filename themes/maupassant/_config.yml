@@ -61,6 +61,7 @@ twikoo: ## See: https://twikoo.js.org
 google_analytics: ## Your Google Analytics tracking id, e.g. UA-42425684-2
 baidu_analytics: ## Your Baidu Analytics tracking id, e.g. 8006843039519956000
 microsoft_clarity: ## Your Microsoft Clarity tracking id, e.g. zg2ctuea9j
+cloudflare_analytics: 'd5d06ccfb216483a9db28de9d8804810' ## Cloudflare Web Analytics site token. Leave empty to disable.
 fancybox: true ## If you want to use fancybox please set the value to true.
 show_category_count: false ## If you want to show the count of categories in the sidebar widget please set the value to true.
 toc_number: true ## If you want to add list number to toc please set the value to true.

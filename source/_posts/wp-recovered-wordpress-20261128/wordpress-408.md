@@ -20,7 +20,7 @@ recovery_source_url: "http://sqc.im/index.php/archives/408"
 ---
 <!-- wp-recovery-image: chronology-20261128; confidence: high -->
 ![丹麦](/images/wp-recovered/yemao-chronology-20261128/2015/01/10203536_161311658136_2.jpg)
-
+(此篇作者本人好友王费隐)
 本来想写一篇关于新年，我这一年做了些什么的事情，但这期间我做了一件可能不被很多人理解的事情。
 
 我从丹麦回来了。先说一个结论（也是对自己的判断）：我自己多数时候总愿意心外求法，不向心中求。 是依，是靠，是弱者行为。

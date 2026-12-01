@@ -30,7 +30,16 @@ block content
             span= ' ' + __('Hits')
         if theme.wordcount == true
           include _partial/wordcount.pug
-      include _partial/text-size.pug
+      //- A bilingual post's language button sits with the text-size buttons.
+      - var switchInMeta = !!site_parts(page.content).zh
+      .article-tools
+        if switchInMeta
+          .article-lang-control(data-primary=page.primary_language === 'zh-CN' ? 'zh-CN' : 'en')
+            button.article-lang-toggle(type='button', aria-label='Switch language / 切换中英文', title='Switch language / 切换中英文')
+              i.fa.fa-language(aria-hidden='true')
+              span.article-lang-label(data-for='en')= 'Chinese version'
+              span.article-lang-label(data-for='zh-CN')= 'English version'
+        include _partial/text-size.pug
     if theme.disqus.enable == true
       a.disqus-comment-count(data-disqus-identifier=page.path, href=url_for(page.path) + '#disqus_thread')
     if theme.changyan

@@ -18,6 +18,7 @@ recovery_source_url: "http://sqc.im/index.php/archives/230"
 ---
 <!-- wp-recovery-image: chronology-20261128; confidence: high -->
 ![业缘](/images/wp-recovered/yemao-chronology-20261128/2014/11/yeyuan.jpg)
+(此篇作者本人好友王费隐)
 
 血缘亲情是种占有，这是我活这么大的一个感触，生活中提炼出来的一个道理。
 

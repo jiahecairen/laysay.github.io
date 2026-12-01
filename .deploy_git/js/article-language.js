@@ -25,9 +25,27 @@
       if (onScreen(range.getBoundingClientRect())) nodes.push(node);
     }
     const letters = [];
+    const places = [];
     const undo = [];
+    // Separate boxes cannot be justified and may wrap differently, which left a ragged right
+    // edge while the letters moved. So note where every letter sits before taking it apart.
+    const chosen = [];
+    let counted = 0;
     for (const node of nodes) {
-      if (letters.length >= MAX_LETTERS) break;
+      if (counted >= MAX_LETTERS) break;
+      let offset = 0;
+      for (const character of Array.from(node.textContent)) {
+        if (!/\s/.test(character)) {
+          range.setStart(node, offset);
+          range.setEnd(node, offset + character.length);
+          places.push(range.getClientRects()[0] || null);
+          counted++;
+        }
+        offset += character.length;
+      }
+      chosen.push(node);
+    }
+    for (const node of chosen) {
       const holder = document.createElement('span');
       const words = node.textContent.match(/\s+|[\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]|[^\s\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]+/g) || [];
       for (const word of words) {
@@ -49,6 +67,16 @@
       node.replaceWith(holder);
       undo.push(() => holder.replaceWith(node));
     }
+    // Then hold each one exactly there. All positions are read before any is changed, and
+    // relative offsets move nothing else; the animations use transform on top of them.
+    const moved = letters.map(letter => letter.getBoundingClientRect());
+    letters.forEach((letter, index) => {
+      const was = places[index];
+      if (!was || !was.width) return;
+      letter.style.position = 'relative';
+      letter.style.left = `${was.left - moved[index].left}px`;
+      letter.style.top = `${(was.top + was.height / 2) - (moved[index].top + moved[index].height / 2)}px`;
+    });
     return { letters, restore: () => undo.forEach(step => step()) };
   }
 
@@ -100,6 +128,7 @@
     }
     const way = current === 'en' ? -1 : 1;
     const area = from.getBoundingClientRect();
+    const oldHeight = title.getBoundingClientRect().height;
     const wave = letter => {
       const x = Math.min(1, Math.max(0, (letter.getBoundingClientRect().left - area.left) / (area.width || 1)));
       return (way < 0 ? 1 - x : x) * 380;
@@ -108,6 +137,7 @@
     const delays = old.letters.map(wave);
     from.classList.add('title-leaving');
     title.dataset.show = next;
+    const newHeight = title.getBoundingClientRect().height;
     const fresh = split(to);
     const runs = old.letters.map((letter, i) => letter.animate([
       { transform: 'translate(0, 0)', opacity: 1 },
@@ -118,6 +148,11 @@
       { transform: `translate(${-way * 16}px, ${i % 2 ? 5 : -5}px)`, opacity: 0 },
       { transform: 'translate(0, 0)', opacity: 1 }
     ], { duration: 420, delay: 300 + wave(letter), easing: 'ease-out', fill: 'backwards' })));
+    // A title that gains or loses a line moves what follows in step with the text.
+    if (Math.abs(newHeight - oldHeight) > 0.5) {
+      runs.push(title.animate([{ height: `${oldHeight}px` }, { height: `${newHeight}px` }],
+        { duration: 760, delay: 160, easing: 'cubic-bezier(.6, 0, .25, 1)', fill: 'both' }));
+    }
     setTimeout(() => {
       runs.forEach(run => run.cancel());
       from.classList.remove('title-leaving');
@@ -131,13 +166,18 @@
     const current = shownLanguage(box);
     const next = current === 'en' ? 'zh-CN' : 'en';
     box.closest('.post').dataset.articleLanguage = next;
+    // The button may sit outside the text, in the row under the title.
+    const control = box.closest('.post').querySelector('.article-lang-control');
+    const buttonArea = control || box;
+    if (control) control.dataset.show = next;
     swapTitle(box, current, next);
     if (!reduceMotion.matches) {
-      const oldLabel = box.querySelector(`.article-lang-label[data-for="${current}"]`);
-      const newLabel = box.querySelector(`.article-lang-label[data-for="${next}"]`);
+      const oldLabel = buttonArea.querySelector(`.article-lang-label[data-for="${current}"]`);
+      const newLabel = buttonArea.querySelector(`.article-lang-label[data-for="${next}"]`);
       const clear = 'blur(0px) brightness(1) drop-shadow(0 0 0px currentColor)';
       const peak = 'blur(4px) brightness(1.8) drop-shadow(0 0 5px currentColor)';
-      if (oldLabel && newLabel) {
+      // Phones show the icon only, so there is no label to animate there.
+      if (oldLabel && newLabel && !window.matchMedia('(max-width: 48em)').matches) {
         oldLabel.style.setProperty('display', 'inline', 'important');
         newLabel.style.setProperty('display', 'none', 'important');
         const leaving = oldLabel.animate([{ filter: clear }, { filter: peak }],
@@ -229,14 +269,16 @@
 
   document.addEventListener('click', event => {
     const button = event.target.closest?.('.article-lang-toggle');
-    if (button) swap(button.closest('.article-lang'));
+    if (!button) return;
+    const box = button.closest('.article-lang') || button.closest('.post')?.querySelector('.article-lang');
+    if (box) swap(box);
   });
   // Changing the whole site's language starts every post afresh in that language.
   let siteLanguage = document.documentElement.lang;
   new MutationObserver(() => {
     if (document.documentElement.lang === siteLanguage) return;
     siteLanguage = document.documentElement.lang;
-    document.querySelectorAll('.article-lang[data-show]').forEach(box => delete box.dataset.show);
+    document.querySelectorAll('.article-lang[data-show], .article-lang-control[data-show]').forEach(box => delete box.dataset.show);
     document.querySelectorAll('.article-title[data-show]').forEach(title => delete title.dataset.show);
     document.querySelectorAll('.post[data-article-language]').forEach(post => delete post.dataset.articleLanguage);
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

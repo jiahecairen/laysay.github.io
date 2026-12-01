@@ -458,5 +458,81 @@
   "计划": [
     "Life Planning",
     "计划"
+  ],
+  "cooking": [
+    "Cooking",
+    "做饭"
+  ],
+  "love": [
+    "Love",
+    "爱情"
+  ],
+  "marriage": [
+    "Marriage",
+    "婚姻"
+  ],
+  "daily life": [
+    "Daily Life",
+    "日常"
+  ],
+  "communication": [
+    "Communication",
+    "沟通"
+  ],
+  "subtext": [
+    "Subtext",
+    "言外之意"
+  ],
+  "mind-reading": [
+    "Mind Reading",
+    "读心术"
+  ],
+  "self-reflection": [
+    "Self-Reflection",
+    "自省"
+  ],
+  "homesickness": [
+    "Homesickness",
+    "思乡"
+  ],
+  "mental health": [
+    "Mental Health",
+    "心理健康"
+  ],
+  "study abroad": [
+    "Study Abroad",
+    "留学"
+  ],
+  "self-doubt": [
+    "Self-Doubt",
+    "自我怀疑"
+  ],
+  "dreams": [
+    "Dreams",
+    "梦境"
+  ],
+  "grief": [
+    "Grief",
+    "悲伤"
+  ],
+  "heartbreak": [
+    "Heartbreak",
+    "心碎"
+  ],
+  "loneliness": [
+    "Loneliness",
+    "孤独"
+  ],
+  "numbness": [
+    "Numbness",
+    "麻木"
+  ],
+  "isolation": [
+    "Isolation",
+    "孤立"
+  ],
+  "nightmares": [
+    "Nightmares",
+    "噩梦"
   ]
 }

@@ -1,13 +1,19 @@
-- const articleParts = site_parts(page.content)
+//- The check keeps a preview server that has not been restarted from failing.
+- const shared = typeof site_shared === 'function' ? site_shared(page.content) : { players: '', rest: page.content }
+- const articleParts = site_parts(shared.rest)
+if shared.players
+  .article-shared-player!= shared.players
 if articleParts.zh
   //- Both languages are on the page and one shows at a time. Posts written in Chinese start in
   //- Chinese; the rest follow the site's language until the reader presses the button.
   .article-lang(data-primary=page.primary_language === 'zh-CN' ? 'zh-CN' : 'en')
-    p.article-lang-switch
-      button.article-lang-toggle(type='button')
-        i.fa.fa-language(aria-hidden='true')
-        span.article-lang-label(data-for='en')= 'Chinese version'
-        span.article-lang-label(data-for='zh-CN')= 'English version'
+    //- Layouts without a meta row (pages) keep the button above the text.
+    if typeof switchInMeta === 'undefined' || !switchInMeta
+      p.article-lang-switch
+        button.article-lang-toggle(type='button')
+          i.fa.fa-language(aria-hidden='true')
+          span.article-lang-label(data-for='en')= 'Chinese version'
+          span.article-lang-label(data-for='zh-CN')= 'English version'
     .article-lang-stage
       .article-lang-body(data-article-lang='en' lang='en')!= articleParts.en
       .article-lang-body(data-article-lang='zh-CN' lang='zh-CN')!= articleParts.zh

@@ -1,0 +1,111 @@
+head
+  meta(http-equiv='content-type', content='text/html; charset=utf-8')
+  style.
+    html[lang='en'] [data-site-lang='zh-CN'],
+    html[lang='zh-CN'] [data-site-lang='en'],
+    html[lang='zh-CN'] .site-chinese-version > summary {
+      display: none;
+    }
+    html.dark-mode {
+      background-color: #333;
+      color-scheme: dark;
+    }
+  style!= moon_critical_css()
+  script#moon-palettes(type="application/json")!= JSON.stringify(moon_palettes())
+  script.
+    try {
+      const size = Number(localStorage.getItem('laysay-text-size'));
+      if (size >= 80 && size <= 160) document.documentElement.style.setProperty('--reading-scale', size / 100);
+    } catch {}
+    const languageEntry = /^\/(cn|en)(?:\/|\/index.html)?$/.exec(location.pathname);
+    const explicitLanguage = languageEntry ? (languageEntry[1] === 'cn' ? 'zh-CN' : 'en') : null;
+    if (explicitLanguage) document.documentElement.lang = explicitLanguage;
+    try {
+      if (explicitLanguage) localStorage.setItem('laysay-language', explicitLanguage);
+      const language = explicitLanguage || localStorage.getItem('laysay-language');
+      if (language === 'zh-CN' || language === 'en') document.documentElement.lang = language;
+    } catch {}
+    const moonPalettes = JSON.parse(document.getElementById('moon-palettes').textContent);
+    const selectedMoon = /(?:^|;\s*)moon-theme=([^;]*)/.exec(document.cookie)?.[1];
+    const oldTwilight = /(?:^|;\s*)twilight=enabled(?:;|$)/.test(document.cookie);
+    const moonTheme = selectedMoon || (oldTwilight ? 'last-quarter' : '');
+    if (Object.prototype.hasOwnProperty.call(moonPalettes, moonTheme)) {
+      document.documentElement.dataset.moonTheme = moonTheme;
+      document.documentElement.classList.toggle('dark-mode', moonPalettes[moonTheme].dark);
+    } else if (/(?:^|;\s*)dark=enabled(?:;|$)/.test(document.cookie)) {
+      document.documentElement.classList.add('dark-mode');
+    }
+    // Carry the moons' phase over from the last page, so they keep going instead of restarting.
+    // moon.js steps through the same eight phases, one every 1.5 s.
+    try {
+      const moonPhases = ['waxing-gibbous', 'full', 'waning-gibbous', 'last-quarter',
+        'waning-crescent', 'new', 'waxing-crescent', 'first-quarter'];
+      const saved = JSON.parse(localStorage.getItem('laysay-moon-phase') || 'null');
+      if (saved && Number.isInteger(saved.index) && saved.at > 0) {
+        const elapsed = Math.max(0, Date.now() - saved.at);
+        const index = (saved.index + Math.floor(elapsed / 1500)) % moonPhases.length;
+        window.laysayMoonPhase = {
+          index,
+          wait: 1500 - (elapsed % 1500),
+          emoji: moonPalettes[moonPhases[index]].emoji
+        };
+      }
+    } catch {}
+  meta(content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, viewport-fit=cover', name='viewport')
+  meta(content='yes', name='apple-mobile-web-app-capable')
+  meta(content='black-translucent', name='apple-mobile-web-app-status-bar-style')
+  meta(content='telephone=no', name='format-detection')
+  meta(name='description', content=config.description)
+  meta(name='keywords', content=site_keywords(page))
+  block title
+  script(defer, src=url_for(theme.js) + '/moon.js?v=16')
+  script(defer, src=url_for(theme.js) + '/language.js?v=3')
+  script(defer, src=url_for(theme.js) + '/music-player.js?v=1')
+  script(defer, src=url_for(theme.js) + '/text-size.js?v=2')
+  script(defer, src=url_for(theme.js) + '/sticky-layout.js?v=3')
+  link(rel='stylesheet', type='text/css', href=url_for(theme.css) + '/style.css?v=' + theme.version + '-search-popover-v37')
+  link(rel='stylesheet', href=url_for('css/moon-palettes.css') + '?v=1')
+  link(rel='stylesheet', type='text/css', href='https://unpkg.com/normalize.css')
+  link(rel='stylesheet', type='text/css', href='https://unpkg.com/purecss/build/pure-min.css')
+  link(rel='stylesheet', type='text/css', href='https://unpkg.com/purecss/build/grids-responsive-min.css')
+  link(rel='stylesheet', href='https://unpkg.com/font-awesome@4.7.0/css/font-awesome.min.css')
+  script(type='text/javascript', src='https://unpkg.com/jquery/dist/jquery.min.js')
+  link(rel='icon', type='image/x-icon', href=url_for('favicon.ico') + '?v=nightcat-20261128')
+  if config.feed
+    link(rel='alternate', type=feed_type, href=url_for(config.feed.path))
+  if theme.google_analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=' + theme.google_analytics, async)
+    script.
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '#{theme.google_analytics}');
+
+  if theme.cloudflare_analytics
+    script(defer, src='https://static.cloudflareinsights.com/beacon.min.js', data-cf-beacon=JSON.stringify({ token: String(theme.cloudflare_analytics) }))
+
+  if theme.baidu_analytics
+    script.
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement('script');
+        hm.src = 'https://hm.baidu.com/hm.js?' + '#{theme.baidu_analytics}';
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+        })();
+  if theme.microsoft_clarity
+    script.
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "#{theme.microsoft_clarity}");
+
+  if !(theme.copycode == false && (theme.donate.enable == false && page.donate != true) && theme.post_copyright.enable == false)
+    script(type='text/javascript', src='https://unpkg.com/clipboard/dist/clipboard.min.js')
+    script(type='text/javascript', src='https://unpkg.com/toastr/build/toastr.min.js')
+    link(rel='stylesheet', href='https://unpkg.com/toastr/build/toastr.min.css')
+
+  if theme.dark == true
+    include darkmode.pug
+

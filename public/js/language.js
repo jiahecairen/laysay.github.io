@@ -11,7 +11,6 @@
   const explicitLanguage = languageEntry ? (languageEntry[1] === 'cn' ? 'zh-CN' : 'en') : null;
   let preference = explicitLanguage || readStorage('localStorage', 'laysay-language');
   if (explicitLanguage) storeLanguage('localStorage', 'laysay-language', explicitLanguage);
-  let detected = readStorage('sessionStorage', 'laysay-ip-language');
 
   function readStorage(storage, key) {
     try {
@@ -51,34 +50,14 @@
     }
   }
 
-  async function autoDetect() {
-    if (preference || detected ||
-        ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return;
-    try {
-      const response = await fetch('/cdn-cgi/trace', {
-        cache: 'no-store',
-        signal: AbortSignal.timeout(2500)
-      });
-      if (!response.ok) return;
-      const country = /^loc=([A-Z]{2})\r?$/m.exec(await response.text());
-      if (!country || country[1] === 'XX') return;
-      detected = country[1] === 'CN' ? 'zh-CN' : 'en';
-      storeLanguage('sessionStorage', 'laysay-ip-language', detected);
-      if (!preference) show(detected);
-    } catch {
-      // English is the fallback when the IP country is unavailable.
-    }
-  }
-
-  show(preference || detected || 'en');
+  // Chinese is the default; a reader's own choice (selector or /en/ entry) is remembered.
+  show(preference || 'zh-CN');
   if (selector) {
-    selector.value = preference || 'auto';
+    selector.value = preference || 'zh-CN';
     selector.addEventListener('change', () => {
-      preference = selector.value === 'auto' ? null : selector.value;
+      preference = selector.value;
       storeLanguage('localStorage', 'laysay-language', preference);
-      show(preference || detected || 'en');
-      autoDetect();
+      show(preference);
     });
   }
-  autoDetect();
 })();

@@ -18,6 +18,7 @@ recovery_source_url: "http://sqc.im/index.php/archives/51"
 ---
 <!-- wp-recovery-image: chronology-20261128; confidence: high -->
 ![异乡生活](/images/wp-recovered/yemao-chronology-20261128/2014/11/01.png)
+(此篇作者本人好友王费隐)
 
 很多人对于出国的朋友都很羡慕，一会可以去德国，一会可以去法国，能攀山，可下海。但其实一定程度上来说，这都是表象，因为其实每个出国的国人都有内心的痛，一般说来分为几种：
 

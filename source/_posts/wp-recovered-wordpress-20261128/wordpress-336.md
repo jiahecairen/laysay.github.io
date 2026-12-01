@@ -19,6 +19,7 @@ recovery_source_url: "http://sqc.im/index.php/archives/336"
 ---
 <!-- wp-recovery-image: chronology-20261128; confidence: high -->
 ![爱与牺牲](/images/wp-recovered/yemao-chronology-20261128/2014/12/hKViPxgDRGuiGns6wv5S_IMG_5317.jpg)
+(此篇作者本人好友王费隐)
 
 人是精子，因为从一出生就意味着牺牲，牺牲了千千万万留下了一个。这跟男人是一样的，似乎社会上也是这样男人都是牺牲过亿亿万万。
 
