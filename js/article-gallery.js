@@ -4,7 +4,7 @@
 // zoom). Only the pictures of the language on show are included.
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const SCOPE = '.post-content';
+  const SCOPE = '.post-content, [data-gallery]';
   const SKIP = '.nofancybox, .emoji, pre, code, .article-lang-switch, .music-player';
   const root = document.documentElement;
 
@@ -33,7 +33,7 @@
   // Give every article picture a caption from its alt text (as the old viewer did) and make
   // it reachable from the keyboard.
   function prepare() {
-    for (const img of document.querySelectorAll(`${SCOPE} img`)) {
+    for (const img of document.querySelectorAll('.post-content img, [data-gallery] img')) {
       if (!isPicture(img) || img.dataset.galleryReady) continue;
       img.dataset.galleryReady = '1';
       img.tabIndex = 0;

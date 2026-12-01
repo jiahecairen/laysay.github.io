@@ -3726,3 +3726,211 @@ html.lb-open {
     transition: none;
   }
 }
+.moments {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 0 3rem;
+}
+.moments .moments-title {
+  margin: 0.4rem 0 1.2rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--moon-heading, #555);
+}
+.moments .moments-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.35rem;
+  position: relative;
+}
+.moments .moments-list::before {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  top: 0.4rem;
+  bottom: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: linear-gradient(to bottom, transparent, var(--moon-border, #ddd) 1.2rem, var(--moon-border, #ddd) calc(100% - 2rem), transparent);
+}
+.moments .moments-month {
+  position: relative;
+  margin: 1.6rem 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--moon-muted, #777);
+}
+.moments .moments-month:first-child {
+  margin-top: 0;
+}
+.moments .moment {
+  position: relative;
+  margin: 0 0 1.9rem;
+}
+.moments .moment::before {
+  content: "";
+  position: absolute;
+  left: -1.35rem;
+  top: 0.32rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--moon-accent, #356b9b);
+  background: var(--moon-background, #fff);
+}
+.moments .moment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--moon-muted, #777);
+}
+.moments .moment-day {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--moon-heading, #555);
+}
+.moments .moment-time {
+  font-variant-numeric: tabular-nums;
+}
+.moments .moment-place::before {
+  content: "· ";
+}
+.moments .moment-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--moon-text, #444);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.moments .moment-text:not(.is-open) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+}
+.moments .moment-text a {
+  color: var(--moon-link, #356b9b);
+}
+.moments .moment-more {
+  margin: 0.2rem 0 0;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--moon-link, #356b9b);
+  cursor: pointer;
+}
+.moments .moment-grid {
+  display: grid;
+  gap: 4px;
+  margin-top: 0.6rem;
+  max-width: 100%;
+}
+.moments .moment-grid-one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 78%;
+}
+.moments .moment-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 78%;
+}
+.moments .moment-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.moments .moment-cell {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--moon-surface, #f0f0f0);
+}
+.moments .moment-cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  cursor: zoom-in;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.moments .moment-cell.is-loaded img {
+  opacity: 1;
+}
+.moments .moment-cell.is-broken img {
+  display: none;
+}
+.moments .moment-cell.is-broken::after {
+  content: "⌀";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--moon-muted, #999);
+}
+.moments .moment-grid-one .moment-cell {
+  aspect-ratio: 4/3;
+  max-height: 70vh;
+}
+.moments .moments-status {
+  min-height: 1.5rem;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--moon-muted, #888);
+}
+.moments .moments-status.is-loading::after {
+  content: "";
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--moon-border, #ccc);
+  border-top-color: var(--moon-accent, #356b9b);
+  border-radius: 50%;
+  animation: moments-spin 0.8s linear infinite;
+  vertical-align: middle;
+}
+.moments .moments-status.is-loading {
+  font-size: 0;
+}
+.moments .moments-retry {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--moon-border, #ccc);
+  border-radius: 1rem;
+  background: none;
+  font: inherit;
+  color: var(--moon-link, #356b9b);
+  cursor: pointer;
+}
+
+@keyframes moments-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media screen and (max-width: 48em) {
+  .moments {
+    padding-right: 0.1rem;
+  }
+  .moments .moment-grid-one,
+  .moments .moment-grid-two {
+    max-width: 88%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moments .moment-cell img {
+    transition: none;
+  }
+  .moments .moments-status.is-loading::after {
+    animation-duration: 2.4s;
+  }
+}
