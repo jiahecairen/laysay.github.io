@@ -76,6 +76,7 @@
             <img class="lb-image" alt="" draggable="false">
             <video class="lb-video" playsinline webkit-playsinline preload="metadata" loop disablepictureinpicture hidden></video>
             <span class="lb-bigplay" aria-hidden="true"></span>
+            <div class="lb-progress" aria-hidden="true"><div class="lb-progress-fill"></div></div>
             <div class="lb-controls">
               <button type="button" class="lb-mute" aria-label="${say('mute')}">
                 <svg class="lb-ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -121,6 +122,7 @@
       seek: el.querySelector('.lb-seek'),
       seekFill: el.querySelector('.lb-seek-fill'),
       seekKnob: el.querySelector('.lb-seek-knob'),
+      progressFill: el.querySelector('.lb-progress-fill'),
       muted: false,
       hideTimer: 0,
       caption: el.querySelector('.lb-caption'),
@@ -163,6 +165,7 @@
     const words = picture.dataset.caption || picture.alt || '';
     view.caption.textContent = words;
     view.caption.hidden = !words;
+    view.el.classList.toggle('has-words', !!words);
     view.thumbs.forEach((thumb, i) => {
       thumb.classList.toggle('is-current', i === next);
       thumb.setAttribute('aria-current', i === next ? 'true' : 'false');
@@ -256,6 +259,7 @@
     view.time.textContent = clock(video.currentTime);
     view.length.textContent = clock(length);
     view.seekFill.style.width = (ratio * 100) + '%';
+    view.progressFill.style.width = (ratio * 100) + '%';
     view.seekKnob.style.left = (ratio * 100) + '%';
     view.seek.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
     view.photo.classList.toggle('is-paused', video.paused);

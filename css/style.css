@@ -3598,8 +3598,37 @@ html.lb-open {
   display: none;
 }
 
-.lb.has-video .lb-caption {
+.lb-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
   display: none;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.lb-progress-fill {
+  width: 0;
+  height: 100%;
+  background: #fff;
+}
+
+.lb-photo.is-video .lb-progress {
+  display: block;
+}
+
+.lb-photo.is-video.show-controls .lb-progress,
+.lb-photo.is-video.is-paused .lb-progress {
+  opacity: 0;
+}
+
+.lb.has-words .lb-video {
+  width: min(100vw - var(--lb-side) * 2 - (var(--lb-rail) + var(--lb-mat)) * 2, (100vh - var(--lb-top) - var(--lb-strip) - 40px - 100px - (var(--lb-rail) + var(--lb-mat)) * 2) * var(--vr, 1.7778));
+  width: min(100vw - var(--lb-side) * 2 - (var(--lb-rail) + var(--lb-mat)) * 2, (100dvh - var(--lb-top) - var(--lb-strip) - 40px - 100px - (var(--lb-rail) + var(--lb-mat)) * 2) * var(--vr, 1.7778));
 }
 
 .lb-video {
