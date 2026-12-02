@@ -80,63 +80,46 @@
     return node;
   }
 
+  // The picture grid. A video is the first cell (its poster with a play badge); like the pictures
+  // it opens in the gallery, which plays it.
   function pictures(moment) {
-    const count = moment.images.length;
+    const items = [];
+    const clips = moment.videos || [];
+    clips.forEach(video => items.push({ src: video.poster, video }));
+    moment.images.forEach(item => items.push(typeof item === 'string' ? { src: item } : item));
+    const count = items.length;
     const grid = el('div', `moment-grid moment-grid-${count === 1 ? 'one' : count === 2 || count === 4 ? 'two' : 'three'}`);
-    moment.images.forEach((item, i) => {
-      const { src, focus } = typeof item === 'string' ? { src: item } : item;
+    // A lone video keeps its own shape (within limits) instead of the portrait crop of a lone picture.
+    const lone = count === 1 ? clips[0] : null;
+    if (lone && lone.width && lone.height) {
+      const ratio = Math.min(1.78, Math.max(0.56, lone.width / lone.height));
+      grid.style.setProperty('--ratio', ratio.toFixed(4));
+      grid.classList.add(ratio < 1 ? 'is-tall' : 'is-wide');
+    }
+    items.forEach((item, i) => {
       const cell = el('div', 'moment-cell');
       const img = new Image();
-      img.src = src;
-      // Crop the square thumbnail around the subject the author marked (left% top%).
-      if (focus) img.style.objectPosition = focus;
+      img.src = item.src || '';
       img.alt = '';
       // The gallery shows the words of the moment over the picture.
       if (moment.text) img.dataset.caption = moment.text;
+      if (item.video) {
+        img.dataset.video = item.video.src;
+        if (item.video.width && item.video.height) img.dataset.ratio = (item.video.width / item.video.height).toFixed(4);
+        cell.classList.add('is-video');
+        cell.append(el('span', 'moment-video-icon'));
+      }
+      // Crop the square thumbnail around the subject the author marked (left% top%).
+      if (item.focus) img.style.objectPosition = item.focus;
       img.loading = i < 3 && !seen.size ? 'eager' : 'lazy';
       img.decoding = 'async';
       img.addEventListener('load', () => cell.classList.add('is-loaded'), { once: true });
       img.addEventListener('error', () => { cell.classList.add('is-broken'); }, { once: true });
       if (img.complete && img.naturalWidth) cell.classList.add('is-loaded');
-      cell.append(img);
+      cell.prepend(img);
       grid.append(cell);
     });
     return grid;
-  }
-
-  // A short video: a poster with a play button; the video itself is only fetched on tap.
-  function videoBlock(video) {
-    const wrap = el('div', 'moment-video');
-    const ratio = video.width && video.height ? video.width / video.height : 16 / 9;
-    wrap.style.setProperty('--ratio', ratio.toFixed(4));
-    wrap.classList.add(ratio < 1 ? 'is-tall' : 'is-wide');
-    const button = el('button', 'moment-video-play');
-    button.type = 'button';
-    button.setAttribute('aria-label', t('Play video', '播放视频'));
-    if (video.poster) {
-      const img = new Image();
-      img.src = video.poster;
-      img.alt = '';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      button.append(img);
-    }
-    button.append(el('span', 'moment-video-icon'));
-    button.addEventListener('click', () => {
-      const player = document.createElement('video');
-      player.src = video.src;
-      player.controls = true;
-      player.autoplay = true;
-      player.playsInline = true;
-      player.setAttribute('playsinline', '');
-      player.preload = 'auto';
-      if (video.poster) player.poster = video.poster;
-      button.replaceWith(player);
-      const started = player.play && player.play();
-      if (started && started.catch) started.catch(() => {});
-    });
-    wrap.append(button);
-    return wrap;
   }
 
   function body(moment) {
@@ -178,14 +161,13 @@
     const side = moment.date === lastDate ? el('div', 'moment-date is-repeat') : dateColumn(moment);
     lastDate = moment.date;
     const main = el('div', 'moment-main');
-    const hasPictures = moment.images.length > 0 || !!moment.video;
+    const hasPictures = moment.images.length > 0 || (moment.videos || []).length > 0;
     if (moment.text) {
       const text = body(moment);
       text.classList.toggle('is-bare', !hasPictures);
       main.append(text);
     }
-    if (moment.video) main.append(videoBlock(moment.video));
-    else if (hasPictures) main.append(pictures(moment));
+    if (hasPictures) main.append(pictures(moment));
     const meta = el('div', 'moment-meta');
     const time = el('time', 'moment-time', moment.clock);
     time.dateTime = `${moment.date}T${moment.clock}`;
@@ -235,11 +217,6 @@
     if (next > pages) finish();
     else if (!failed && sentinel.getBoundingClientRect().top < window.innerHeight + 600) load();
   }
-
-  // Only one video plays at a time.
-  list.addEventListener('play', event => {
-    list.querySelectorAll('video').forEach(other => { if (other !== event.target) other.pause(); });
-  }, true);
 
   const observer = new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) load();

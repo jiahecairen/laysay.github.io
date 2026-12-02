@@ -70,6 +70,7 @@
         <figure class="lb-frame">
           <div class="lb-photo">
             <img class="lb-image" alt="" draggable="false">
+            <video class="lb-video" controls playsinline preload="metadata" hidden></video>
             <figcaption class="lb-caption" hidden></figcaption>
           </div>
         </figure>
@@ -80,7 +81,7 @@
     const thumbs = pictures.map((picture, index) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'lb-thumb';
+      button.className = 'lb-thumb' + (picture.dataset.video ? ' is-video' : '');
       button.setAttribute('role', 'listitem');
       button.setAttribute('aria-label', (picture.alt || '') + ' ' + (index + 1) + '/' + pictures.length);
       const image = document.createElement('img');
@@ -98,6 +99,7 @@
       frame: el.querySelector('.lb-frame'),
       photo: el.querySelector('.lb-photo'),
       image: el.querySelector('.lb-image'),
+      video: el.querySelector('.lb-video'),
       caption: el.querySelector('.lb-caption'),
       count: el.querySelector('.lb-count'),
       strip,
@@ -131,6 +133,8 @@
     view.index = next;
     const picture = view.pictures[next];
     const src = sourceOf(picture);
+    const videoSrc = picture.dataset.video || '';
+    view.video.pause();
     view.count.textContent = count > 1 ? `${next + 1} / ${count}` : '';
     const words = picture.dataset.caption || picture.alt || '';
     view.caption.textContent = words;
@@ -155,6 +159,20 @@
       view.image.src = src;
       view.image.alt = picture.alt || picture.dataset.caption || '';
       resetZoom(view);
+      view.photo.classList.toggle('is-video', !!videoSrc);
+      view.image.hidden = !!videoSrc;
+      view.video.hidden = !videoSrc;
+      if (videoSrc) {
+        view.video.style.setProperty('--vr', picture.dataset.ratio || '1.7778');
+        view.video.poster = src;
+        if (view.video.getAttribute('src') !== videoSrc) view.video.src = videoSrc;
+        // Playing starts straight away; where the browser wants a tap first, the controls are there.
+        const started = view.video.play && view.video.play();
+        if (started && started.catch) started.catch(() => {});
+      } else if (view.video.getAttribute('src')) {
+        view.video.removeAttribute('src');
+        view.video.load();
+      }
       view.frame.classList.remove('is-loading');
       if (way === 0) enter(view);
       else if (animated) {
@@ -241,6 +259,7 @@
     const view = gallery;
     if (!view) return;
     gallery = null;
+    view.video.pause();
     view.el.classList.remove('is-open');
     const done = () => {
       view.el.remove();
@@ -311,6 +330,9 @@
     el.addEventListener('pointerdown', event => {
       // Anywhere on the dark stage works, not only on the picture itself.
       if (!event.target.closest('.lb-stage') || event.target.closest('.lb-nav')) return;
+      // The bottom strip of a video is its own controls (scrubbing, volume): leave it alone.
+      const player = event.target.closest('video');
+      if (player && event.clientY > player.getBoundingClientRect().bottom - 64) return;
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (pointers.size === 1) drag = { x: event.clientX, y: event.clientY, start: performance.now(), mode: null, startZoom: { ...view.zoom } };
       else drag = null;
@@ -377,7 +399,9 @@
       } else if (!mode && event.type === 'pointerup') {
         // A tap: twice in quick succession toggles zoom around the tapped spot.
         const now = performance.now();
-        if (now - lastTap < 320 && lastTapAt && Math.hypot(event.clientX - lastTapAt.x, event.clientY - lastTapAt.y) < 30) {
+        if (!view.video.hidden) {
+          lastTap = 0;
+        } else if (now - lastTap < 320 && lastTapAt && Math.hypot(event.clientX - lastTapAt.x, event.clientY - lastTapAt.y) < 30) {
           zoomAt(event.clientX, event.clientY, view.zoom.scale > 1 ? 1 : 2.4);
           lastTap = 0;
         } else {
@@ -390,6 +414,7 @@
     el.addEventListener('pointercancel', release);
     // A mouse wheel over the picture zooms it; anywhere else it is ignored.
     photo.addEventListener('wheel', event => {
+      if (!view.video.hidden) return;
       event.preventDefault();
       const scale = Math.min(5, Math.max(1, view.zoom.scale * (event.deltaY < 0 ? 1.18 : 1 / 1.18)));
       zoomAt(event.clientX, event.clientY, scale);
