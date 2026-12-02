@@ -146,9 +146,9 @@
 
     const animated = way !== 0 && !reduceMotion.matches && !!view.frame.animate;
     let loaded = false;
-    let left = !animated;
     const place = () => {
-      if (ticket !== view.ticket || !loaded || !left) return;
+      // Wait for the picture itself, and for the old one to be out of the way.
+      if (ticket !== view.ticket || !loaded || view.leaving) return;
       clearTimeout(slow);
       view.frame.getAnimations().forEach(a => a.cancel());
       view.frame.style.transform = '';
@@ -166,14 +166,19 @@
         ], { duration: 300, easing: 'cubic-bezier(.22, .8, .25, 1)' });
       }
     };
+    view.place = place;
     const slow = setTimeout(() => { if (ticket === view.ticket) view.frame.classList.add('is-loading'); }, 160);
-    if (animated) {
-      // The current picture slides off from wherever the finger left it.
+    // The picture on screen leaves once, from wherever it is right now (mid-way in, or under
+    // the finger). Further requests while it is leaving only change which picture comes next,
+    // so pressing an arrow key quickly lands on the latest picture instead of replaying the exit.
+    if (animated && !view.leaving) {
+      const x = new DOMMatrix(getComputedStyle(view.frame).transform).m41 || from;
+      view.leaving = true;
       view.frame.getAnimations().forEach(a => a.cancel());
-      view.frame.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${-way * window.innerWidth}px)` }],
+      view.frame.animate([{ transform: `translateX(${x}px)` }, { transform: `translateX(${-way * window.innerWidth}px)` }],
         { duration: 190, easing: 'cubic-bezier(.4, 0, .6, 1)', fill: 'forwards' });
       view.frame.style.transform = '';
-      setTimeout(() => { left = true; place(); }, 190);
+      setTimeout(() => { view.leaving = false; if (view.place) view.place(); }, 190);
     }
     const load = new Image();
     load.decoding = 'async';
@@ -183,7 +188,7 @@
     load.onerror = ready;
     load.src = src;
     // A picture that never arrives should not leave the gallery stuck.
-    setTimeout(() => { loaded = true; left = true; place(); }, 6000);
+    setTimeout(() => { loaded = true; view.leaving = false; place(); }, 6000);
   }
 
   // The first picture grows out of the one that was clicked.
@@ -304,9 +309,9 @@
     };
 
     el.addEventListener('pointerdown', event => {
-      if (!event.target.closest('.lb-photo')) return;
+      // Anywhere on the dark stage works, not only on the picture itself.
+      if (!event.target.closest('.lb-stage') || event.target.closest('.lb-nav')) return;
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      photo.setPointerCapture?.(event.pointerId);
       if (pointers.size === 1) drag = { x: event.clientX, y: event.clientY, start: performance.now(), mode: null, startZoom: { ...view.zoom } };
       else drag = null;
     });
@@ -335,9 +340,15 @@
         drag.mode = 'pan';
         return;
       }
-      if (!drag.mode && Math.hypot(dx, dy) > 8) drag.mode = Math.abs(dx) > Math.abs(dy) ? 'swipe' : 'dismiss';
-      if (drag.mode === 'swipe') frame.style.transform = `translateX(${dx}px)`;
-      if (drag.mode === 'dismiss') {
+      if (!drag.mode && Math.hypot(dx, dy) > 8) {
+        drag.mode = Math.abs(dx) > Math.abs(dy) ? 'swipe' : 'dismiss';
+        // Only a real swipe takes over the pointer, so a plain tap still reaches its button.
+        el.setPointerCapture?.(event.pointerId);
+        // A picture still gliding in or out is not dragged; the swipe just counts when released.
+        drag.follow = frame.getAnimations().length === 0;
+      }
+      if (drag.mode === 'swipe' && drag.follow) frame.style.transform = `translateX(${dx}px)`;
+      if (drag.mode === 'dismiss' && drag.follow) {
         frame.style.transform = `translateY(${Math.max(dy, 0)}px) scale(${1 - Math.min(Math.abs(dy) / 900, .15)})`;
         el.style.setProperty('--lb-fade', String(1 - Math.min(Math.max(dy, 0) / 380, 0.7)));
       }
@@ -351,17 +362,18 @@
       const dy = event.clientY - drag.y;
       const quick = performance.now() - drag.start < 260;
       const mode = drag.mode;
+      const followed = drag.follow;
       drag = null;
       el.style.removeProperty('--lb-fade');
       const swipeAway = mode === 'swipe' && (Math.abs(dx) > 70 || (quick && Math.abs(dx) > 28));
       // A committed swipe keeps the picture where the finger left it; show() slides it on from there.
       if (!swipeAway) frame.style.transform = '';
       if (mode === 'swipe') {
-        if (swipeAway) show(view, view.index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, dx);
-        else if (!reduceMotion.matches && frame.animate) frame.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
+        if (swipeAway) show(view, view.index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, followed ? dx : 0);
+        else if (followed && !reduceMotion.matches && frame.animate) frame.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
       } else if (mode === 'dismiss') {
         if (dy > 110 || (quick && dy > 50)) close();
-        else if (!reduceMotion.matches && frame.animate) frame.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
+        else if (followed && !reduceMotion.matches && frame.animate) frame.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
       } else if (!mode && event.type === 'pointerup') {
         // A tap: twice in quick succession toggles zoom around the tapped spot.
         const now = performance.now();

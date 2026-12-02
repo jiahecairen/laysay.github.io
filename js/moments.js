@@ -104,6 +104,41 @@
     return grid;
   }
 
+  // A short video: a poster with a play button; the video itself is only fetched on tap.
+  function videoBlock(video) {
+    const wrap = el('div', 'moment-video');
+    const ratio = video.width && video.height ? video.width / video.height : 16 / 9;
+    wrap.style.setProperty('--ratio', ratio.toFixed(4));
+    wrap.classList.add(ratio < 1 ? 'is-tall' : 'is-wide');
+    const button = el('button', 'moment-video-play');
+    button.type = 'button';
+    button.setAttribute('aria-label', t('Play video', '播放视频'));
+    if (video.poster) {
+      const img = new Image();
+      img.src = video.poster;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      button.append(img);
+    }
+    button.append(el('span', 'moment-video-icon'));
+    button.addEventListener('click', () => {
+      const player = document.createElement('video');
+      player.src = video.src;
+      player.controls = true;
+      player.autoplay = true;
+      player.playsInline = true;
+      player.setAttribute('playsinline', '');
+      player.preload = 'auto';
+      if (video.poster) player.poster = video.poster;
+      button.replaceWith(player);
+      const started = player.play && player.play();
+      if (started && started.catch) started.catch(() => {});
+    });
+    wrap.append(button);
+    return wrap;
+  }
+
   function body(moment) {
     const wrap = el('div', 'moment-text-wrap');
     const text = el('p', 'moment-text');
@@ -143,13 +178,14 @@
     const side = moment.date === lastDate ? el('div', 'moment-date is-repeat') : dateColumn(moment);
     lastDate = moment.date;
     const main = el('div', 'moment-main');
-    const hasPictures = moment.images.length > 0;
+    const hasPictures = moment.images.length > 0 || !!moment.video;
     if (moment.text) {
       const text = body(moment);
       text.classList.toggle('is-bare', !hasPictures);
       main.append(text);
     }
-    if (hasPictures) main.append(pictures(moment));
+    if (moment.video) main.append(videoBlock(moment.video));
+    else if (hasPictures) main.append(pictures(moment));
     const meta = el('div', 'moment-meta');
     const time = el('time', 'moment-time', moment.clock);
     time.dateTime = `${moment.date}T${moment.clock}`;
@@ -199,6 +235,11 @@
     if (next > pages) finish();
     else if (!failed && sentinel.getBoundingClientRect().top < window.innerHeight + 600) load();
   }
+
+  // Only one video plays at a time.
+  list.addEventListener('play', event => {
+    list.querySelectorAll('video').forEach(other => { if (other !== event.target) other.pause(); });
+  }, true);
 
   const observer = new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) load();
