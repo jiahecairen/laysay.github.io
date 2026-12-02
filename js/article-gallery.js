@@ -318,10 +318,12 @@
     };
 
     const clampPan = () => {
+      // A zoomed picture may use the whole stage, not just the box the small picture occupied.
+      const stage = view.el.querySelector('.lb-stage');
       const natural = view.image.offsetWidth * view.zoom.scale;
       const naturalHeight = view.image.offsetHeight * view.zoom.scale;
-      const limitX = Math.max(0, (natural - photo.clientWidth) / 2);
-      const limitY = Math.max(0, (naturalHeight - photo.clientHeight) / 2);
+      const limitX = Math.max(0, (natural - stage.clientWidth) / 2);
+      const limitY = Math.max(0, (naturalHeight - stage.clientHeight) / 2);
       view.zoom.x = Math.min(limitX, Math.max(-limitX, view.zoom.x));
       view.zoom.y = Math.min(limitY, Math.max(-limitY, view.zoom.y));
       applyZoom(view);

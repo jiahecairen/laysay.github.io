@@ -3473,6 +3473,7 @@ html.lb-open {
 
 .lb-close,
 .lb-nav {
+  z-index: 3;
   border: 0;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 50%;
@@ -3598,11 +3599,16 @@ html.lb-open {
 }
 
 .lb-photo.is-video .lb-caption {
-  top: 0;
-  bottom: auto;
-  pointer-events: none;
-  padding: clamp(10px, 2.2vmin, 20px) clamp(12px, 2.6vmin, 26px) clamp(18px, 3.2vmin, 34px);
-  background: linear-gradient(rgba(8, 8, 12, 0.72), rgba(8, 8, 12, 0.55) 72%, rgba(8, 8, 12, 0));
+  display: none;
+}
+
+.lb-stage {
+  overflow: hidden;
+}
+
+.lb-photo.is-zoomed {
+  overflow: visible;
+  box-shadow: none;
 }
 
 .lb-photo.is-zoomed .lb-image {
