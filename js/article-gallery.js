@@ -14,7 +14,11 @@
     next: ['Next picture', '下一张'],
     open: ['View picture', '查看图片'],
     gallery: ['Picture gallery', '图片相册'],
-    pictures: ['Pictures', '图片列表']
+    pictures: ['Pictures', '图片列表'],
+    mute: ['Mute', '静音'],
+    unmute: ['Sound on', '开启声音'],
+    play: ['Play', '播放'],
+    seek: ['Seek', '播放进度']
   };
   const say = key => text[key][root.lang === 'zh-CN' ? 1 : 0];
 
@@ -70,10 +74,20 @@
         <figure class="lb-frame">
           <div class="lb-photo">
             <img class="lb-image" alt="" draggable="false">
-            <video class="lb-video" controls playsinline preload="metadata" hidden></video>
-            <figcaption class="lb-caption" hidden></figcaption>
+            <video class="lb-video" playsinline webkit-playsinline preload="metadata" loop disablepictureinpicture hidden></video>
+            <span class="lb-bigplay" aria-hidden="true"></span>
+            <div class="lb-controls">
+              <button type="button" class="lb-mute" aria-label="${say('mute')}">
+                <svg class="lb-ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg class="lb-ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+              <span class="lb-time">0:00</span>
+              <div class="lb-seek" role="slider" aria-label="${say('seek')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="lb-seek-fill"></div><div class="lb-seek-knob"></div></div>
+              <span class="lb-length">0:00</span>
+            </div>
           </div>
         </figure>
+        <figcaption class="lb-caption" hidden></figcaption>
         <button type="button" class="lb-nav lb-next" aria-label="${say('next')}"><span aria-hidden="true">&#8250;</span></button>
       </div>
       <div class="lb-strip" role="list" aria-label="${say('pictures')}"></div>`;
@@ -100,6 +114,15 @@
       photo: el.querySelector('.lb-photo'),
       image: el.querySelector('.lb-image'),
       video: el.querySelector('.lb-video'),
+      controls: el.querySelector('.lb-controls'),
+      mute: el.querySelector('.lb-mute'),
+      time: el.querySelector('.lb-time'),
+      length: el.querySelector('.lb-length'),
+      seek: el.querySelector('.lb-seek'),
+      seekFill: el.querySelector('.lb-seek-fill'),
+      seekKnob: el.querySelector('.lb-seek-knob'),
+      muted: false,
+      hideTimer: 0,
       caption: el.querySelector('.lb-caption'),
       count: el.querySelector('.lb-count'),
       strip,
@@ -117,6 +140,7 @@
     const { scale, x, y } = view.zoom;
     view.image.style.transform = scale === 1 ? '' : `translate(${x}px, ${y}px) scale(${scale})`;
     view.photo.classList.toggle('is-zoomed', scale > 1);
+    view.el.classList.toggle('is-zoomed', scale > 1);
   }
 
   function resetZoom(view) {
@@ -150,28 +174,37 @@
 
     const animated = way !== 0 && !reduceMotion.matches && !!view.frame.animate;
     let loaded = false;
+    let placed = false;
     const place = () => {
-      // Wait for the picture itself, and for the old one to be out of the way.
-      if (ticket !== view.ticket || !loaded || view.leaving) return;
+      // Wait for the picture itself, and for the old one to be out of the way. Once it is on
+      // screen this request is done: the 6 s fallback below must not play the slide again.
+      if (placed || ticket !== view.ticket || !loaded || view.leaving) return;
+      placed = true;
       clearTimeout(slow);
+      clearTimeout(fallback);
       view.frame.getAnimations().forEach(a => a.cancel());
       view.frame.style.transform = '';
       view.image.src = src;
       view.image.alt = picture.alt || picture.dataset.caption || '';
       resetZoom(view);
       view.photo.classList.toggle('is-video', !!videoSrc);
+      view.el.classList.toggle('has-video', !!videoSrc);
       view.image.hidden = !!videoSrc;
       view.video.hidden = !videoSrc;
       if (videoSrc) {
         view.video.style.setProperty('--vr', picture.dataset.ratio || '1.7778');
         view.video.poster = src;
+        view.video.loop = true;
+        view.video.muted = view.muted;
         if (view.video.getAttribute('src') !== videoSrc) view.video.src = videoSrc;
-        // Playing starts straight away; where the browser wants a tap first, the controls are there.
-        const started = view.video.play && view.video.play();
-        if (started && started.catch) started.catch(() => {});
-      } else if (view.video.getAttribute('src')) {
-        view.video.removeAttribute('src');
-        view.video.load();
+        view.photo.classList.remove('show-controls');
+        startVideo(view);
+      } else {
+        view.photo.classList.remove('show-controls');
+        if (view.video.getAttribute('src')) {
+          view.video.removeAttribute('src');
+          view.video.load();
+        }
       }
       view.frame.classList.remove('is-loading');
       if (way === 0) enter(view);
@@ -206,7 +239,111 @@
     load.onerror = ready;
     load.src = src;
     // A picture that never arrives should not leave the gallery stuck.
-    setTimeout(() => { loaded = true; view.leaving = false; place(); }, 6000);
+    const fallback = setTimeout(() => { loaded = true; view.leaving = false; place(); }, 6000);
+  }
+
+  // ---- The video player: our own controls instead of the phone's, so nothing sits over the
+  // picture until it is tapped. Tap = play/pause, the bar seeks, the speaker mutes.
+  const clock = seconds => {
+    const whole = Math.max(0, Math.floor(seconds || 0));
+    return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+  };
+
+  function syncPlayer(view) {
+    const video = view.video;
+    const length = Number.isFinite(video.duration) ? video.duration : 0;
+    const ratio = length ? Math.min(1, video.currentTime / length) : 0;
+    view.time.textContent = clock(video.currentTime);
+    view.length.textContent = clock(length);
+    view.seekFill.style.width = (ratio * 100) + '%';
+    view.seekKnob.style.left = (ratio * 100) + '%';
+    view.seek.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+    view.photo.classList.toggle('is-paused', video.paused);
+    const silent = video.muted || video.volume === 0;
+    view.mute.classList.toggle('is-muted', silent);
+    view.mute.setAttribute('aria-label', say(silent ? 'unmute' : 'mute'));
+  }
+
+  // Show the controls; while the video plays they fade away again after a moment.
+  function revealControls(view) {
+    clearTimeout(view.hideTimer);
+    view.photo.classList.add('show-controls');
+    if (!view.video.paused && !view.seeking) {
+      view.hideTimer = setTimeout(() => view.photo.classList.remove('show-controls'), 2400);
+    }
+  }
+
+  function togglePlayback(view) {
+    const video = view.video;
+    if (video.hidden) return;
+    if (video.paused) {
+      const started = video.play();
+      if (started && started.catch) started.catch(() => {});
+    } else {
+      video.pause();
+    }
+    syncPlayer(view);
+    revealControls(view);
+  }
+
+  // Autoplay. Where the browser refuses sound without a tap, it plays muted and the speaker shows.
+  function startVideo(view) {
+    const video = view.video;
+    syncPlayer(view);
+    const attempt = video.play();
+    if (attempt && attempt.catch) {
+      attempt.catch(() => {
+        if (video.muted) return;
+        video.muted = true;
+        view.muted = true;
+        const again = video.play();
+        if (again && again.catch) again.catch(() => {});
+        syncPlayer(view);
+        revealControls(view);
+      });
+    }
+  }
+
+  function wirePlayer(view) {
+    const { video, seek } = view;
+    ['timeupdate', 'durationchange', 'loadedmetadata', 'play', 'pause', 'volumechange'].forEach(name =>
+      video.addEventListener(name, () => syncPlayer(view)));
+    video.addEventListener('pause', () => { if (!video.hidden) revealControls(view); });
+    view.mute.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted && video.volume === 0) video.volume = 1;
+      view.muted = video.muted;
+      syncPlayer(view);
+      revealControls(view);
+    });
+    const seekTo = event => {
+      const box = seek.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+      if (Number.isFinite(video.duration)) video.currentTime = ratio * video.duration;
+      syncPlayer(view);
+    };
+    seek.addEventListener('pointerdown', event => {
+      event.stopPropagation();
+      seek.setPointerCapture?.(event.pointerId);
+      view.seeking = true;
+      clearTimeout(view.hideTimer);
+      seekTo(event);
+    });
+    seek.addEventListener('pointermove', event => { if (view.seeking) seekTo(event); });
+    const done = event => {
+      if (!view.seeking) return;
+      view.seeking = false;
+      seek.releasePointerCapture?.(event.pointerId);
+      revealControls(view);
+    };
+    seek.addEventListener('pointerup', done);
+    seek.addEventListener('pointercancel', done);
+    seek.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      event.stopPropagation();
+      video.currentTime = Math.max(0, video.currentTime + (event.key === 'ArrowUp' ? 5 : -5));
+    });
   }
 
   // The first picture grows out of the one that was clicked.
@@ -242,6 +379,7 @@
     document.querySelectorAll('.body_container').forEach(node => { node.inert = true; });
     view.el.classList.toggle('lb-single', pictures.length === 1);
     wire(view);
+    wirePlayer(view);
     show(view, start, 0);
     requestAnimationFrame(() => view.el.classList.add('is-open'));
     view.el.querySelector('.lb-close').focus({ preventScroll: true });
@@ -332,9 +470,7 @@
     el.addEventListener('pointerdown', event => {
       // Anywhere on the dark stage works, not only on the picture itself.
       if (!event.target.closest('.lb-stage') || event.target.closest('.lb-nav')) return;
-      // The bottom strip of a video is its own controls (scrubbing, volume): leave it alone.
-      const player = event.target.closest('video');
-      if (player && event.clientY > player.getBoundingClientRect().bottom - 64) return;
+      if (event.target.closest('.lb-controls')) return;
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (pointers.size === 1) drag = { x: event.clientX, y: event.clientY, start: performance.now(), mode: null, startZoom: { ...view.zoom } };
       else drag = null;
@@ -403,6 +539,7 @@
         const now = performance.now();
         if (!view.video.hidden) {
           lastTap = 0;
+          togglePlayback(view);
         } else if (now - lastTap < 320 && lastTapAt && Math.hypot(event.clientX - lastTapAt.x, event.clientY - lastTapAt.y) < 30) {
           zoomAt(event.clientX, event.clientY, view.zoom.scale > 1 ? 1 : 2.4);
           lastTap = 0;
@@ -426,6 +563,11 @@
 
   document.addEventListener('keydown', event => {
     if (!gallery) return;
+    if (event.key === ' ' && !gallery.video.hidden && !event.target.closest('button, .lb-seek')) {
+      event.preventDefault();
+      togglePlayback(gallery);
+      return;
+    }
     const keys = { Escape: () => close(), ArrowLeft: () => show(gallery, gallery.index - 1, -1), ArrowRight: () => show(gallery, gallery.index + 1, 1),
       Home: () => show(gallery, 0, -1), End: () => show(gallery, gallery.pictures.length - 1, 1) };
     if (!keys[event.key]) return;
