@@ -4212,7 +4212,6 @@ html.lb-open {
 .moments-pin {
   position: fixed;
   top: 0;
-  left: max(18px, env(safe-area-inset-left, 0px));
   z-index: 90;
   writing-mode: vertical-rl;
   font-size: 1.35rem;
@@ -4235,7 +4234,6 @@ html.lb-open {
 
 @media screen and (max-width: 48em) {
   .moments-pin {
-    left: max(3px, env(safe-area-inset-left, 0px));
     font-size: 0.82rem;
   }
   .moments .moment {

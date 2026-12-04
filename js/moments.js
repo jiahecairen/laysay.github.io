@@ -235,6 +235,8 @@
     queued = false;
     const top = Math.max(0, header ? header.getBoundingClientRect().bottom : 0) + 12;
     pin.style.top = `${top}px`;
+    // Right beside the timeline, not at the far edge of a wide window.
+    pin.style.left = `${Math.max(3, box.getBoundingClientRect().left - pin.offsetWidth - 6)}px`;
     const bottom = top + pin.offsetHeight;
     let current = null;
     let meeting = false;
