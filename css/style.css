@@ -4209,7 +4209,35 @@ html.lb-open {
     transform: rotate(360deg);
   }
 }
+.moments-pin {
+  position: fixed;
+  top: 0;
+  left: max(18px, env(safe-area-inset-left, 0px));
+  z-index: 90;
+  writing-mode: vertical-rl;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--moon-muted, #8c8c8c);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.moments-pin.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+
 @media screen and (max-width: 48em) {
+  .moments-pin {
+    left: max(3px, env(safe-area-inset-left, 0px));
+    font-size: 0.82rem;
+  }
   .moments .moment {
     grid-template-columns: 3.1rem minmax(0, 1fr);
     column-gap: 0.7rem;
@@ -4226,7 +4254,9 @@ html.lb-open {
 }
 @media (prefers-reduced-motion: reduce) {
   .moments .moment-cell img,
-  .moments .moments-year-chevron {
+  .moments .moments-year-chevron,
+  .moments-pin,
+  .moments-pin.is-shown {
     transition: none;
   }
   .moments .moments-status.is-loading::after {

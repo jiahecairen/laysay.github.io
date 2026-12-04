@@ -69,6 +69,7 @@
       inner.hidden = !open;
     });
     section.append(head, inner);
+    section.dataset.year = year;
     list.append(section);
     return inner;
   }
@@ -221,6 +222,48 @@
   const observer = new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) load();
   }, { rootMargin: '0px 0px 700px 0px' });
+
+  // Once a year heading has scrolled away, the bare year stays at the top left, turned a quarter.
+  // It fades out while the next heading passes that spot and comes back with the new year.
+  const pin = el('div', 'moments-pin');
+  pin.setAttribute('aria-hidden', 'true');
+  document.body.append(pin);
+  const header = document.getElementById('header');
+  let queued = false;
+
+  function updatePin() {
+    queued = false;
+    const top = Math.max(0, header ? header.getBoundingClientRect().bottom : 0) + 12;
+    pin.style.top = `${top}px`;
+    const bottom = top + pin.offsetHeight;
+    let current = null;
+    let meeting = false;
+    for (const section of list.querySelectorAll('.moments-year')) {
+      const head = section.firstElementChild.getBoundingClientRect();
+      if (head.bottom <= top) current = section;
+      else {
+        meeting = head.top < bottom + 12;
+        break;
+      }
+    }
+    // The old number keeps its text while it fades out.
+    const show = Boolean(current) && !meeting && current.getBoundingClientRect().bottom > bottom;
+    if (show) pin.textContent = current.dataset.year;
+    pin.classList.toggle('is-shown', show);
+  }
+
+  function queuePin() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(updatePin);
+  }
+
+  addEventListener('scroll', queuePin, { passive: true });
+  addEventListener('resize', queuePin);
+  // Loading more, folding a year or opening long text all change where the headings are.
+  new ResizeObserver(queuePin).observe(box);
+  // Give the empty label a height before the first measurement.
+  pin.textContent = '0000';
 
   try {
     const first = JSON.parse(document.getElementById('moments-first').textContent);
