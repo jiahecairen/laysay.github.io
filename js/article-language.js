@@ -15,7 +15,7 @@
   // Chinese can break after any character, as usual.
   function split(body) {
     const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
-      acceptNode: node => !node.textContent.trim() || node.parentElement.closest('pre, code, script, style, svg, mjx-container')
+      acceptNode: node => !node.textContent.trim() || node.parentElement.closest('pre, script, style, svg, mjx-container')
         ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
     });
     const range = document.createRange();
@@ -81,18 +81,38 @@
   }
 
   // Pictures and other blocks that are not made of letters.
-  const blocks = body => [...body.querySelectorAll('img, video, iframe, table, pre, hr')].filter(el => onScreen(el.getBoundingClientRect()));
+  const blocks = (body, skip = []) => [...body.querySelectorAll('img, video, iframe, table, pre, hr')]
+    .filter(el => onScreen(el.getBoundingClientRect()) && !skip.some(box => box.contains(el)));
+
+  // Code boxes look the same in both languages, so they do not drift away: each one stays
+  // on show and glides straight up or down to where its twin sits in the other language.
+  // Boxed passages (callouts, quotes): the frame stays as one box that glides and resizes to
+  // its twin, while the words inside drift like the rest of the text.
+  const frameBoxes = body => [...body.querySelectorAll('.note-callout, blockquote')].filter(el => !el.parentElement.closest('.note-callout, blockquote'));
+  const FRAME_PROPS = ['backgroundColor', 'borderRadius', 'boxShadow',
+    ...['Top', 'Right', 'Bottom', 'Left'].flatMap(side => [`border${side}Width`, `border${side}Style`, `border${side}Color`])];
+  function hideFrame(el) {
+    el.style.setProperty('background-color', 'transparent', 'important');
+    el.style.setProperty('border-color', 'transparent', 'important');
+    el.style.setProperty('box-shadow', 'none', 'important');
+  }
+  function showFrame(el) {
+    ['background-color', 'border-color', 'box-shadow'].forEach(prop => el.style.removeProperty(prop));
+  }
+
+  const codeBoxes = body => [...body.querySelectorAll('figure.highlight, pre')].filter(el => !el.parentElement.closest('figure.highlight, pre'));
 
   // The marks that are not letters: bullets and list numbers (through --deco, see the CSS)
   // and the lines, borders and tinted backgrounds around headings, quotes, tables and code.
   // The two languages put them at different heights, so the old ones fade away before the
   // new ones fade in, and the two sets are never both on show.
-  function fadeMarks(body, appearing, options) {
+  function fadeMarks(body, appearing, options, skip = [], frameEls = []) {
     const clear = 'rgba(0, 0, 0, 0)';
     const runs = [];
     const frames = (shown, hidden) => (appearing ? [hidden, shown] : [shown, hidden]);
     for (const el of body.querySelectorAll('*')) {
       if (!onScreen(el.getBoundingClientRect())) continue;
+      if (frameEls.includes(el) || skip.some(box => box.contains(el))) continue;
       const style = getComputedStyle(el);
       const shown = {};
       const hidden = {};
@@ -211,13 +231,29 @@
 
     const stage = from.parentElement;
     const oldHeight = from.offsetHeight;
+    // Pair the code boxes only when both languages have the same number of them.
+    const oldCode = codeBoxes(from);
+    const newCode = codeBoxes(to);
+    const pairs = oldCode.length && oldCode.length === newCode.length ? oldCode.map((el, i) => [el, newCode[i]]) : [];
+    const oldSkip = pairs.map(pair => pair[0]);
+    const newSkip = pairs.map(pair => pair[1]);
+    const oldTops = pairs.map(([el]) => el.getBoundingClientRect().top);
+    const oldFrames = frameBoxes(from);
+    const newFrames = frameBoxes(to);
+    const framePairs = oldFrames.length && oldFrames.length === newFrames.length ? oldFrames.map((el, i) => [el, newFrames[i]]) : [];
+    const stageRect = () => from.parentElement.getBoundingClientRect();
+    const relRect = el => { const r = el.getBoundingClientRect(), s0 = stageRect(); return { top: r.top - s0.top, left: r.left - s0.left, width: r.width, height: r.height }; };
+    const frameStart = framePairs.map(([el]) => {
+      const cs = getComputedStyle(el);
+      return { rect: relRect(el), style: Object.fromEntries(FRAME_PROPS.map(prop => [prop, cs[prop]])) };
+    });
     from.classList.add('is-swapping');
     to.classList.add('is-swapping');
     // Measured and faded before the text is split, while everything is still in place.
-    const oldMarks = fadeMarks(from, false, { duration: 240, easing: 'ease-out', fill: 'forwards' });
+    const oldMarks = fadeMarks(from, false, { duration: 240, easing: 'ease-out', fill: 'forwards' }, oldSkip, framePairs.map(pair => pair[0]));
     const old = split(from);
     const delays = old.letters.map(letter => wave(letter.getBoundingClientRect()) + Math.random() * 60);
-    const oldBlocks = blocks(from);
+    const oldBlocks = blocks(from, oldSkip);
     // Lift the old text out of the flow, exactly where it was, so the new can form beneath.
     from.classList.add('is-leaving');
     box.dataset.show = next;
@@ -243,14 +279,40 @@
       [{ height: `${oldHeight}px`, clipPath: clip }, { height: `${to.offsetHeight}px`, clipPath: clip }],
       { duration: 760, delay: 160, easing: 'cubic-bezier(.6, 0, .25, 1)', fill: 'both' }
     );
+    // Each code box: hide the leaving one at once and slide its twin from the old height.
+    const glides = pairs.map(([leaving, arriving], i) => {
+      leaving.style.visibility = 'hidden';
+      const dy = oldTops[i] - arriving.getBoundingClientRect().top;
+      return arriving.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }],
+        { duration: 760, delay: 160, easing: 'cubic-bezier(.6, 0, .25, 1)', fill: 'both' });
+    });
+    // One stand-in frame per boxed passage, behind the words, moving from the old box to the new.
+    const ghosts = framePairs.map(([leaving, arriving], i) => {
+      const end = relRect(arriving);
+      const start = frameStart[i].rect;
+      const ghost = document.createElement('div');
+      ghost.setAttribute('aria-hidden', 'true');
+      Object.assign(ghost.style, frameStart[i].style, {
+        position: 'absolute', zIndex: '-1', pointerEvents: 'none', boxSizing: 'border-box', margin: '0',
+        top: `${end.top}px`, left: `${end.left}px`, width: `${end.width}px`, height: `${end.height}px`
+      });
+      stage.prepend(ghost);
+      hideFrame(leaving);
+      hideFrame(arriving);
+      ghost.animate([
+        { top: `${start.top}px`, left: `${start.left}px`, width: `${start.width}px`, height: `${start.height}px` },
+        { top: `${end.top}px`, left: `${end.left}px`, width: `${end.width}px`, height: `${end.height}px` }
+      ], { duration: 760, delay: 160, easing: 'cubic-bezier(.6, 0, .25, 1)', fill: 'both' });
+      return ghost;
+    });
     // The new marks wait until the old ones have gone and the new words are arriving.
-    const newMarks = fadeMarks(to, true, { duration: 480, delay: 640, easing: 'ease-in-out', fill: 'backwards' });
+    const newMarks = fadeMarks(to, true, { duration: 480, delay: 640, easing: 'ease-in-out', fill: 'backwards' }, newSkip, framePairs.map(pair => pair[1]));
     const fresh = split(to);
     const runs = fresh.letters.map((letter, index) => letter.animate([
       { transform: `translate(${-way * 16}px, ${index % 2 ? 5 : -5}px)`, opacity: 0 },
       { transform: 'translate(0, 0)', opacity: 1 }
     ], { duration: 420, delay: 300 + wave(letter.getBoundingClientRect()), easing: 'ease-out', fill: 'backwards' }));
-    for (const block of blocks(to)) {
+    for (const block of blocks(to, newSkip)) {
       block.animate([{ opacity: 0, transform: `translateX(${-way * 40}px)` }, { opacity: 1, transform: 'none' }],
         { duration: 520, delay: 380, easing: 'ease-out', fill: 'backwards' });
     }
@@ -258,7 +320,10 @@
     setTimeout(() => {
       from.classList.remove('is-leaving');
       for (const block of oldBlocks) block.getAnimations().forEach(animation => animation.cancel());
-      [...runs, ...oldMarks, ...newMarks, resize].forEach(animation => animation.cancel());
+      [...runs, ...oldMarks, ...newMarks, ...glides, resize].forEach(animation => animation.cancel());
+      oldSkip.forEach(el => el.style.removeProperty('visibility'));
+      ghosts.forEach(ghost => ghost.remove());
+      framePairs.flat().forEach(showFrame);
       from.classList.remove('is-swapping');
       to.classList.remove('is-swapping');
       old.restore();
