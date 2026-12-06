@@ -3,10 +3,11 @@
 (function () {
   'use strict';
   const D3 = 'https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js';
-  const COLORS = { learning: '#f59e0b', passed: '#3b82f6', mastered: '#8b5cf6' };
   const LABELS = {
-    en: { learning: 'Learning', passed: 'Passed', mastered: 'Mastered', ghost: 'Not learned', partly: ' (partly simulated)', unpublished: ' (not learned yet)' },
-    zh: { learning: '学习中', passed: '已通过', mastered: '已掌握', ghost: '未学习', partly: '（部分模拟）', unpublished: '（还没学）' },
+    en: { learned: 'Learned', learning: 'Learning', ghost: 'Not learned', notes: ' notes', unpublished: ' (not learned yet)',
+          details: 'Graph details', basics: 'Overview', notesN: 'Notes', subjects: 'Subjects', links: 'Links', updated: 'Last updated', states: 'Status' },
+    zh: { learned: '学过', learning: '学习中', ghost: '未学习', notes: ' 篇', unpublished: '（还没学）',
+          details: '图谱详情', basics: '基础信息', notesN: '笔记', subjects: '门类', links: '关联', updated: '最近更新', states: '状态' },
   };
   // Follow the article's language button if there is one, else the site language.
   const lang = () => {
@@ -57,8 +58,29 @@
       .notes-graph g.is-ghost text{pointer-events:none}
       .notes-graph line{stroke:rgba(128,128,128,.35);stroke-width:1}
       .notes-graph .dim{opacity:.15}
-      .notes-graph .ng-region path{stroke-width:1.2;pointer-events:none}
-      .notes-graph .ng-region text{font-size:13px;font-weight:600;letter-spacing:.04em;pointer-events:none}
+      .notes-graph g.is-hub text{font-size:13px;font-weight:600;letter-spacing:.03em}
+      .notes-graph g.is-focus text{font-weight:700}
+      .notes-graph line.spoke{stroke-opacity:.45}
+      .notes-graph line.cross{stroke-dasharray:4 3}
+      .ng-panel{position:absolute;top:52px;right:10px;width:230px;max-height:calc(100% - 100px);overflow:auto;box-sizing:border-box;padding:12px 14px;border:1px solid rgba(128,128,128,.25);border-radius:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);font-size:13px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+      .ng-panel[hidden]{display:none}
+      html.dark-mode .ng-panel{background:rgba(30,30,30,.92)}
+      .ng-panel-head{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+      .ng-panel-head button{border:0;background:none;color:inherit;font-size:18px;line-height:1;cursor:pointer;opacity:.55;padding:0 2px}
+      .ng-panel h4{margin:12px 0 6px;padding:0;border:0;font-size:13px;font-weight:600}
+      .ng-panel h4 span{opacity:.5;font-weight:normal}
+      .ng-panel dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0}
+      .ng-panel dt{opacity:.55;font-weight:normal;margin:0}
+      .ng-panel dd{margin:0}
+      .ng-chips{display:flex;flex-wrap:wrap;gap:6px}
+      .ng-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--c,rgba(128,128,128,.35));border-radius:999px;background:none;color:inherit;font:inherit;font-size:12px;padding:2px 9px;cursor:pointer}
+      .ng-chip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c)}
+      .ng-chip span{opacity:.6}
+      .ng-chip.on{background:var(--c);border-color:var(--c);color:#fff}
+      .ng-chip.on i{background:#fff}
+      .ng-chip.on span{opacity:.85}
+      .ng-chip.off{opacity:.4;text-decoration:line-through}
+      @media (max-width:560px){.ng-panel{top:auto;bottom:36px;left:8px;right:8px;width:auto;max-height:45%}.notes-graph-bar [data-act=zin],.notes-graph-bar [data-act=zout]{display:none}}
       .notes-graph-legend{position:absolute;left:8px;bottom:8px;font-size:12px;display:flex;flex-wrap:wrap;gap:2px}
       .notes-graph-legend button{border:0;background:none;color:inherit;font:inherit;padding:3px 6px;border-radius:6px;cursor:pointer;opacity:.8}
       .notes-graph-legend button:hover{background:rgba(128,128,128,.15)}
@@ -89,214 +111,283 @@
     });
   }
 
-  // A note's mini graph: every node of its subject (falls back to its neighbours).
-  function subgraph(data, focus) {
-    const me = data.nodes.find(n => n.id === focus);
-    if (me && me.subject) {
-      const keep = new Set(data.nodes.filter(n => n.subject === me.subject).map(n => n.id));
-      return {
-        nodes: data.nodes.filter(n => keep.has(n.id)),
-        links: data.links.filter(l => keep.has(l.source) && keep.has(l.target)),
-      };
-    }
-    const keep = new Set([focus]);
-    data.links.forEach(l => {
-      if (l.source === focus) keep.add(l.target);
-      if (l.target === focus) keep.add(l.source);
+  // ---- Subjects start as one big node; clicking one opens its skills around it. ----
+  // Colour = subject. Solid = learned (passed or mastered), coloured ring = learning,
+  // grey ring = not learned yet.
+  const learned = d => d.status === 'passed' || d.status === 'mastered';
+  const stateOf = d => d.ghost ? 'ghost' : learned(d) ? 'learned' : 'learning';
+  const STATES = ['learned', 'learning', 'ghost'];
+  const GREY = 'rgba(150,150,150,.85)';
+  const cjkWidth = s => [...String(s || '')].reduce((n, c) => n + (/[⺀-￿]/.test(c) ? 12 : 7), 0);
+
+  function model(all) {
+    const SUBJ = subjects(all);
+    const notes = all.nodes.map(n => Object.assign({}, n));
+    const byId = new Map(notes.map(n => [n.id, n]));
+    // A ghost without a subject joins the subject of a note that links to it.
+    notes.forEach(n => {
+      if (n.subject) return;
+      const l = all.links.find(l => l.source === n.id || l.target === n.id);
+      const other = l && byId.get(l.source === n.id ? l.target : l.source);
+      if (other && other.subject) n.subject = other.subject;
     });
-    return {
-      nodes: data.nodes.filter(n => keep.has(n.id)),
-      links: data.links.filter(l => keep.has(l.source) && keep.has(l.target)),
-    };
+    const deg = new Map();
+    all.links.forEach(l => [l.source, l.target].forEach(id => deg.set(id, (deg.get(id) || 0) + 1)));
+    const hubs = new Map([...SUBJ.values()].map(s => [s.zh, { id: 'subject:' + s.zh, hub: true, subject: s.zh, s }]));
+    return { SUBJ, notes, byId, hubs, deg, links: all.links };
   }
 
   function render(d3, el, all) {
     const focus = el.dataset.focus;
-    const g0 = focus ? subgraph(all, focus) : all;
-    const nodes = g0.nodes.map(n => Object.assign({}, n));
-    const links = g0.links.map(l => Object.assign({}, l));
-    const w = el.clientWidth, h = el.clientHeight;
+    const M = model(all);
+    const mine = focus && M.byId.get(focus);
+    const only = mine && mine.subject;              // a note's mini graph: just its subject, opened
+    const open = new Set(only ? [only] : []);
+    if (only) { const hub = M.hubs.get(only); hub.x = hub.fx = 0; hub.y = hub.fy = 0; }   // skills spread around it
+    if (!focus) {
+      const want = decodeURIComponent(location.hash.slice(1));
+      M.SUBJ.forEach(s => { if (want && (want === s.zh || want === s.en)) open.add(s.zh); });
+    }
+    const hidden = new Set();                       // states filtered out
+    let showLabels = true, query = '', panelOpen = () => false, refresh = () => {};
+    const W = el.clientWidth, H = el.clientHeight;
+    const top = focus ? 12 : 56, bottom = focus ? 12 : 40;
 
-    const adj = new Map(nodes.map(n => [n.id, new Set([n.id])]));
-    links.forEach(l => { adj.get(l.source).add(l.target); adj.get(l.target).add(l.source); });
-
-    const svg = d3.select(el).append('svg').attr('viewBox', [-w / 2, -h / 2, w, h]);
+    const svg = d3.select(el).append('svg').attr('viewBox', [-W / 2, -H / 2, W, H]);
     const root = svg.append('g');
-    const regionG = root.append('g');
+    const linkG = root.append('g'), nodeG = root.append('g');
+    let fitK = 1;
     // Plain wheel scrolls the page; pinch (ctrlKey) or ⌘/Ctrl+wheel zooms; drag pans.
-    const zoom = d3.zoom().scaleExtent([0.2, 4])
+    const zoom = d3.zoom().scaleExtent([0.15, 4])
       .filter(e => (e.type !== 'wheel' || e.ctrlKey || e.metaKey) && !e.button)
-      .on('zoom', e => root.attr('transform', e.transform));
+      .on('zoom', e => {
+        root.attr('transform', e.transform);
+        // Zooming well out by hand folds every subject back into its big node.
+        if (e.sourceEvent && !only && open.size && e.transform.k < fitK * 0.55) { open.clear(); update({ fit: false }); }
+      });
     svg.call(zoom).on('dblclick.zoom', null);
 
-    const link = root.append('g').selectAll('line').data(links).join('line');
-    const node = root.append('g').selectAll('g').data(nodes).join('g')
-      .attr('class', d => d.ghost ? 'is-ghost' : 'is-note')
-      .style('cursor', d => d.ghost ? 'default' : 'pointer');
+    const color = d => (M.SUBJ.get(d.subject) || { color: '#888' }).color;
+    const tag = d => d.hub ? subjectName(d.s) + (open.has(d.subject) ? '' : ' · ' + d.s.n) : name(d);
+    const labelWidth = d => cjkWidth(tag(d));
+    const r = d => d.hub ? 16 + 5 * Math.sqrt(d.s.n || 1) : d.ghost ? 5 : d.id === focus ? 10 : 6 + Math.min(M.deg.get(d.id) || 0, 5);
+    const matches = d => !!query && !d.hub && [d.title, d.title_zh].some(t => String(t || '').toLowerCase().includes(query));
+    const labelShown = d => d.hub || showLabels || matches(d);
 
-    // Rough label width (CJK ≈ 12px, Latin ≈ 7px) so long titles don't overlap.
-    const labelWidth = d => [...String(name(d) || '')].reduce((n, c) => n + (/[\u2e80-\uffff]/.test(c) ? 12 : 7), 0);
-    const r = d => d.ghost ? 4 : d.id === focus ? 9 : 6 + Math.min(adj.get(d.id).size, 6);
-    node.append('circle')
-      .attr('r', r)
-      .attr('fill', d => d.ghost ? 'transparent' : COLORS[d.status] || COLORS.learning)
-      .attr('stroke', d => d.ghost ? 'rgba(150,150,150,.8)' : null)
-      .attr('stroke-width', d => d.ghost ? 1.5 : null)
-      ;
-    const text = node.append('text').attr('text-anchor', 'middle').attr('dy', d => r(d) + 14);
-    const tip = node.append('title');
-
-    // One soft background region per subject, drawn around its nodes and their labels.
-    const SUBJ = subjects(all);
-    const present = [...SUBJ.values()].filter(s => nodes.some(n => n.subject === s.zh));
-    const region = regionG.selectAll('g').data(present).join('g').attr('class', 'ng-region');
-    region.append('path')
-      .attr('fill', s => s.color).attr('fill-opacity', 0.08)
-      .attr('stroke', s => s.color).attr('stroke-opacity', 0.35);
-    const regionText = region.append('text').attr('text-anchor', 'middle').style('fill', s => s.color);
-    const PAD = 26;
-    const curve = d3.line().curve(d3.curveCatmullRomClosed.alpha(0.5));
-    function cloud(list) {
-      const pts = [];
-      list.forEach(d => {
-        const rr = r(d) + PAD, half = labelWidth(d) / 2 + 14;
-        for (let a = 0; a < 12; a++) pts.push([d.x + rr * Math.cos(a * Math.PI / 6), d.y + rr * Math.sin(a * Math.PI / 6)]);
-        pts.push([d.x - half, d.y + r(d) + 26], [d.x + half, d.y + r(d) + 26], [d.x - half, d.y + r(d) + 4], [d.x + half, d.y + r(d) + 4]);
+    // Visible nodes and links for the current open/hidden state.
+    function build() {
+      const nodes = [], links = [], seen = new Map();
+      M.hubs.forEach((hub, s) => { if (!only || s === only) nodes.push(hub); });
+      M.notes.forEach(n => {
+        if (n.subject ? open.has(n.subject) && !hidden.has(stateOf(n)) : !only) nodes.push(n);
       });
-      return pts;
-    }
-    let shown = () => true;   // replaced by the toolbar's filters on the full graph
-    const regionBox = new Map();
-    function drawRegions() {
-      region.each(function (s) {
-        const list = nodes.filter(n => n.subject === s.zh && shown(n));
-        const g = d3.select(this);
-        if (!list.length) { g.style('display', 'none'); regionBox.delete(s.zh); return; }
-        const hull = d3.polygonHull(cloud(list));
-        g.style('display', null);
-        g.select('path').attr('d', curve(hull));
-        const x0 = d3.min(hull, p => p[0]), x1 = d3.max(hull, p => p[0]);
-        const y0 = d3.min(hull, p => p[1]), y1 = d3.max(hull, p => p[1]);
-        regionBox.set(s.zh, [x0, y0 - 22, x1, y1]);
-        g.select('text').attr('x', (x0 + x1) / 2).attr('y', y0 - 8);
+      const vis = new Set(nodes);
+      nodes.forEach(n => { if (!n.hub && n.subject) links.push({ key: 'spoke:' + n.id, source: M.hubs.get(n.subject), target: n, spoke: true }); });
+      // A link to a note that isn't shown goes to its subject's node instead (merged, thicker).
+      const rep = n => {
+        if (!n) return null;
+        if (vis.has(n)) return n;
+        const hub = n.subject && M.hubs.get(n.subject);
+        return hub && vis.has(hub) ? hub : null;
+      };
+      M.links.forEach(l => {
+        const a = rep(M.byId.get(l.source)), b = rep(M.byId.get(l.target));
+        if (!a || !b || a === b) return;
+        if ((a.hub && a.subject === b.subject) || (b.hub && b.subject === a.subject)) return;
+        const key = [a.id, b.id].sort().join('|');
+        const e = seen.get(key);
+        if (e) e.weight++;
+        else { const x = { key, source: a, target: b, weight: 1, cross: a.subject !== b.subject }; seen.set(key, x); links.push(x); }
       });
+      return { nodes, links };
     }
 
-    const label = () => {
-      const L = LABELS[lang()];
-      text.text(name);
-      tip.text(d => d.ghost ? full(d) + L.unpublished : full(d) + ' · ' + (L[d.status] || d.status));
-      regionText.text(subjectName);
-    };
-    label();
-    relabelers.push(label);
+    const sim = d3.forceSimulation().stop()
+      .force('link', d3.forceLink().distance(l => l.spoke ? 60 + r(l.source) + r(l.target) : l.cross ? 150 + r(l.source) + r(l.target) : 80)
+        .strength(l => l.spoke ? 0.8 : l.cross ? 0.08 : 0.04))
+      .force('charge', d3.forceManyBody().strength(d => d.hub ? -700 : -220))
+      .force('x', d3.forceX().strength(0.05))
+      .force('y', d3.forceY().strength(0.05))
+      .force('collide', d3.forceCollide().radius(d => Math.max(r(d) + 16, labelWidth(d) / 2 + 6)).strength(0.9));
 
-    node.on('click', (e, d) => { if (!d.ghost && d.id !== focus) location.href = d.url; })
-      .on('mouseenter', (e, d) => {
-        const near = adj.get(d.id);
-        node.classed('dim', n => !near.has(n.id));
-        link.classed('dim', l => l.source.id !== d.id && l.target.id !== d.id);
-      })
-      .on('mouseleave', () => restore());
-    let restore = () => { node.classed('dim', false); link.classed('dim', false); };
-
-    // Each subject gathers around its own centre; nodes of different subjects keep apart,
-    // so the regions don't overlap (links across subjects stay).
-    const R = present.length > 1 ? 70 + 18 * Math.sqrt(nodes.length) : 0;
-    const centre = new Map(present.map((s, i) => [s.zh, [R * Math.cos(2 * Math.PI * i / present.length), R * Math.sin(2 * Math.PI * i / present.length)]]));
-    const cx = d => (centre.get(d.subject) || [0, 0])[0], cy = d => (centre.get(d.subject) || [0, 0])[1];
-    const apart = alpha => {
-      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j];
-        if (!a.subject || !b.subject || a.subject === b.subject) continue;
-        let dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 1;
-        const min = 90 + (labelWidth(a) + labelWidth(b)) / 4;
-        if (dist >= min) continue;
-        const k = (min - dist) / dist * alpha * 0.5;
-        a.vx -= dx * k; a.vy -= dy * k; b.vx += dx * k; b.vy += dy * k;
-      }
-    };
-    const sim = d3.forceSimulation(nodes)
-      .force('link', d3.forceLink(links).id(d => d.id).distance(l => l.source.subject && l.source.subject === l.target.subject ? (focus ? 90 : 120) : 200).strength(l => l.source.subject === l.target.subject ? 0.7 : 0.15))
-      .force('charge', d3.forceManyBody().strength(focus ? -260 : -380))
-      .force('x', d3.forceX(cx).strength(d => d.subject ? 0.12 : 0.04))
-      .force('y', d3.forceY(cy).strength(d => d.subject ? 0.12 : 0.04))
-      .force('apart', apart)
-      .force('collide', d3.forceCollide().radius(d => Math.max(r(d) + 26, labelWidth(d) / 2 + 8)).strength(0.9));
-
-    node.call(d3.drag().clickDistance(4)
-      .on('start', (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
-      .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
-      .on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
-
-    const draw = () => {
-      link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
-      node.attr('transform', d => `translate(${d.x},${d.y})`);
-      drawRegions();
-    };
-    // Settle the layout before showing it (no spinning start), then frame it once.
-    sim.stop();
-    for (let i = 0, n = Math.ceil(Math.log(sim.alphaMin()) / Math.log(1 - sim.alphaDecay())); i < n; i++) sim.tick();
-    draw();
+    let nodeSel = nodeG.selectAll('g'), linkSel = linkG.selectAll('line'), cur = [], adj = new Map();
+    function draw() {
+      linkSel.each(function (l) {
+        // Stop at the circle's edge so hollow rings stay clean inside.
+        const s = l.source, t = l.target, dx = t.x - s.x, dy = t.y - s.y, len = Math.hypot(dx, dy) || 1;
+        const a = r(s) + 1, b = r(t) + 1;
+        this.setAttribute('x1', s.x + dx / len * a); this.setAttribute('y1', s.y + dy / len * a);
+        this.setAttribute('x2', t.x - dx / len * b); this.setAttribute('y2', t.y - dy / len * b);
+      });
+      nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
+    }
     sim.on('tick', draw);
 
-    // view.visible / view.labelShown are replaced by the toolbar's filters on the full graph.
-    const view = { visible: () => true, labelShown: () => true, top: focus ? 12 : 56, bottom: focus ? 12 : 40 };
-    function fit(duration = 0) {
-      const vis = nodes.filter(view.visible);
-      if (!vis.length) return;
-      const half = d => (view.labelShown(d) ? labelWidth(d) / 2 : 10) + 16;
-      let x0 = d3.min(vis, d => d.x - half(d)), x1 = d3.max(vis, d => d.x + half(d));
-      let y0 = d3.min(vis, d => d.y - r(d)) - 12, y1 = d3.max(vis, d => d.y + r(d)) + 26;
-      let [rx0, ry0, rx1, ry1] = [x0, y0, x1, y1];
-      regionBox.forEach(b => { rx0 = Math.min(rx0, b[0]); ry0 = Math.min(ry0, b[1]); rx1 = Math.max(rx1, b[2]); ry1 = Math.max(ry1, b[3]); });
-      x0 = rx0 - 4; x1 = rx1 + 4; y0 = ry0 - 4; y1 = ry1 + 4;
-      const k = Math.min(1.6, w / (x1 - x0), (h - view.top - view.bottom) / (y1 - y0));
-      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      const t = d3.zoomIdentity.translate(-cx * k, -cy * k + (view.top - view.bottom) / 2).scale(k);
-      (duration ? svg.transition().duration(duration) : svg).call(zoom.transform, t);
+    const drag = d3.drag().clickDistance(4)
+      .on('start', (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+      .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
+      .on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; });
+
+    function toggle(subject) {
+      if (open.has(subject)) { open.delete(subject); update(); }
+      else { open.add(subject); update({ focus: subject }); }
     }
-    fit();
 
-    if (!focus) toolbar(d3, el, { svg, zoom, node, link, text, nodes, fit, view, setRestore: f => { restore = f; },
-      setShown: f => { shown = f; drawRegions(); } });
-  }
+    function update(o = {}) {
+      sim.stop();
+      d3.select(el).interrupt('lay');
+      const { nodes, links } = build();
+      const was = new Set(cur), hubList = [...M.hubs.keys()];
+      nodes.forEach(n => {
+        const hub = !n.hub && M.hubs.get(n.subject);
+        if (!was.has(n) && hub && hub.x != null) {      // newly shown: grows out of its subject
+          n.x = hub.x + (Math.random() - 0.5) * 10; n.y = hub.y + (Math.random() - 0.5) * 10;
+        } else if (n.x == null) {
+          const i = Math.max(0, hubList.indexOf(n.subject)), a = 2 * Math.PI * i / hubList.length - Math.PI / 2;
+          const R = n.hub && hubList.length > 1 && !only ? 150 : 0;
+          n.x = R * Math.cos(a) + (n.hub ? 0 : Math.random() * 20 - 10); n.y = R * Math.sin(a) + (n.hub ? 0 : Math.random() * 20 - 10);
+        }
+        n.vx = n.vy = 0;
+      });
+      const start = new Map(nodes.map(n => [n, [n.x, n.y]]));
+      // Settle the new layout first (no wobbling), then animate from the old positions to it.
+      sim.nodes(nodes); sim.force('link').links(links);
+      sim.alpha(cur.length ? 0.8 : 1);
+      for (let i = 0; i < 180; i++) sim.tick();
+      sim.alpha(0);
+      const end = new Map(nodes.map(n => [n, [n.x, n.y]]));
+      adj = new Map(nodes.map(n => [n.id, new Set([n.id])]));
+      links.forEach(l => { adj.get(l.source.id).add(l.target.id); adj.get(l.target.id).add(l.source.id); });
 
-  // Full graph controls: search, zoom, show all, labels, status filters (legend), fullscreen.
-  const UI = {
-    en: { search: 'Search notes…', zin: 'Zoom in', zout: 'Zoom out', all: 'Show all (reset view and filters)',
-          labels: 'Show / hide labels', full: 'Full screen', filter: 'Click to show / hide' },
-    zh: { search: '搜索笔记…', zin: '放大', zout: '缩小', all: '显示全部（重置视图和筛选）',
-          labels: '显示 / 隐藏标签', full: '全屏', filter: '点击显示 / 隐藏' },
-  };
+      const DUR = o.animate === false ? 0 : 450;
+      linkSel = linkG.selectAll('line').data(links, l => l.key)
+        .join(en => en.append('line').style('opacity', 0), up => up, ex => ex.remove())
+        .attr('class', l => l.spoke ? 'spoke' : l.cross ? 'cross' : null)
+        .style('stroke', l => l.spoke ? color(l.source) : null)
+        .style('stroke-width', l => l.weight > 1 ? Math.min(1 + l.weight * 0.7, 5) : null);
+      nodeSel = nodeG.selectAll('g.ng-node').data(nodes, d => d.id).join(
+        en => {
+          const g = en.append('g').attr('class', 'ng-node').style('opacity', 0);
+          g.append('circle'); g.append('text').attr('text-anchor', 'middle'); g.append('title');
+          g.call(drag)
+            .on('click', (e, d) => {
+              if (d.hub) { if (only) location.href = '/notes/#' + encodeURIComponent(d.subject); else toggle(d.subject); return; }
+              if (!d.ghost && d.id !== focus) location.href = d.url;
+            })
+            .on('mouseenter', (e, d) => {
+              const near = adj.get(d.id) || new Set([d.id]);
+              nodeSel.classed('dim', n => !near.has(n.id));
+              linkSel.classed('dim', l => l.source !== d && l.target !== d);
+            })
+            .on('mouseleave', () => highlight());
+          return g;
+        },
+        up => up,
+        ex => ex.transition().duration(DUR || 1).style('opacity', 0)
+          .attr('transform', d => { const hub = M.hubs.get(d.subject); return hub ? `translate(${hub.x},${hub.y})` : null; })
+          .remove());
+      nodeSel
+        .classed('is-hub', d => d.hub).classed('is-ghost', d => !d.hub && d.ghost).classed('is-note', d => !d.hub && !d.ghost)
+        .classed('is-focus', d => d.id === focus)
+        .style('cursor', d => d.ghost ? 'default' : 'pointer');
+      nodeSel.select('circle')
+        .attr('r', r)
+        .attr('fill', d => d.hub || stateOf(d) === 'learned' ? color(d) : 'transparent')
+        .attr('stroke', d => d.hub ? null : stateOf(d) === 'ghost' ? GREY : stateOf(d) === 'learning' ? color(d) : d.id === focus ? 'currentColor' : null)
+        .attr('stroke-width', d => d.hub ? null : stateOf(d) === 'ghost' ? 1.5 : 2.5);
+      nodeSel.select('text').style('fill', d => d.hub ? color(d) : null);
 
-  function toolbar(d3, el, g) {
-    const { svg, zoom, node, link, text, nodes, fit } = g;
-    const hidden = new Set();          // statuses (and 'ghost') filtered out via the legend
-    let showLabels = true, query = '';
-    const key = d => d.ghost ? 'ghost' : d.status || 'learning';
-    const visible = d => !hidden.has(key(d));
-    const matches = d => query && [d.title, d.title_zh].some(t => String(t || '').toLowerCase().includes(query));
+      cur = nodes;
+      label();
+      if (DUR) {
+        nodes.forEach(n => { [n.x, n.y] = start.get(n); });
+        draw();
+        // Fade in, then drop the inline opacity so the .dim class (hover, search) works.
+        nodeSel.transition().duration(DUR).style('opacity', 1).on('end', function () { this.style.opacity = ''; });
+        linkSel.transition().duration(DUR).style('opacity', 1).on('end', function () { this.style.opacity = ''; });
+        d3.select(el).transition('lay').duration(DUR).ease(d3.easeCubicOut).tween('lay', () => t => {
+          nodes.forEach(n => { const a = start.get(n), b = end.get(n); n.x = a[0] + (b[0] - a[0]) * t; n.y = a[1] + (b[1] - a[1]) * t; });
+          draw();
+        });
+      } else {
+        nodeSel.style('opacity', null); linkSel.style('opacity', null);
+        draw();
+      }
+      if (o.fit !== false) fit(DUR, o, n => end.get(n) || [n.x, n.y]);
+      refresh();
+    }
 
-    function apply() {
-      node.style('display', d => visible(d) ? null : 'none');
-      link.style('display', l => visible(l.source) && visible(l.target) ? null : 'none');
-      text.style('display', d => showLabels || matches(d) ? null : 'none');
-      g.setShown(visible);
+    // Frame the whole graph, one subject (o.focus) or one note (o.onto); the details panel
+    // covers the right side, so centre in what is left.
+    function fit(dur = 0, o = {}, P = n => [n.x, n.y]) {
+      const right = panelOpen() && W > 560 ? 252 : 0;
+      const box = list => {
+        const half = d => Math.max(labelShown(d) ? labelWidth(d) / 2 : 10, r(d)) + 14;
+        const x0 = d3.min(list, d => P(d)[0] - half(d)), x1 = d3.max(list, d => P(d)[0] + half(d));
+        const y0 = d3.min(list, d => P(d)[1] - r(d)) - 12, y1 = d3.max(list, d => P(d)[1] + r(d)) + 30;
+        const k = Math.min(focus ? 1.4 : 1.6, (W - right) / (x1 - x0), (H - top - bottom) / (y1 - y0));
+        return { k, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+      };
+      if (!cur.length) return;
+      fitK = box(cur).k;
+      let b;
+      if (o.onto) { const p = P(o.onto); b = { k: 1.6, cx: p[0], cy: p[1] }; }
+      else {
+        const part = o.focus ? cur.filter(n => n.subject === o.focus) : [];
+        b = box(part.length ? part : cur);
+      }
+      const t = d3.zoomIdentity.translate(-b.cx * b.k - right / 2, -b.cy * b.k + (top - bottom) / 2).scale(b.k);
+      (dur ? svg.transition().duration(dur) : svg).call(zoom.transform, t);
+    }
+
+    function highlight() {
+      if (!query) { nodeSel.classed('dim', false).classed('hit', false); linkSel.classed('dim', false); return; }
+      const hitSubj = new Set(M.notes.filter(matches).map(n => n.subject));
+      const isHit = d => d.hub ? !open.has(d.subject) && hitSubj.has(d.subject) : matches(d);
+      nodeSel.classed('dim', d => !isHit(d)).classed('hit', isHit);
+      linkSel.classed('dim', true);
+    }
+
+    function label() {
+      const L = LABELS[lang()];
+      nodeSel.select('text').text(tag)
+        .attr('dy', d => r(d) + (d.hub ? 17 : 14))
+        .style('display', d => labelShown(d) ? null : 'none');
+      nodeSel.select('title').text(d => d.hub
+        ? subjectName(d.s) + ' · ' + d.s.n + L.notes
+        : full(d) + ' · ' + L[stateOf(d)]);
       highlight();
     }
-    function highlight() {
-      if (!query) { node.classed('dim', false); link.classed('dim', false); node.classed('hit', false); return; }
-      node.classed('dim', d => !matches(d)).classed('hit', d => matches(d));
-      link.classed('dim', true);
-    }
-    g.setRestore(highlight);
-    g.view.visible = visible;
-    g.view.labelShown = d => showLabels || matches(d);
-    function focusOn(d) {
-      const k = 1.6;
-      svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(-d.x * k, -d.y * k).scale(k));
-    }
+    relabelers.push(() => { label(); refresh(); });
+
+    const api = {
+      M, open, hidden, toggle, update, fit, highlight, label, svg, zoom, d3,
+      get cur() { return cur; },
+      setQuery: q => { query = q; label(); },
+      matches,
+      setLabels: v => { showLabels = v; label(); },
+      setPanel: f => { panelOpen = f; },
+      setRefresh: f => { refresh = f; },
+    };
+    if (!focus) toolbar(el, api);
+    update({ animate: false });
+  }
+
+  // Full graph controls: search, zoom, fold/unfold, reset, labels, details panel, fullscreen.
+  const UI = {
+    en: { search: 'Search notes…', zin: 'Zoom in', zout: 'Zoom out', fold: 'Open / fold all subjects', all: 'Reset view and filters',
+          labels: 'Show / hide labels', panel: 'Graph details', full: 'Full screen', filter: 'Click to show / hide', open: 'Click to open / fold' },
+    zh: { search: '搜索笔记…', zin: '放大', zout: '缩小', fold: '展开 / 收起全部门类', all: '重置视图和筛选',
+          labels: '显示 / 隐藏标签', panel: '图谱详情', full: '全屏', filter: '点击显示 / 隐藏', open: '点击展开 / 收起' },
+  };
+
+  function toolbar(el, g) {
+    const { M, open, hidden, d3, svg, zoom } = g;
+    const firstColor = ([...M.SUBJ.values()][0] || { color: '#888' }).color;
+    const stateIcon = k => k === 'learned' ? `background:${firstColor}` :
+      k === 'learning' ? `box-sizing:border-box;border:2px solid ${firstColor};background:transparent` :
+      `box-sizing:border-box;border:1.5px solid ${GREY};background:transparent`;
+    const count = k => M.notes.filter(n => stateOf(n) === k).length;
 
     const bar = document.createElement('div');
     bar.className = 'notes-graph-bar';
@@ -304,17 +395,68 @@
       <label class="ng-search"><i class="fa fa-search" aria-hidden="true"></i><input type="search"></label>
       <button type="button" data-act="zin"><i class="fa fa-plus"></i></button>
       <button type="button" data-act="zout"><i class="fa fa-minus"></i></button>
+      <button type="button" data-act="fold"><i class="fa fa-sitemap"></i></button>
       <button type="button" data-act="all"><i class="fa fa-arrows-alt"></i></button>
       <button type="button" data-act="labels" class="on"><i class="fa fa-font"></i></button>
+      <button type="button" data-act="panel"><i class="fa fa-info"></i></button>
       <button type="button" data-act="full"><i class="fa fa-expand"></i></button>`;
     el.appendChild(bar);
     const input = bar.querySelector('input');
-    input.addEventListener('input', () => { query = input.value.trim().toLowerCase(); apply(); });
+    let showLabels = true;
+
+    // Details panel (right side; a sheet at the bottom on phones).
+    const panel = document.createElement('div');
+    panel.className = 'ng-panel';
+    panel.hidden = el.clientWidth < 720;
+    el.appendChild(panel);
+    g.setPanel(() => !panel.hidden);
+
+    const legend = document.createElement('div');
+    legend.className = 'notes-graph-legend';
+    el.appendChild(legend);
+
+    function fill() {
+      const L = LABELS[lang()], U = UI[lang()];
+      const notes = M.notes.filter(n => !n.ghost);
+      const dates = notes.map(n => n.date).filter(Boolean).sort();
+      const subjects = [...M.SUBJ.values()];
+      panel.innerHTML = `
+        <div class="ng-panel-head"><b>${L.details}</b><button type="button" data-act="panel" aria-label="×">×</button></div>
+        <h4>${L.basics}</h4>
+        <dl><dt>${L.notesN}</dt><dd>${notes.length}</dd><dt>${L.subjects}</dt><dd>${subjects.length}</dd>
+            <dt>${L.links}</dt><dd>${M.links.length}</dd>${dates.length ? `<dt>${L.updated}</dt><dd>${dates[dates.length - 1]}</dd>` : ''}</dl>
+        <h4>${L.subjects} <span>(${subjects.length})</span></h4>
+        <div class="ng-chips">${subjects.map(s => `<button type="button" class="ng-chip${open.has(s.zh) ? ' on' : ''}" data-subject="${s.zh}" style="--c:${s.color}" title="${U.open}"><i></i>${subjectName(s)} <span>${s.n}</span></button>`).join('')}</div>
+        <h4>${L.states}</h4>
+        <div class="ng-chips">${STATES.map(k => `<button type="button" class="ng-chip ng-state${hidden.has(k) ? ' off' : ''}" data-key="${k}" title="${U.filter}"><i style="${stateIcon(k)}"></i>${L[k]} <span>${count(k)}</span></button>`).join('')}</div>`;
+      legend.innerHTML = STATES.map(k => `<button type="button" data-key="${k}" class="${hidden.has(k) ? 'off' : ''}" title="${U.filter}"><i style="${stateIcon(k)}"></i>${L[k]}</button>`).join('');
+      input.placeholder = U.search;
+      input.setAttribute('aria-label', U.search);
+      bar.querySelectorAll('button').forEach(b => { b.title = U[b.dataset.act]; b.setAttribute('aria-label', U[b.dataset.act]); });
+      bar.querySelector('[data-act=fold]').classList.toggle('on', open.size === M.SUBJ.size && open.size > 0);
+      bar.querySelector('[data-act=panel]').classList.toggle('on', !panel.hidden);
+    }
+    g.setRefresh(fill);
+
+    function togglePanel() { panel.hidden = !panel.hidden; fill(); g.fit(300); }
+    function filterState(k) { hidden.has(k) ? hidden.delete(k) : hidden.add(k); g.update(); }
+    [panel, legend].forEach(box => box.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.act === 'panel') togglePanel();
+      else if (b.dataset.subject) g.toggle(b.dataset.subject);
+      else if (b.dataset.key) filterState(b.dataset.key);
+    }));
+
+    input.addEventListener('input', () => g.setQuery(input.value.trim().toLowerCase()));
     input.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { input.value = ''; query = ''; apply(); }
+      if (e.key === 'Escape') { input.value = ''; g.setQuery(''); }
       if (e.key !== 'Enter') return;
-      const hit = nodes.find(d => visible(d) && matches(d));
-      if (hit) focusOn(hit);
+      const hit = M.notes.find(n => g.matches(n));
+      if (!hit) return;
+      hidden.delete(stateOf(hit));
+      if (!open.has(hit.subject) || !g.cur.includes(hit)) { open.add(hit.subject); g.update({ onto: hit }); }
+      else g.fit(500, { onto: hit });
     });
     bar.addEventListener('click', e => {
       const b = e.target.closest('button');
@@ -322,12 +464,17 @@
       const act = b.dataset.act;
       if (act === 'zin') svg.transition().duration(250).call(zoom.scaleBy, 1.4);
       if (act === 'zout') svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.4);
-      if (act === 'all') {
-        hidden.clear(); query = ''; input.value = ''; showLabels = true;
-        bar.querySelector('[data-act=labels]').classList.add('on');
-        apply(); fillLegend(); fit(500);
+      if (act === 'fold') {
+        if (open.size === M.SUBJ.size) open.clear(); else M.SUBJ.forEach(s => open.add(s.zh));
+        g.update();
       }
-      if (act === 'labels') { showLabels = !showLabels; b.classList.toggle('on', showLabels); apply(); }
+      if (act === 'all') {
+        hidden.clear(); input.value = ''; g.setQuery(''); showLabels = true; g.setLabels(true);
+        bar.querySelector('[data-act=labels]').classList.add('on');
+        g.update();
+      }
+      if (act === 'labels') { showLabels = !showLabels; b.classList.toggle('on', showLabels); g.setLabels(showLabels); }
+      if (act === 'panel') togglePanel();
       if (act === 'full') {
         if (document.fullscreenElement) document.exitFullscreen();
         else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
@@ -337,36 +484,9 @@
       const on = document.fullscreenElement === el;
       el.style.background = on ? getComputedStyle(document.body).backgroundColor : '';
       bar.querySelector('[data-act=full] i').className = 'fa ' + (on ? 'fa-compress' : 'fa-expand');
-      setTimeout(() => fit(300), 150);
+      setTimeout(() => g.fit(300), 150);
     });
-
-    // Legend doubles as the status filter.
-    const legend = document.createElement('div');
-    legend.className = 'notes-graph-legend';
-    const keys = [...Object.keys(COLORS), 'ghost'];
-    function fillLegend() {
-      const L = LABELS[lang()];
-      legend.innerHTML = keys.map(k => `<button type="button" data-key="${k}" class="${hidden.has(k) ? 'off' : ''}" title="${UI[lang()].filter}">` +
-        `<i style="${k === 'ghost' ? 'box-sizing:border-box;border:1.5px solid rgba(150,150,150,.8);background:transparent' : 'background:' + COLORS[k]}"></i>${L[k]}</button>`).join('');
-    }
-    legend.addEventListener('click', e => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      const k = b.dataset.key;
-      hidden.has(k) ? hidden.delete(k) : hidden.add(k);
-      fillLegend(); apply();
-    });
-    el.appendChild(legend);
-
-    function labelUI() {
-      const U = UI[lang()];
-      input.placeholder = U.search;
-      input.setAttribute('aria-label', U.search);
-      bar.querySelectorAll('button').forEach(b => { b.title = U[b.dataset.act]; b.setAttribute('aria-label', U[b.dataset.act]); });
-      fillLegend();
-    }
-    labelUI();
-    relabelers.push(labelUI);
+    fill();
   }
 
   function init() {
