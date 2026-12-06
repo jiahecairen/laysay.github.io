@@ -100,6 +100,18 @@
   function start() {
     markEntries();
     if (root.classList.contains('lay-locked')) ask(a.lock, false);
+    // No search while the site is locked (it would reveal the blurred titles).
+    document.addEventListener('click', event => {
+      if (root.classList.contains('lay-site-locked') && event.target.closest('#header-search-toggle, #header-search-popover')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    document.addEventListener('keydown', event => {
+      if (root.classList.contains('lay-site-locked') && (event.key === '/' || (event.key === 'k' && (event.metaKey || event.ctrlKey))) && !/input|textarea/i.test(event.target.tagName)) {
+        event.stopImmediatePropagation();
+      }
+    }, true);
     // The moments: no zooming or playing while locked; a click asks instead.
     document.addEventListener('click', event => {
       if (!root.classList.contains('lay-teaser-locked')) return;

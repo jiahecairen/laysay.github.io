@@ -4917,3 +4917,12 @@ html.lay-teaser-locked .moments-list .moment-cell {
 html.lay-teaser-locked .moments-list .moment-cell > * {
   filter: blur(var(--lay-media-blur, 28px));
 }
+
+html.lay-site-locked #header-search-toggle {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+html.lay-site-locked #header-search-popover {
+  display: none !important;
+}
