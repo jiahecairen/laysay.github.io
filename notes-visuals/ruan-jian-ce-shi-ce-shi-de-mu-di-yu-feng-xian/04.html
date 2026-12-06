@@ -271,7 +271,8 @@ const KINDS={
   const col={bad:'var(--bad)',good:'var(--accent)',warn:'var(--rest)',info:'var(--info)'};
   const pts=P.points.map((p,i)=>{const g=mk('g',{class:'pt off'});mk('circle',{r:10,fill:col[p.tone]||'var(--info)'},g);g.lab=txt({y:5},p.en,p.zh,g);return g});
   player(box,P.steps.length,k=>{const pos={};P.steps.slice(0,k+1).forEach(s=>Object.entries(s.pos||{}).forEach(([i,v])=>pos[i]=v));
-   pts.forEach((g,i)=>{const v=pos[i];g.classList.toggle('off',!v);if(!v)return;g.style.transform='translate('+X(v[0])+'px,'+Y(v[1])+'px)';
+   pts.forEach((g,i)=>{const v=pos[i];if(!v){g.classList.add('off');g.placed=false;return}const tr='translate('+X(v[0])+'px,'+Y(v[1])+'px)';
+    if(!g.placed){g.style.transition='none';g.style.transform=tr;g.getBoundingClientRect();g.style.transition='';g.placed=true}else g.style.transform=tr;g.classList.remove('off');
     const right=v[0]>55;g.lab.setAttribute('x',right?-16:16);g.lab.setAttribute('text-anchor',right?'end':'start')});
    if(zone){const on=k>=(P.zone.at||0);zone.style.opacity=on?1:0;zt.style.opacity=on?1:0}note(nt,P.steps[k])},2600)}
 };
