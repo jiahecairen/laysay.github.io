@@ -4926,3 +4926,51 @@ html.lay-site-locked #header-search-toggle {
 html.lay-site-locked #header-search-popover {
   display: none !important;
 }
+
+html:has(.notes-index-page, .note-page) {
+  zoom: 1.1;
+}
+
+html:has(.notes-index-page, .note-page) #header .site-name {
+  margin-bottom: 8px;
+}
+
+html:has(.notes-index-page, .note-page) #sidebar {
+  max-height: calc(90.9090909091vh - var(--sticky-header-height, 0px) - 40px);
+}
+
+html:has(.notes-index-page) .notes-graph--full {
+  height: calc(90.9090909091vh - 200px);
+}
+
+html:has(.notes-index-page) .content_container {
+  padding-top: 14px;
+  padding-right: 20px;
+}
+html:has(.notes-index-page) .notes-graph-legend {
+  bottom: 13px;
+  left: 12px;
+}
+html:has(.notes-index-page) .notes-index-page {
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+html:has(.notes-index-page) .notes-graph--full {
+  margin-bottom: 0;
+}
+html:has(.notes-index-page) #sidebar {
+  padding-left: 22px;
+}
+html:has(.notes-index-page) body {
+  padding-bottom: 76px;
+}
+html:has(.notes-index-page) #footer {
+  margin-top: 0;
+  padding: 0 0 2em;
+  line-height: 2;
+}
+
+html:has(.note-page) #sidebar {
+  padding-left: 24px;
+}

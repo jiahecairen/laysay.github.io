@@ -58,6 +58,15 @@
       .notes-graph g.is-ghost text{pointer-events:none}
       .notes-graph line{stroke:rgba(128,128,128,.35);stroke-width:1}
       .notes-graph .dim{opacity:.15}
+      .notes-graph .ng-title{position:absolute;top:14px;left:20px;margin:0;padding:0;border:0;z-index:1;font-size:26px;font-weight:200;letter-spacing:.42em;line-height:1.2;font-family:"PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;opacity:.3;pointer-events:none;user-select:none;-webkit-user-select:none}
+      .notes-graph{container-type:inline-size}
+      html:not(:lang(zh)) .notes-graph .ng-title{font-size:24px;line-height:1.12;letter-spacing:.2em;font-weight:200;text-transform:uppercase;width:min-content}
+      .notes-graph .ng-title *{font:inherit;letter-spacing:inherit;text-transform:inherit}
+      .notes-graph .ng-title{transition:opacity .6s ease}
+      .notes-graph.is-covered .ng-title{opacity:0;transition:none}
+      .notes-graph,.notes-graph input,.notes-graph button{font-family:"PingFang SC","Noto Sans SC","Helvetica Neue",Helvetica,Arial,sans-serif}
+      .notes-graph.is-busy .ng-title{opacity:0}
+      .notes-graph .ng-title::after{content:"";display:block;width:34px;height:2px;margin-top:8px;background:currentColor;opacity:.6}
       .notes-graph g.is-hub text{font-size:13px;font-weight:600;letter-spacing:.03em}
       .notes-graph g.is-focus text{font-weight:700}
       .notes-graph line.spoke{stroke-opacity:.45}
@@ -370,6 +379,31 @@
       setRefresh: f => { refresh = f; },
     };
     if (!focus) toolbar(el, api);
+    if (!focus) {
+      // If the toolbar or panel would cover the title, it disappears at once.
+      const title = el.querySelector('.ng-title');
+      const checkCover = () => {
+        if (!title) return;
+        const t = [...title.children].filter(c => c.offsetParent !== null).map(c => c.getBoundingClientRect())[0] || title.getBoundingClientRect();
+        const hit = [...el.querySelectorAll('.notes-graph-bar > *, .ng-panel:not([hidden])')].some(n => {
+          const b = n.getBoundingClientRect();
+          return b.width && b.left < t.right + 6 && b.right > t.left - 6 && b.top < t.bottom + 6 && b.bottom > t.top - 6;
+        });
+        el.classList.toggle('is-covered', hit);
+      };
+      new ResizeObserver(checkCover).observe(el);
+      el.addEventListener('click', () => setTimeout(checkCover, 0));
+      relabelers.push(() => setTimeout(checkCover, 0));
+      document.addEventListener('fullscreenchange', () => setTimeout(checkCover, 200));
+      checkCover();
+    }
+    if (!focus) {
+      // The title fades while the graph is being used and returns after a quiet moment.
+      let idle;
+      const busy = () => { el.classList.add('is-busy'); clearTimeout(idle); idle = setTimeout(() => el.classList.remove('is-busy'), 3500); };
+      ['pointerdown', 'wheel', 'touchstart', 'click', 'keydown'].forEach(t => el.addEventListener(t, busy, { passive: true }));
+      el.addEventListener('pointermove', e => { if (e.buttons) busy(); });
+    }
     update({ animate: false });
   }
 
