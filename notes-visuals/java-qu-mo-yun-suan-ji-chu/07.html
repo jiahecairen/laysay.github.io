@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; img-src data:"><title>Remainder by zero</title><style>
+:root{--fg:#1f2328;--muted:#6b7280;--bg:#fff;--card:#f6f8fa;--line:#d0d7de;--accent:#16a34a;--rest:#d97706}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+header .meta{color:var(--muted);font-size:14px}h1{margin:.2em 0 .1em;font-size:28px}h1 .zh{font-size:18px}
+section{margin:28px 0}h2{font-size:20px;margin:0 0 .4em}
+.en{margin:.4em 0 0}.zh{margin:.1em 0 .6em;color:var(--muted)}
+.zh-inline{display:block;color:var(--muted);font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:.6em 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:.8em 0}.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.step .en{margin:0;font-weight:600}.step .zh{margin:0}.arrow{font-size:22px;color:var(--muted)}
+.groups{display:flex;flex-wrap:wrap;gap:14px;margin:1em 0}.group{text-align:center}
+.group .dots{display:flex;gap:8px;padding:14px;border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.group i{width:26px;height:26px;border-radius:50%;background:var(--accent);display:block}
+.group.rest .dots{border-style:dashed;border-color:color-mix(in srgb,var(--rest) 60%,transparent);background:transparent}.group.rest i{background:var(--rest)}
+.cap{margin-top:6px;font-weight:600}
+pre{margin:0;overflow:auto}.code{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace}
+.out{margin-top:8px;border-left:3px solid var(--accent);padding:6px 12px;background:var(--card);border-radius:0 8px 8px 0}.out pre{font:14px ui-monospace,Menlo,monospace}
+.out .tag{font-size:12px;color:var(--muted)}.unverified{border-left-color:var(--rest);color:var(--muted)}
+.demo{border:1px solid var(--line);border-radius:14px;padding:16px;margin:.8em 0}.demo .ins{display:flex;gap:12px;flex-wrap:wrap}
+.demo label{flex:1;min-width:140px;font-size:14px;color:var(--muted)}.demo input{display:block;width:100%;margin-top:4px;padding:8px 12px;font-size:16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg)}
+.demo .row{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 2px;font-family:ui-monospace,Menlo,monospace}.demo .row b{font-weight:700}.demo .err{color:#dc2626}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+body.lang-en .zh,body.lang-en .zh-inline{display:none}
+body.lang-zh .en:has(+ .zh){display:none}body.lang-zh .zh{color:var(--fg);margin-top:.4em}
+.live{position:fixed;top:10px;right:14px;font-size:12px;color:var(--muted)}
+
+main{max-width:none;padding:2px 2px 6px}header{display:none}section{margin:0 0 14px;padding:14px 14px}
+section:last-child{margin-bottom:0}h2{font-size:18px}
+html.theme-dark{--fg:#e6edf3;--muted:#9aa4af;--bg:#161b22;--card:#0d1117;--line:#30363d;color-scheme:dark}
+body{background:transparent}
+@media (max-width:520px){section{padding:12px 10px}.cell{width:44px;height:44px;font-size:16px}.player button{width:40px;height:36px}}
+</style></head><body class='lang-en'><main><header><div class='meta'>Java 中 int 的取模（% 运算符） · Visual lesson · 图解</div><h1>Remainder by zero<div class=zh>除数为零时的取模</div></h1></header><section><h2 class='en'>The rule</h2><h2 class='zh'>规则</h2><p class='en'>The right operand is the divisor. If it is 0, Java cannot compute the remainder and throws ArithmeticException at runtime.</p><p class='zh'>右侧操作数是除数。如果它是 0，Java 无法计算余数，会在运行时抛出 ArithmeticException。</p></section><section><h2 class='en'>What happens</h2><h2 class='zh'>执行过程</h2><div class='flow'><div class='step'><div class='en'>Evaluate 5 % 0</div><div class='zh'>计算 5 % 0</div></div><span class='arrow'>→</span><div class='step'><div class='en'>Divisor is 0</div><div class='zh'>发现除数为 0</div></div><span class='arrow'>→</span><div class='step'><div class='en'>ArithmeticException: / by zero</div><div class='zh'>抛出 ArithmeticException：/ by zero</div></div></div></section><section><h2 class='en'>Safe check</h2><h2 class='zh'>安全检查</h2><table><thead><tr><th>Divisor<span class='zh-inline'>除数</span></th><th>Result<span class='zh-inline'>结果</span></th></tr></thead><tbody><tr><td>2</td><td>Remainder is computed<span class='zh-inline'>正常计算余数</span></td></tr><tr><td>0</td><td>ArithmeticException<span class='zh-inline'>抛出算术异常</span></td></tr></tbody></table></section></main><script>
+function jerr(){throw new Error('ArithmeticException: / by zero')}
+const idiv=(a,b)=>b===0?jerr():Math.trunc(a/b), imod=(a,b)=>b===0?jerr():a%b;
+const floorDiv=(a,b)=>b===0?jerr():Math.floor(a/b), floorMod=(a,b)=>b===0?jerr():((a%b)+b)%b;
+const {abs,max,min,pow,sqrt,floor,ceil,round,trunc,sign,PI,E}=Math;
+function fmt(v,t){if(t==='double'){if(Number.isNaN(v))return'NaN';if(!Number.isFinite(v))return v>0?'Infinity':'-Infinity';
+ return Number.isInteger(v)?v.toFixed(1):String(v)} if(t==='int')return String(Math.trunc(v)); return String(v)}
+document.querySelectorAll('.demo').forEach(box=>{const spec=JSON.parse(box.dataset.spec);
+ const ins=document.createElement('div');ins.className='ins';box.appendChild(ins);
+ const fields=spec.inputs.map(i=>{const l=document.createElement('label');l.textContent=i.label||i.name;const f=document.createElement('input');
+  f.type='number';f.step=i.type==='double'?'any':'1';f.value=i.value??0;l.appendChild(f);ins.appendChild(l);return[i,f]});
+ const rows=spec.outputs.map(o=>{const r=document.createElement('div');r.className='row';r.innerHTML='<span></span><b></b>';
+  r.firstChild.textContent=o.label||o.expr;box.appendChild(r);return[o,r.lastChild]});
+ const names=spec.inputs.map(i=>i.name);
+ const calc=()=>{const vals=fields.map(([i,f])=>i.type==='double'?parseFloat(f.value):parseInt(f.value,10));
+  rows.forEach(([o,b])=>{try{const v=new Function(...names,'return ('+o.expr+')')(...vals);b.textContent=fmt(v,o.type);b.className=''}
+  catch(e){b.textContent=e.message;b.className='err'}})};
+ fields.forEach(([,f])=>f.addEventListener('input',calc));calc()});
+</script><script>
+(function(){var R=document.documentElement,B=document.body,last=0;
+function h(force){var v=Math.ceil(Math.max(B.scrollHeight,R.scrollHeight));if(force||Math.abs(v-last)>1){last=v;
+ parent.postMessage({type:'tutor-visual-height',h:v},'*')}}
+addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='tutor-visual-set')return;
+ B.classList.remove('lang-bilingual','lang-en','lang-zh');B.classList.add('lang-'+(d.lang==='zh'?'zh':'en'));
+ R.classList.toggle('theme-dark',!!d.dark);
+ if(d.bg&&d.fg&&CSS.supports('color','color-mix(in srgb, red 50%, blue)')){var m=function(p){return 'color-mix(in srgb,'+d.fg+' '+p+'%,'+d.bg+')'};
+  R.style.setProperty('--bg',d.bg);R.style.setProperty('--fg',d.fg);R.style.setProperty('--card',m(5));
+  R.style.setProperty('--line',m(18));R.style.setProperty('--muted',m(62))}
+ setTimeout(function(){h(true)},30)});
+if('ResizeObserver'in window)new ResizeObserver(function(){h()}).observe(B);
+addEventListener('load',function(){h(true)});h(true);
+parent.postMessage({type:'tutor-visual-ready'},'*');})();
+</script></body></html>
