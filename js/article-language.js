@@ -136,6 +136,94 @@
     return runs;
   }
 
+  // Knowledge-graph notes change language the way the button's label does: the words never
+  // disappear, they go soft and bright, change language at the softest point and come back into
+  // focus. Nothing flies sideways; in a lesson story the avatars, bubbles and cards stay put and
+  // only glide when the new language needs more or fewer lines, all in step.
+  const CLEAR = 'blur(0px) brightness(1)';
+  const PEAK = 'blur(4px) brightness(1.6)';
+  const EASE = 'cubic-bezier(.4, 0, .2, 1)';
+  const blurOut = (el, extra = {}) => el.animate([{ filter: CLEAR }, { filter: PEAK }],
+    { duration: 300, easing: 'ease-in', fill: 'forwards', ...extra });
+  const blurIn = (el, extra = {}) => el.animate([{ filter: PEAK }, { filter: CLEAR }],
+    { duration: 450, easing: 'ease-out', fill: 'backwards', ...extra });
+  const near = el => { const r = el.getBoundingClientRect(); return r.bottom > -200 && r.top < window.innerHeight + 200; };
+
+  // The parts of a lesson story, in the same order in both languages.
+  const storyParts = body => [...body.querySelectorAll('.lesson-chat > *')];
+  // What carries words (and so blurs); frames, bubbles and avatars do not.
+  const wordsOf = part => part.classList.contains('lc-msg') ? [...part.querySelectorAll('.lc-text')]
+    : part.classList.contains('lc-visual') ? [part] : [...part.children].length ? [...part.children] : [part];
+  // Everything in the body that is not the story blurs as a whole.
+  const plainParts = body => [...body.children].filter(el => !el.classList.contains('lesson-chat'));
+
+  function blurSwap(box, from, to, current, next) {
+    busy.add(box);
+    // The title changes in the same instant as the text, so nothing below it jumps.
+    const title = box.closest('.post')?.querySelector('.article-title');
+    const titleFrom = title?.querySelector(`[data-title-lang="${current}"]`);
+    const titleTo = title?.querySelector(`[data-title-lang="${next}"]`);
+    const stage = from.parentElement;
+    const top0 = () => stage.getBoundingClientRect().top;
+    const oldParts = storyParts(from);
+    const newParts = storyParts(to);
+    const paired = oldParts.length && oldParts.length === newParts.length;
+    const outs = [...plainParts(from), ...oldParts].filter(near).flatMap(part =>
+      part.classList && part.parentElement.classList.contains('lesson-chat') ? wordsOf(part) : [part]).map(el => blurOut(el));
+    if (titleFrom && titleTo) outs.push(blurOut(titleFrom));
+    Promise.all(outs.map(run => run.finished)).then(() => {
+      // Where every piece stood, relative to the stage, before the new language takes its place.
+      const t = top0();
+      const geometry = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top - t, w: r.width, h: r.height }; };
+      const before = paired ? oldParts.map(part => ({
+        part: geometry(part),
+        avatar: part.querySelector('.lc-avatar') && geometry(part.querySelector('.lc-avatar')),
+        bubble: part.querySelector('.lc-bubble') && geometry(part.querySelector('.lc-bubble'))
+      })) : [];
+      const oldHeight = from.offsetHeight;
+      const oldTitle = title ? title.getBoundingClientRect().height : 0;
+      box.dataset.show = next;
+      outs.forEach(run => run.cancel());
+      const runs = [];
+      if (titleFrom && titleTo) {
+        title.dataset.show = next;
+        const newTitle = title.getBoundingClientRect().height;
+        // Started before anything is measured, so the stage is still where it was.
+        if (Math.abs(newTitle - oldTitle) > 0.5) runs.push(title.animate([{ height: `${oldTitle}px` }, { height: `${newTitle}px` }], { duration: 520, easing: EASE }));
+        runs.push(blurIn(titleTo));
+      }
+      // Each bubble and card starts at its old size and grows or shrinks to the new one. That alone
+      // carries everything below it (avatars sit on their bubbles) smoothly to the new place, and
+      // the old layout is exactly where it all starts, so nothing jumps.
+      const resize = (el, was) => {
+        const r = el.getBoundingClientRect();
+        if (Math.abs(was.w - r.width) < 0.5 && Math.abs(was.h - r.height) < 0.5) return;
+        el.style.overflow = 'hidden';
+        runs.push(el.animate([{ width: `${was.w}px`, height: `${was.h}px` }, { width: `${r.width}px`, height: `${r.height}px` }],
+          { duration: 520, easing: EASE }));
+      };
+      newParts.forEach((part, i) => {
+        if (before[i]) {
+          const bubble = part.querySelector('.lc-bubble');
+          if (bubble && before[i].bubble) resize(bubble, before[i].bubble);
+          else if (!part.classList.contains('lc-msg')) resize(part, before[i].part);
+        }
+        if (near(part)) wordsOf(part).forEach(el => runs.push(blurIn(el)));
+      });
+      plainParts(to).filter(near).forEach(el => runs.push(blurIn(el)));
+      const newHeight = to.offsetHeight;
+      if (Math.abs(newHeight - oldHeight) > 0.5) {
+        const clip = 'inset(-40px -120px 0px -120px)';
+        runs.push(stage.animate([{ height: `${oldHeight}px`, clipPath: clip }, { height: `${newHeight}px`, clipPath: clip }], { duration: 520, easing: EASE }));
+      }
+      setTimeout(() => {
+        runs.forEach(run => run.cancel());
+        to.querySelectorAll('.lc-bubble, .lesson-chat > *').forEach(el => el.style.removeProperty('overflow'));
+        busy.delete(box);
+      }, 720);
+    });
+  }
+
   function swapTitle(box, current, next) {
     const title = box.closest('.post')?.querySelector('.article-title');
     if (!title) return;
@@ -146,6 +234,7 @@
       title.dataset.show = next;
       return;
     }
+    if (title.closest('.note-page')) return;          // blurSwap changes it with the text
     const way = current === 'en' ? -1 : 1;
     const area = from.getBoundingClientRect();
     const oldHeight = title.getBoundingClientRect().height;
@@ -219,6 +308,7 @@
       box.dataset.show = next;
       return;
     }
+    if (box.closest('.note-page')) return blurSwap(box, from, to, current, next);
     busy.add(box);
     // To Chinese the words leave to the left, back to English they leave to the right.
     const way = current === 'en' ? -1 : 1;

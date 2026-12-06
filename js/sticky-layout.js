@@ -23,7 +23,11 @@
     if (initialSidebarStateApplied || !sidebar) return;
     initialSidebarStateApplied = true;
 
-    if (sidebar.scrollHeight > sidebar.clientHeight + 1) {
+    const overflows = () => sidebar.scrollHeight > sidebar.clientHeight + 1;
+    // Fold the knowledge-graph list first; fold everything only if it still doesn't fit.
+    const tree = sidebar.querySelector('.notes-tree-widget');
+    if (tree && overflows()) tree.open = false;
+    if (overflows()) {
       sidebar.querySelectorAll('.sidebar-collapsible').forEach((section) => {
         section.open = false;
       });

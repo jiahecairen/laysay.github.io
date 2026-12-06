@@ -160,6 +160,7 @@ div {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  padding-right: 14px;
 }
 #sidebar .widget {
   margin-bottom: 30px;
@@ -863,6 +864,7 @@ div {
     border-left-width: 0px;
     max-height: none;
     overflow: visible;
+    padding-right: 0;
   }
   #header .site-name {
     margin-bottom: 20px;
@@ -4266,6 +4268,29 @@ html.lb-open {
   font-size: 1.15em;
 }
 
+/* Phones: the links have font-size 0 (icons only), so the em size above made the icons 0px.
+   Give them a fixed size, and let the buttons narrow so logo + search + menu fit the screen
+   (otherwise the menu ran off the right edge and the page scrolled sideways). */
+@media screen and (max-width: 48em) {
+  html body #header #nav-menu {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  html body #header #nav-menu > a,
+  html body #header .header-search,
+  html body #header .header-search .header-search-toggle {
+    flex: 0 1 42px;
+    width: auto;
+    min-width: 30px;
+  }
+  html body #header .header-search .header-search-toggle {
+    width: 100%;
+  }
+  html body #header #nav-menu > a .fa,
+  html body #header .header-search .header-search-toggle .fa {
+    font-size: 18px;
+  }
+}
 /* Dark palettes: inline code outside paragraphs (lists, tables, quotes) kept the light
    #f7f8f8 background, and the syntax colours were made for white. */
 html.dark-mode body .post-content li code,
@@ -4325,7 +4350,7 @@ html.dark-mode body .post-content .highlight .deletion {
   font-size: 0.85em;
   line-height: 1.6;
   color: #fff;
-  background: #9ca3af;
+  background: #f59e0b;
   vertical-align: 1px;
 }
 .note-badge--passed {
@@ -4362,4 +4387,533 @@ html.dark-mode body .note-callout {
 }
 html.dark-mode body .note-callout .note-callout-title {
   color: #c4b5fd;
+}
+
+/* Knowledge graph index: the graph fills the content column */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.notes-index-page {
+  margin-top: 0.5em;
+}
+
+/* Notes directory in the sidebar (like Obsidian's file list) */
+.notes-tree {
+  list-style: none;
+  margin: 0.4em 0 0;
+  padding: 0;
+  font-size: 0.95em;
+}
+.notes-tree ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 1.1em;
+  border-left: 1px solid rgba(128, 128, 128, 0.25);
+  margin-left: 0.45em;
+}
+.notes-tree li {
+  margin: 0.3em 0;
+}
+.notes-tree summary {
+  cursor: pointer;
+  opacity: 0.85;
+}
+.notes-tree a {
+  display: block;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+.notes-tree .is-current > a {
+  background: rgba(59, 130, 246, 0.12);
+  font-weight: 600;
+}
+
+.notes-tree-all {
+  margin: 0.8em 0 0;
+  font-size: 0.9em;
+}
+
+.note-visuals {
+  margin: 2.2em 0 1em;
+}
+.note-visuals .note-visuals-title {
+  font-size: 1.35em;
+  margin: 0 0 0.8em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.note-visual {
+  margin: 0 0 1.6em;
+}
+.note-visual .note-visual-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+  font-weight: 600;
+  margin-bottom: 0.55em;
+}
+.note-visual .note-visual-no {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #fff;
+  font-size: 0.8em;
+}
+.note-visual .note-visual-frame {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  transition: height 0.2s ease;
+}
+
+@media screen and (max-width: 48em) {
+  .note-visuals {
+    margin-top: 1.6em;
+  }
+  .note-visual .note-visual-frame {
+    border-radius: 8px;
+  }
+}
+.lesson-chat {
+  --lc-bg: var(--moon-background, #fff);
+  --lc-fg: var(--moon-text, #2b2b2b);
+  --lc-accent: var(--moon-accent, #16a34a);
+  --lc-paper: color-mix(in srgb, var(--lc-fg) 4%, var(--lc-bg));
+  --lc-ink: color-mix(in srgb, var(--lc-fg) 92%, var(--lc-bg));
+  --lc-hair: color-mix(in srgb, var(--lc-fg) 10%, transparent);
+  --lc-soft: color-mix(in srgb, var(--lc-fg) 55%, transparent);
+  --lc-shadow: 0 1px 1px rgba(0, 0, 0, .03), 0 8px 24px -12px rgba(0, 0, 0, .18);
+  margin: 0.6em 0 2.4em;
+}
+.lesson-chat .lc-summary {
+  position: relative;
+  margin: 0 0 2em;
+  padding: 0.2em 0 0.2em 1.1em;
+  font-size: 1.06em;
+  line-height: 1.7;
+  color: var(--lc-fg);
+}
+.lesson-chat .lc-summary::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  bottom: 0.35em;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--lc-accent);
+}
+.lesson-chat .lc-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65em;
+  margin: 1.15em 0 0;
+}
+.lesson-chat .lc-msg--cont {
+  margin-top: 0.35em;
+}
+.lesson-chat .lc-msg--rain {
+  flex-direction: row-reverse;
+}
+.lesson-chat .lc-avatar {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none;
+  box-shadow: 0 0 0 2px var(--lc-bg), 0 3px 10px -2px rgba(0, 0, 0, 0.25);
+}
+.lesson-chat .lc-avatar--gap {
+  visibility: hidden;
+  box-shadow: none;
+}
+.lesson-chat .lc-bubble {
+  max-width: min(76%, 32em);
+  padding: 0.62em 1em;
+  border-radius: 20px;
+  border-bottom-left-radius: 6px;
+  background: var(--lc-paper);
+  border: 1px solid var(--lc-hair);
+  box-shadow: var(--lc-shadow);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.lesson-chat .lc-msg--rain .lc-bubble {
+  border-radius: 20px;
+  border-bottom-right-radius: 6px;
+  background: var(--lc-ink);
+  border-color: transparent;
+  color: var(--lc-bg);
+}
+.lesson-chat .lc-msg--cont .lc-bubble {
+  border-radius: 20px;
+}
+.lesson-chat .lc-bubble code, .lesson-chat .lc-card code, .lesson-chat .lc-summary code, .lesson-chat .lc-quiz code {
+  font-size: 0.88em;
+  padding: 0.08em 0.38em;
+  border-radius: 6px;
+  border: 0;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 11%, transparent) !important;
+}
+.lesson-chat .lc-card {
+  position: relative;
+  margin: 1.6em 0;
+  padding: 1.1em 1.25em 1.15em;
+  border-radius: 16px;
+  background: var(--lc-bg);
+  border: 1px solid var(--lc-hair);
+  box-shadow: var(--lc-shadow);
+}
+.lesson-chat .lc-card p {
+  margin: 0.4em 0;
+}
+.lesson-chat .lc-card ul {
+  margin: 0.45em 0;
+  padding-left: 1.2em;
+}
+.lesson-chat .lc-card li {
+  margin: 0.25em 0;
+}
+.lesson-chat .lc-card li::marker {
+  color: var(--lc-accent);
+}
+.lesson-chat .lc-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0 0 0.55em !important;
+  font-weight: 700;
+  font-size: 1.04em;
+  letter-spacing: 0.01em;
+}
+.lesson-chat .lc-card-title::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lc-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lc-accent) 18%, transparent);
+}
+.lesson-chat .lc-code, .lesson-chat .lc-out pre {
+  margin: 0.75em 0 0;
+  padding: 0.8em 1em;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.86em;
+  line-height: 1.6;
+  background: var(--lc-paper);
+  border: 1px solid var(--lc-hair);
+}
+.lesson-chat .lc-code code, .lesson-chat .lc-out pre code {
+  display: block;
+  padding: 0 !important;
+  margin: 0;
+  border: 0;
+  background: none !important;
+  white-space: pre;
+  font-size: 1em;
+}
+.lesson-chat .lc-out span {
+  display: block;
+  margin-top: 0.7em;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lc-soft);
+}
+.lesson-chat .lc-out pre {
+  margin-top: 0.3em;
+  box-shadow: inset 3px 0 0 var(--lc-accent);
+}
+.lesson-chat .lc-visual {
+  margin: 0.9em 0 1.5em;
+}
+.lesson-chat .lc-visual .note-visual-frame {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 0;
+  background: transparent;
+  transition: height 0.2s ease;
+}
+.lesson-chat .lc-quiz {
+  margin: 2.4em 0 0;
+}
+.lesson-chat .lc-quiz details {
+  margin: 0.55em 0;
+  padding: 0.7em 1em;
+  border-radius: 12px;
+  background: var(--lc-paper);
+  border: 1px solid var(--lc-hair);
+}
+.lesson-chat .lc-quiz summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  gap: 0.6em;
+}
+.lesson-chat .lc-quiz summary::-webkit-details-marker {
+  display: none;
+}
+.lesson-chat .lc-quiz summary::before {
+  content: "›";
+  flex: none;
+  font-weight: 700;
+  color: var(--lc-accent);
+  transition: transform 0.2s;
+}
+.lesson-chat .lc-quiz details[open] summary::before {
+  transform: rotate(90deg);
+}
+.lesson-chat .lc-quiz details p {
+  margin: 0.55em 0 0.1em 1.1em;
+  color: var(--lc-soft);
+}
+.lesson-chat .lc-quiz-title {
+  margin: 0 0 0.5em;
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lc-soft);
+}
+.lesson-chat.lc-animate .lc-msg, .lesson-chat.lc-animate .lc-card, .lesson-chat.lc-animate .lc-visual {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lesson-chat.lc-animate .is-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.dark-mode .lesson-chat {
+  --lc-bg: var(--moon-background, #1f1f1f);
+  --lc-fg: var(--moon-text, #e6e6e6);
+  --lc-paper: color-mix(in srgb, var(--lc-fg) 7%, var(--lc-bg));
+  --lc-shadow: 0 1px 1px rgba(0, 0, 0, .2), 0 10px 26px -14px rgba(0, 0, 0, .7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-chat.lc-animate .lc-msg, .lesson-chat.lc-animate .lc-card, .lesson-chat.lc-animate .lc-visual {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+.note-recap-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 2.6em 0 1em;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.note-recap-head::before, .note-recap-head::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+@media screen and (max-width: 48em) {
+  .lesson-chat .lc-msg {
+    gap: 0.5em;
+  }
+  .lesson-chat .lc-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .lesson-chat .lc-bubble {
+    max-width: 82%;
+    padding: 0.55em 0.85em;
+  }
+  .lesson-chat .lc-card {
+    padding: 0.95em 1em;
+    border-radius: 14px;
+  }
+  .lesson-chat .lc-visual {
+    border-radius: 12px;
+  }
+}
+.notes-index-page .notes-index-title {
+  margin: 0.2em 0 0.7em;
+}
+
+.note-page [lang=zh-CN],
+html[lang=zh-CN] .note-page .article-title,
+.note-page .article-title [data-title-lang=zh-CN],
+.note-page .lesson-chat [lang=zh-CN] {
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+.note-page .article-lang-body[lang=zh-CN] {
+  letter-spacing: 0.02em;
+  line-height: 1.85;
+}
+
+.lesson-chat .lc-text {
+  display: block;
+}
+
+.lay-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--moon-background, #fff);
+  color: var(--moon-text, #333);
+}
+
+html.dark-mode .lay-gate {
+  background: #2b2b2b;
+  color: #e6e6e6;
+}
+
+.lay-gate-card {
+  width: min(100%, 360px);
+  text-align: center;
+}
+
+.lay-gate-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.lay-gate-title {
+  margin: 0 0 0.4em;
+  font-size: 1.35em;
+  font-weight: 700;
+}
+
+.lay-gate-hint {
+  margin: 0 0 1.4em;
+  font-size: 0.92em;
+  opacity: 0.65;
+  line-height: 1.6;
+}
+
+.lay-gate-row {
+  display: flex;
+  gap: 8px;
+}
+
+.lay-gate-input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  color: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.lay-gate-input:focus {
+  border-color: var(--moon-accent, #3b82f6);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--moon-accent, #3b82f6) 20%, transparent);
+}
+
+.lay-gate-go {
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: currentColor;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: inherit;
+  position: relative;
+}
+
+.lay-gate .lay-gate-go {
+  background: var(--moon-text, #333);
+  color: var(--moon-background, #fff);
+}
+
+html.dark-mode .lay-gate .lay-gate-go {
+  background: #e6e6e6;
+  color: #2b2b2b;
+}
+
+.lay-gate-error {
+  min-height: 1.4em;
+  margin: 0.8em 0 0;
+  font-size: 0.88em;
+  color: #dc2626;
+}
+
+.lay-gate.is-overlay {
+  background: color-mix(in srgb, var(--moon-background, #fff) 82%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+html.dark-mode .lay-gate.is-overlay {
+  background: rgba(43, 43, 43, 0.82);
+}
+
+html.lay-site-locked [data-lock^=site]:not(.lay-open) .lay-veil,
+[data-lock^=own]:not(.lay-open) .lay-veil,
+html.lay-teaser-locked .moments-list .moment-text-wrap,
+html.lay-teaser-locked .moments-list .moment-place,
+html.lay-teaser-locked .moments-list .moment-grid,
+html.lay-teaser-locked .moments-list .moment-date,
+html.lay-teaser-locked .moments-list .moment-time {
+  filter: blur(var(--lay-blur, 3px));
+  user-select: none;
+  -webkit-user-select: none;
+  transition: filter 0.5s ease;
+}
+
+html.lay-teaser-locked .moments-list .moment-main {
+  cursor: pointer;
+}
+
+html.lay-teaser-locked .moments-list .moment-grid {
+  filter: none;
+}
+
+html.lay-teaser-locked .moments-list .moment-cell {
+  overflow: hidden;
+}
+
+html.lay-teaser-locked .moments-list .moment-cell > * {
+  filter: blur(var(--lay-media-blur, 28px));
 }
