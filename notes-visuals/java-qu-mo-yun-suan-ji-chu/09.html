@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; img-src data:"><title>-17 % 5 on a number line</title><style>
+:root{--fg:#1f2328;--muted:#6b7280;--bg:#fff;--card:#f6f8fa;--line:#d0d7de;--accent:#16a34a;--rest:#d97706}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+
+header .meta{color:var(--muted);font-size:14px}h1{margin:.2em 0 .1em;font-size:28px}h1 .zh{font-size:18px}
+section{margin:28px 0}h2{font-size:20px;margin:0 0 .4em}
+.en{margin:.4em 0 0}.zh{margin:.1em 0 .6em;color:var(--muted)}
+.zh-inline{display:block;color:var(--muted);font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:.6em 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:.8em 0}.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.step .en{margin:0;font-weight:600}.step .zh{margin:0}.arrow{font-size:22px;color:var(--muted)}
+.groups{display:flex;flex-wrap:wrap;gap:14px;margin:1em 0}.group{text-align:center}
+.group .dots{display:flex;gap:8px;padding:14px;border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.group i{width:26px;height:26px;border-radius:50%;background:var(--accent);display:block}
+.group.rest .dots{border-style:dashed;border-color:color-mix(in srgb,var(--rest) 60%,transparent);background:transparent}.group.rest i{background:var(--rest)}
+.cap{margin-top:6px;font-weight:600}
+pre{margin:0;overflow:auto}.code{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace}
+.out{margin-top:8px;border-left:3px solid var(--accent);padding:6px 12px;background:var(--card);border-radius:0 8px 8px 0}.out pre{font:14px ui-monospace,Menlo,monospace}
+.out .tag{font-size:12px;color:var(--muted)}.unverified{border-left-color:var(--rest);color:var(--muted)}
+.demo{border:1px solid var(--line);border-radius:14px;padding:16px;margin:.8em 0}.demo .ins{display:flex;gap:12px;flex-wrap:wrap}
+.demo label{flex:1;min-width:140px;font-size:14px;color:var(--muted)}.demo input{display:block;width:100%;margin-top:4px;padding:8px 12px;font-size:16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg)}
+.demo .row{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 2px;font-family:ui-monospace,Menlo,monospace}.demo .row b{font-weight:700}.demo .err{color:#dc2626}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+body.lang-en .zh,body.lang-en .zh-inline{display:none}
+body.lang-zh .en:has(+ .zh){display:none}body.lang-zh .zh{color:var(--fg);margin-top:.4em}
+.live{position:fixed;top:10px;right:14px;font-size:12px;color:var(--muted)}
+section{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+h2 .zh,h2.zh{font-size:15px;font-weight:500}
+.anim{position:relative}.player{display:flex;align-items:center;gap:6px;margin-top:12px}
+.player button{width:36px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer;font-size:14px}
+.player button:hover{border-color:var(--accent);color:var(--accent)}.player .pos{margin-left:6px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.player .bar{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.player .bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.step{transition:all .45s ease}.anim[data-kind=flow] .step{opacity:.35;transform:scale(.96)}
+.anim[data-kind=flow] .step.on{opacity:1;transform:none}.anim[data-kind=flow] .step.cur{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.anim[data-kind=groups] .group{transition:all .5s ease;opacity:.25;transform:translateY(8px)}.anim[data-kind=groups] .group.on{opacity:1;transform:none}
+.anim[data-kind=groups] .group i{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.6,1)}.anim[data-kind=groups] .group.on i{transform:scale(1)}
+.tr-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}@media (max-width:640px){.tr-grid{grid-template-columns:1fr}}
+.tr-code{padding:10px 0;overflow:auto;max-height:420px;position:relative}.ln{display:flex;padding:1px 12px;white-space:pre;transition:background .3s}
+.ln .no{width:2em;flex:none;color:var(--muted);text-align:right;margin-right:12px;user-select:none}
+.ln.cur{background:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:inset 3px 0 var(--accent)}.ln.done .src{opacity:.75}
+.tr-side{display:flex;flex-direction:column;gap:12px}.tr-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.tr-box .tag{font-size:12px;color:var(--muted)}.tr-vars{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font:14px ui-monospace,Menlo,monospace;margin-top:4px}
+.tr-vars b{font-weight:600}.tr-vars span{transition:background .6s;border-radius:4px;padding:0 4px}.tr-vars .chg{background:color-mix(in srgb,var(--rest) 35%,transparent)}
+.tr-out{font:14px/1.5 ui-monospace,Menlo,monospace;min-height:1.5em;margin-top:4px}
+.tr-note{margin-top:10px;min-height:3em;padding:8px 12px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 8px 8px 0}
+.tr-note .en,.tr-note .zh{margin:0}
+.nl-svg{width:100%;height:150px;display:block}.nl-svg text{fill:var(--fg);font:12px ui-monospace,Menlo,monospace}
+.nl-svg .axis{stroke:var(--muted);stroke-width:1.5}.nl-svg .tick{stroke:var(--muted)}.nl-svg .zero{stroke:var(--fg);stroke-width:2}
+.nl-svg .jump{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .7s ease}
+.nl-svg .jump.on{stroke-dashoffset:0}.nl-svg .dot{fill:var(--rest);transition:cx .7s ease}.nl-svg .start{fill:var(--muted)}
+.nl-svg .rest{fill:none;stroke:var(--rest);stroke-width:3;opacity:0;transition:opacity .5s}.nl-svg .rest.on{opacity:1}
+
+main{max-width:none;padding:2px 2px 6px}header{display:none}section{margin:0 0 14px;padding:14px 14px}
+section:last-child{margin-bottom:0}h2{font-size:18px}
+html.theme-dark{--fg:#e6edf3;--muted:#9aa4af;--bg:#161b22;--card:#0d1117;--line:#30363d;color-scheme:dark}
+body{background:transparent}
+@media (max-width:520px){section{padding:12px 10px}.cell{width:44px;height:44px;font-size:16px}.player button{width:40px;height:36px}}
+</style></head><body class='lang-en'><main><header><div class='meta'>Java 中 int 的取模（% 运算符） · Visual lesson · 图解</div><h1>-17 % 5 on a number line<div class=zh>用数轴看 -17 % 5</div></h1></header><section><h2 class='en'>The remainder keeps the dividend&#x27;s sign</h2><h2 class='zh'>余数保留被除数的符号</h2><p class='en'>In Java, -17 / 5 truncates toward zero to -3, so -17 = (-3) × 5 + (-2). The remainder is -2.</p><p class='zh'>Java 中，-17 / 5 向零截断为 -3，因此 -17 = (-3) × 5 + (-2)，余数是 -2。</p></section><section><h2 class='en'>Animated number line + step-by-step code</h2><h2 class='zh'>数轴动画 + 逐行执行代码</h2><div class='custom'><div class="wrap"><style>
+.wrap{font-family:system-ui,sans-serif;color:#14233b;background:#f4f8ff;padding:18px;border-radius:20px}.wrap h2{margin:0 0 6px;font-size:20px}.wrap p{margin:4px 0 14px;color:#42516a}.rail{background:white;border:1px solid #d8e2f0;border-radius:16px;padding:12px}.rail svg{width:100%;height:auto}.axis{stroke:#8293ac;stroke-width:3}.tick{stroke:#8293ac;stroke-width:2}.hop{fill:none;stroke:#3978df;stroke-width:3;marker-end:url(#a)}.rem{fill:none;stroke:#f08a32;stroke-width:4;stroke-dasharray:6 5;marker-end:url(#b)}.dot{fill:#3978df;animation:travel 7s ease-in-out infinite}.label{font:14px system-ui;fill:#25344d}.small{font:12px system-ui;fill:#5e6d83}.code{margin-top:12px;background:#102039;color:#e8f0ff;padding:12px;border-radius:14px;font:14px ui-monospace,monospace}.ln{display:block;padding:2px 6px;border-radius:5px;animation:fade 4s infinite}.ln:nth-child(1){animation-delay:0s}.ln:nth-child(2){animation-delay:1.3s}.ln:nth-child(3){animation-delay:2.6s}@keyframes travel{0%,8%{transform:translateX(0)}55%{transform:translateX(-360px)}72%,100%{transform:translateX(-408px)}}@keyframes fade{0%,28%{background:#365b91}29%,100%{background:transparent}}
+</style><h2>-17 除以 5：向左走，余数保留负号</h2><p>从 0 向左每次走 5 格，三组到 -15；再向左 2 格到 -17。剩余的 -2 保留被除数的负号。</p><div class="rail"><svg viewBox="0 0 560 220" role="img" aria-label="Number line showing three jumps of minus five and a remainder of minus two"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#3978df"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f08a32"/></marker></defs><line class="axis" x1="70" y1="155" x2="535" y2="155"/><g><line class="tick" x1="102" y1="146" x2="102" y2="164"/><line class="tick" x1="150" y1="146" x2="150" y2="164"/><line class="tick" x1="270" y1="146" x2="270" y2="164"/><line class="tick" x1="390" y1="146" x2="390" y2="164"/><line class="tick" x1="510" y1="146" x2="510" y2="164"/></g><path class="hop" d="M510 140 Q450 45 390 140"/><path class="hop" d="M390 140 Q330 45 270 140"/><path class="hop" d="M270 140 Q210 45 150 140"/><path class="rem" d="M150 132 Q126 92 102 132"/><circle class="dot" cx="510" cy="155" r="8"/><text class="label" x="85" y="185">-17</text><text class="label" x="136" y="185">-15</text><text class="label" x="255" y="185">-10</text><text class="label" x="379" y="185">-5</text><text class="label" x="505" y="185">0</text><text class="small" x="423" y="70">-5</text><text class="small" x="303" y="70">-5</text><text class="small" x="183" y="70">-5</text><text class="small" x="112" y="98">-2</text></svg><strong>-17 = (-3) × 5 + (-2)</strong>　→　余数是 -2</div><div class="code"><span class="ln">int a = -17;</span><span class="ln">int r = a % 5;</span><span class="ln">System.out.println(r);</span></div></div></div></section><section><pre class='code'><code>System.out.println(-17 % 5);</code></pre><div class='out'><span class='tag'>Real output · 实际输出</span><pre>-2</pre></div></section></main><script>
+function jerr(){throw new Error('ArithmeticException: / by zero')}
+const idiv=(a,b)=>b===0?jerr():Math.trunc(a/b), imod=(a,b)=>b===0?jerr():a%b;
+const floorDiv=(a,b)=>b===0?jerr():Math.floor(a/b), floorMod=(a,b)=>b===0?jerr():((a%b)+b)%b;
+const {abs,max,min,pow,sqrt,floor,ceil,round,trunc,sign,PI,E}=Math;
+function fmt(v,t){if(t==='double'){if(Number.isNaN(v))return'NaN';if(!Number.isFinite(v))return v>0?'Infinity':'-Infinity';
+ return Number.isInteger(v)?v.toFixed(1):String(v)} if(t==='int')return String(Math.trunc(v)); return String(v)}
+document.querySelectorAll('.demo').forEach(box=>{const spec=JSON.parse(box.dataset.spec);
+ const ins=document.createElement('div');ins.className='ins';box.appendChild(ins);
+ const fields=spec.inputs.map(i=>{const l=document.createElement('label');l.textContent=i.label||i.name;const f=document.createElement('input');
+  f.type='number';f.step=i.type==='double'?'any':'1';f.value=i.value??0;l.appendChild(f);ins.appendChild(l);return[i,f]});
+ const rows=spec.outputs.map(o=>{const r=document.createElement('div');r.className='row';r.innerHTML='<span></span><b></b>';
+  r.firstChild.textContent=o.label||o.expr;box.appendChild(r);return[o,r.lastChild]});
+ const names=spec.inputs.map(i=>i.name);
+ const calc=()=>{const vals=fields.map(([i,f])=>i.type==='double'?parseFloat(f.value):parseInt(f.value,10));
+  rows.forEach(([o,b])=>{try{const v=new Function(...names,'return ('+o.expr+')')(...vals);b.textContent=fmt(v,o.type);b.className=''}
+  catch(e){b.textContent=e.message;b.className='err'}})};
+ fields.forEach(([,f])=>f.addEventListener('input',calc));calc()});
+</script><script>
+const BI=(en,zh)=>(en?'<p class="en"></p>':'')+(zh?'<p class="zh"></p>':'');
+function note(el,s){el.innerHTML=BI(s&&s.en,s&&s.zh);const p=el.querySelectorAll('p');let i=0;
+ if(s&&s.en)p[i++].textContent=s.en;if(s&&s.zh)p[i].textContent=s.zh}
+function player(box,n,show,ms){let k=0,timer=null;const bar=document.createElement('div');bar.className='player';
+ bar.innerHTML='<button data-a="prev" title="Previous · 上一步">⏮</button><button data-a="play" title="Play · 播放">▶</button>'+
+  '<button data-a="next" title="Next · 下一步">⏭</button><button data-a="reset" title="Replay · 重播">↺</button><span class="bar"><i></i></span><span class="pos"></span>';
+ box.appendChild(bar);const pos=bar.querySelector('.pos'),pb=bar.querySelector('[data-a=play]'),fill=bar.querySelector('.bar i');
+ const go=i=>{k=Math.max(0,Math.min(n-1,i));show(k);pos.textContent=(k+1)+' / '+n;fill.style.width=(n>1?k/(n-1)*100:100)+'%'};
+ const stop=()=>{clearInterval(timer);timer=null;pb.textContent='▶'};
+ const play=()=>{if(k>=n-1)go(0);pb.textContent='⏸';timer=setInterval(()=>{if(k>=n-1)return stop();go(k+1)},ms||1500)};
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='play'){timer?stop():play();return}stop();if(a==='prev')go(k-1);if(a==='next')go(k+1);if(a==='reset'){go(0);play()}});
+ go(0);
+ if('IntersectionObserver'in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(play,600)}},{threshold:.35}).observe(box);
+}
+const KINDS={
+ flow(box){const st=[...box.querySelectorAll('.step')];player(box,st.length,k=>st.forEach((s,i)=>{s.classList.toggle('on',i<=k);s.classList.toggle('cur',i===k)}),1600)},
+ groups(box){const g=[...box.querySelectorAll('.group')];player(box,g.length+1,k=>g.forEach((x,i)=>x.classList.toggle('on',i<k)),1100)},
+ trace(box){const S=JSON.parse(box.dataset.spec).steps,lines=[...box.querySelectorAll('.ln')],vars=box.querySelector('.tr-vars'),
+  out=box.querySelector('.tr-out'),nt=box.querySelector('.tr-note');
+  player(box,S.length,k=>{const cur={},chg=new Set();let o=[];
+   S.slice(0,k+1).forEach((s,i)=>{Object.entries(s.vars||{}).forEach(([n,v])=>{if(i===k&&String(cur[n])!==String(v))chg.add(n);cur[n]=v});
+    if(s.out!==undefined&&s.out!==null&&s.out!=='')o.push(String(s.out))});
+   lines.forEach((l,i)=>{l.classList.toggle('cur',i+1===S[k].line);l.classList.toggle('done',S.slice(0,k).some(s=>s.line===i+1))});
+   const c=lines[S[k].line-1],cb=c&&c.parentNode;if(c&&(c.offsetTop<cb.scrollTop||c.offsetTop+c.offsetHeight>cb.scrollTop+cb.clientHeight))cb.scrollTop=c.offsetTop-cb.clientHeight/2;
+   vars.innerHTML='';Object.entries(cur).forEach(([n,v])=>{const b=document.createElement('b');b.textContent=n;const sp=document.createElement('span');
+    sp.textContent=v;if(chg.has(n))sp.className='chg';vars.append(b,sp)});
+   if(!Object.keys(cur).length)vars.textContent='—';out.textContent=o.join('\n');note(nt,S[k])},1800)},
+ numberline(box){const P=JSON.parse(box.dataset.spec),svg=box.querySelector('svg'),nt=box.querySelector('.tr-note'),NS='http://www.w3.org/2000/svg';
+  const lo=Math.min(P.a,P.r,0)-1,hi=Math.max(P.a,P.r,0)+1,W=760,pad=24,x=v=>pad+(v-lo)/(hi-lo)*(W-2*pad),Y=100;
+  svg.setAttribute('viewBox','0 0 '+W+' 150');const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  mk('line',{x1:pad-10,y1:Y,x2:W-pad+10,y2:Y,class:'axis'});const every=hi-lo>30?5:hi-lo>15?2:1;
+  for(let v=lo;v<=hi;v++){mk('line',{x1:x(v),y1:Y-5,x2:x(v),y2:Y+5,class:v===0?'zero':'tick'});
+   if(v%every===0||v===P.a||v===P.r){const t=mk('text',{x:x(v),y:Y+22,'text-anchor':'middle'});t.textContent=v}}
+  const step=P.q===0?0:-Math.sign(P.q)*P.b,n=Math.abs(P.q),jumps=[];
+  for(let i=0;i<n;i++){const f=P.a+i*step,t=f+step,h=Math.min(60,18+Math.abs(x(t)-x(f))*.35),
+   d='M'+x(f)+' '+Y+' Q'+(x(f)+x(t))/2+' '+(Y-h*1.6)+' '+x(t)+' '+Y,p=mk('path',{d,class:'jump'});
+   const L=p.getTotalLength?p.getTotalLength():300;p.style.setProperty('--len',L);jumps.push(p);
+   const lab=mk('text',{x:(x(f)+x(t))/2,y:Y-h*.85,'text-anchor':'middle',opacity:0});lab.textContent=(step>0?'+':'')+step;p.lab=lab}
+  mk('circle',{cx:x(P.a),cy:Y,r:5,class:'start'});
+  const rest=mk('line',{x1:x(0),y1:Y+34,x2:x(P.r),y2:Y+34,class:'rest'});const dot=mk('circle',{cx:x(P.a),cy:Y,r:8,class:'dot'});
+  const sym=P.floor?['floorDiv','floorMod']:['/','%'];
+  player(box,n+2,k=>{const j=Math.min(k,n);jumps.forEach((p,i)=>{p.classList.toggle('on',i<j);p.lab.setAttribute('opacity',i<j?1:0)});
+   dot.setAttribute('cx',x(P.a+j*step));rest.classList.toggle('on',k===n+1);
+   note(nt,k===0?{en:'Start at '+P.a+'. Jump by '+Math.abs(P.b)+' toward '+(P.floor?'the range 0…'+(P.b-Math.sign(P.b)):'zero')+' as long as a full jump fits.',
+     zh:'从 '+P.a+' 出发，每次跳 '+Math.abs(P.b)+(P.floor?'，直到落进 0 到除数之间。':'，朝 0 的方向跳，只要还能完整跳一次就继续。')}
+    :k<=n?{en:'Jump '+k+': now at '+(P.a+k*step)+'.',zh:'第 '+k+' 跳：现在在 '+(P.a+k*step)+'。'}
+    :{en:n+' jump'+(n===1?'':'s')+' → '+P.a+' '+sym[0]+' '+P.b+' = '+P.q+'. You land on '+P.r+' → '+P.a+' '+sym[1]+' '+P.b+' = '+P.r+'.',
+      zh:'跳了 '+n+' 次，所以商是 '+P.q+'；最后停在 '+P.r+'，余数就是 '+P.r+'。'})},1500)}
+};
+document.querySelectorAll('.anim').forEach(b=>{try{KINDS[b.dataset.kind](b)}catch(e){console.error(e)}});
+</script><script>
+(function(){var R=document.documentElement,B=document.body,last=0;
+function h(force){var v=Math.ceil(Math.max(B.scrollHeight,R.scrollHeight));if(force||Math.abs(v-last)>1){last=v;
+ parent.postMessage({type:'tutor-visual-height',h:v},'*')}}
+addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='tutor-visual-set')return;
+ B.classList.remove('lang-bilingual','lang-en','lang-zh');B.classList.add('lang-'+(d.lang==='zh'?'zh':'en'));
+ R.classList.toggle('theme-dark',!!d.dark);
+ if(d.bg&&d.fg&&CSS.supports('color','color-mix(in srgb, red 50%, blue)')){var m=function(p){return 'color-mix(in srgb,'+d.fg+' '+p+'%,'+d.bg+')'};
+  R.style.setProperty('--bg',d.bg);R.style.setProperty('--fg',d.fg);R.style.setProperty('--card',m(5));
+  R.style.setProperty('--line',m(18));R.style.setProperty('--muted',m(62))}
+ setTimeout(function(){h(true)},30)});
+if('ResizeObserver'in window)new ResizeObserver(function(){h()}).observe(B);
+addEventListener('load',function(){h(true)});h(true);
+parent.postMessage({type:'tutor-visual-ready'},'*');})();
+</script></body></html>
