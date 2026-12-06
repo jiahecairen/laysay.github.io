@@ -73,13 +73,47 @@ h2 .zh,h2.zh{font-size:15px;font-weight:500}
 .sq-svg .ev{opacity:0;transition:opacity .5s, transform .5s;transform:translateY(-6px)}.sq-svg .ev.on{opacity:1;transform:none}
 .sq-svg .ev circle{fill:var(--accent)}.sq-svg .ev rect{fill:color-mix(in srgb,var(--accent) 30%,transparent);stroke:var(--accent)}
 .sq-svg .ev.cur circle,.sq-svg .ev.cur rect{fill:var(--rest);stroke:var(--rest)}
+.nb{--bad:#dc2626;--info:#2563eb}.nb .stage{margin:.2em 0}
+.nb .t-zh{display:none}body.lang-zh .nb .t-en{display:none}body.lang-zh .nb .t-zh{display:inline}
+.gtop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.gcard{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card);transition:all .5s ease}
+.gcard .lab{font-size:12px;color:var(--muted)}.gcard .val{font-weight:700;font-size:16px;transition:opacity .5s}
+.gcard:not(.on) .val{opacity:0}.gcard.on.bad{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 14%,transparent)}
+.gcard.on.good{border-color:var(--accent)}
+.ggrid{display:grid;gap:10px}.gc{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;
+ background:var(--card);font-weight:600;transition:all .5s cubic-bezier(.3,1.2,.5,1)}
+.gc.idle{opacity:.38}.gc.good{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--bg));transform:translateY(-2px)}
+.gc.warn{border-color:var(--bad);border-style:dashed}.gc.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg));animation:nbpulse .9s ease}
+@keyframes nbpulse{40%{transform:scale(1.06)}}
+.gc .badge{position:absolute;top:-9px;right:-6px;font:700 12px/1 ui-monospace,Menlo,monospace;color:#fff;background:var(--accent);border-radius:999px;padding:4px 7px;
+ transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.6,1)}.gc .badge.on{transform:scale(1)}
+@media (max-width:520px){.gtop{grid-template-columns:1fr}.ggrid{grid-template-columns:repeat(2,1fr)!important}.gc{padding:12px 6px;font-size:14px}}
+.mt-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.mt-lab{font-weight:700}
+.mt-val{font:700 30px/1 ui-monospace,Menlo,monospace;transition:color .4s;font-variant-numeric:tabular-nums}.mt-val.bad{color:var(--bad)}
+.mt-bar{height:12px;border-radius:6px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin:10px 0 14px}
+.mt-bar i{display:block;height:100%;width:0;background:var(--info);border-radius:6px}
+.mt-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mt-check{border:2px solid var(--line);border-radius:14px;padding:10px 14px;opacity:0;transform:translateY(8px);transition:all .5s ease;position:relative}
+.mt-check.on{opacity:1;transform:none}.mt-check.good{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+.mt-check.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.mt-check .ttl{font-size:12px;color:var(--muted)}.mt-check .txt{font-weight:700}.mt-check .mark{position:absolute;right:12px;bottom:8px;font-size:22px;font-weight:700}
+.mt-check.good .mark{color:var(--accent)}.mt-check.bad .mark{color:var(--bad)}
+.mt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mt-chip{border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;
+ opacity:0;transform:scale(.9);transition:all .45s ease}.mt-chip.on{opacity:1;transform:none}.mt-chip.good{border-color:var(--accent)}.mt-chip.bad{border-color:var(--bad)}
+.nb-svg{width:100%;display:block;overflow:visible}.nb-svg text{fill:var(--fg);font:14px -apple-system,"PingFang SC",sans-serif}
+.nb-svg .ax{stroke:var(--line);stroke-width:2}.nb-svg .grid{stroke:var(--line);stroke-dasharray:4 5}.nb-svg .muted{fill:var(--muted);font-size:12px}
+.nb-svg .cv{fill:none;stroke:var(--rest);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .9s ease}
+.nb-svg .cp{transition:opacity .5s ease}.nb-svg .cp circle{fill:var(--rest)}.nb-svg .off{opacity:0}
+.nb-svg .mk{transition:transform .9s cubic-bezier(.4,0,.2,1)}.nb-svg .mk circle{fill:var(--bad)}
+.nb-svg .zone{fill:color-mix(in srgb,var(--bad) 13%,transparent);transition:opacity .6s}.nb-svg .zt{fill:var(--bad);font-weight:700;font-size:13px;transition:opacity .6s}
+.nb-svg .pt{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .5s}.nb-svg .pt circle{stroke:var(--bg);stroke-width:2}
 
 main{max-width:none;padding:2px 2px 6px}header{display:none}section{margin:0 0 14px;padding:14px 14px}
 section:last-child{margin-bottom:0}h2{font-size:18px}
 html.theme-dark{--fg:#e6edf3;--muted:#9aa4af;--bg:#161b22;--card:#0d1117;--line:#30363d;color-scheme:dark}
 body{background:transparent}
 @media (max-width:520px){section{padding:12px 10px}.cell{width:44px;height:44px;font-size:16px}.player button{width:40px;height:36px}}
-</style></head><body class='lang-en'><main><header><div class='meta'>Essentials of Software Testing 第1章 · Visual lesson · 图解</div><h1>Correct results and software quality<div class=zh>结果正确与软件质量</div></h1></header><section><h2 class='en'>1. Side by side</h2><h2 class='zh'>1. 并排对比</h2><div class='anim compare' data-kind='compare' data-spec='{&quot;columns&quot;: [{&quot;en&quot;: &quot;Correct result&quot;, &quot;zh&quot;: &quot;功能结果正确&quot;}, {&quot;en&quot;: &quot;Other quality needs&quot;, &quot;zh&quot;: &quot;其他质量要求&quot;}], &quot;rows&quot;: [{&quot;cells&quot;: [&quot;The transfer reaches the right account / 转账进入正确账户&quot;, &quot;It completes within an acceptable time / 在可接受的时间内完成&quot;], &quot;en&quot;: &quot;A correct result may still arrive too slowly.&quot;, &quot;zh&quot;: &quot;结果正确，也可能慢得无法接受。&quot;}, {&quot;cells&quot;: [&quot;The balance is calculated correctly / 余额计算正确&quot;, &quot;Only authorised users can access it / 只有获授权的用户才能访问&quot;], &quot;en&quot;: &quot;Correct calculations alone do not protect private information.&quot;, &quot;zh&quot;: &quot;计算正确本身不能保护隐私信息。&quot;}, {&quot;cells&quot;: [&quot;The app works during one session / 一次使用正常&quot;, &quot;It stays available when needed / 需要时能够持续提供服务&quot;], &quot;en&quot;: &quot;Users also depend on reliable service.&quot;, &quot;zh&quot;: &quot;用户还需要可靠的服务。&quot;}]}'><div class='stage'></div><div class='tr-note'></div></div></section></main><script>
+</style></head><body class='lang-en'><main><header><div class='meta'>Essentials of Software Testing 第1章 · Visual lesson · 图解</div><h1>Correct results and software quality<div class=zh>结果正确与软件质量</div></h1></header><section><h2 class='en'>Correct is not the same as good</h2><h2 class='zh'>正确不等于好</h2><div class='anim nb meter' data-kind='meter' data-spec='{&quot;label_en&quot;: &quot;Transfer ¥1,000 to Mum · time taken&quot;, &quot;label_zh&quot;: &quot;给妈妈转账 ¥1,000 · 耗时&quot;, &quot;max&quot;: 20, &quot;format&quot;: &quot;clock&quot;, &quot;unit_en&quot;: &quot;&quot;, &quot;unit_zh&quot;: &quot;&quot;, &quot;checks&quot;: [{&quot;title_en&quot;: &quot;Functional correctness&quot;, &quot;title_zh&quot;: &quot;功能正确性&quot;, &quot;en&quot;: &quot;Mum got exactly ¥1,000&quot;, &quot;zh&quot;: &quot;妈妈刚好收到 ¥1,000&quot;, &quot;tone&quot;: &quot;good&quot;, &quot;at&quot;: 2}, {&quot;title_en&quot;: &quot;Performance&quot;, &quot;title_zh&quot;: &quot;性能&quot;, &quot;en&quot;: &quot;It took 20 minutes&quot;, &quot;zh&quot;: &quot;花了 20 分钟&quot;, &quot;tone&quot;: &quot;bad&quot;, &quot;at&quot;: 3}], &quot;chips&quot;: [{&quot;en&quot;: &quot;Correctness&quot;, &quot;zh&quot;: &quot;正确性&quot;, &quot;tone&quot;: &quot;good&quot;}, {&quot;en&quot;: &quot;Performance&quot;, &quot;zh&quot;: &quot;性能&quot;, &quot;tone&quot;: &quot;bad&quot;}, {&quot;en&quot;: &quot;Usability&quot;, &quot;zh&quot;: &quot;易用性&quot;}, {&quot;en&quot;: &quot;Security&quot;, &quot;zh&quot;: &quot;安全性&quot;}, {&quot;en&quot;: &quot;Reliability&quot;, &quot;zh&quot;: &quot;可靠性&quot;}], &quot;chips_at&quot;: 4, &quot;steps&quot;: [{&quot;value&quot;: 0, &quot;en&quot;: &quot;A transfer starts. Watch the clock as well as the money.&quot;, &quot;zh&quot;: &quot;一笔转账开始了。钱要看，时间也要看。&quot;}, {&quot;value&quot;: 20, &quot;en&quot;: &quot;Twenty minutes later it finally finishes.&quot;, &quot;zh&quot;: &quot;二十分钟后终于完成。&quot;}, {&quot;value&quot;: 20, &quot;en&quot;: &quot;Check one: the right amount arrived. Functionally correct.&quot;, &quot;zh&quot;: &quot;检查一：金额正确到账。功能正确。&quot;}, {&quot;value&quot;: 20, &quot;en&quot;: &quot;Check two: twenty minutes is far too slow. A performance failure.&quot;, &quot;zh&quot;: &quot;检查二：二十分钟太慢了。性能不合格。&quot;}, {&quot;value&quot;: 20, &quot;en&quot;: &quot;Correctness is one quality among several; each needs its own test.&quot;, &quot;zh&quot;: &quot;「正确」只是多种质量之一，每种都要单独去测。&quot;}]}'><div class='stage'></div><div class='tr-note'></div></div></section></main><script>
 function jerr(){throw new Error('ArithmeticException: / by zero')}
 const idiv=(a,b)=>b===0?jerr():Math.trunc(a/b), imod=(a,b)=>b===0?jerr():a%b;
 const floorDiv=(a,b)=>b===0?jerr():Math.floor(a/b), floorMod=(a,b)=>b===0?jerr():((a%b)+b)%b;
@@ -111,7 +145,7 @@ function player(box,n,show,ms){let k=0,timer=null;const bar=document.createEleme
  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
   if(a==='play'){timer?stop():play();return}stop();if(a==='prev')go(k-1);if(a==='next')go(k+1);if(a==='reset'){go(0);play()}});
  go(0);
-
+ // Playback starts only when the learner clicks a playback control.
 }
 const KINDS={
  flow(box){const st=[...box.querySelectorAll('.step')];player(box,st.length,k=>st.forEach((s,i)=>{s.classList.toggle('on',i<=k);s.classList.toggle('cur',i===k)}),1600)},
@@ -185,6 +219,61 @@ const KINDS={
    else mk('circle',{cx:x(e.at),cy:Y,r:8},undefined,g);
    mk('text',{x:typeof e.end==='number'?(x(e.at)+x(e.end))/2:x(e.at),y:Y-18-(i%2)*16,'text-anchor':'middle','font-weight':600},e.label||String(i+1),g);return g});
   player(box,E.length,k=>{els.forEach((g,i)=>{g.classList.toggle('on',i<=k);g.classList.toggle('cur',i===k)});note(nt,E[k])},1800)}
+ ,grid(box){const P=JSON.parse(box.dataset.spec),st=box.querySelector('.stage'),nt=box.querySelector('.tr-note');
+  const T=(en,zh)=>{const f=document.createDocumentFragment();[['t-en',en],['t-zh',zh]].forEach(([c,v])=>{const s=document.createElement('span');s.className=c;s.textContent=v;f.appendChild(s)});return f};
+  const top=(P.top||[]).map(c=>{const d=document.createElement('div');d.className='gcard '+(c.tone||'');const l=document.createElement('div');l.className='lab';l.append(T(c.label_en,c.label_zh));
+   const v=document.createElement('div');v.className='val';v.append(T(c.en,c.zh));d.append(l,v);return d});
+  if(top.length){const w=document.createElement('div');w.className='gtop';top.forEach(d=>w.appendChild(d));st.appendChild(w)}
+  const g=document.createElement('div');g.className='ggrid';g.style.gridTemplateColumns='repeat('+(P.cols||3)+',1fr)';st.appendChild(g);
+  const cells=P.cells.map(c=>{const d=document.createElement('div');d.className='gc';d.append(T(c.en,c.zh));const b=document.createElement('span');b.className='badge';d.appendChild(b);d.badge=b;g.appendChild(d);return d});
+  player(box,P.steps.length,k=>{const S=P.steps[k],G=new Set(S.good||[]),B=new Set(S.bad||[]),W=new Set(S.warn||[]),bd=S.badge||{};
+   top.forEach((d,i)=>d.classList.toggle('on',k>=((P.top[i].at)||0)));
+   cells.forEach((d,i)=>{d.classList.toggle('good',G.has(i));d.classList.toggle('bad',B.has(i));d.classList.toggle('warn',W.has(i)&&!B.has(i));
+    d.classList.toggle('idle',!!S.dim&&!G.has(i)&&!B.has(i)&&!W.has(i));const t=bd[i]||bd[String(i)];d.badge.textContent=t||'';d.badge.classList.toggle('on',!!t)});note(nt,S)},2300)}
+ ,meter(box){const P=JSON.parse(box.dataset.spec),st=box.querySelector('.stage'),nt=box.querySelector('.tr-note');
+  const T=(en,zh)=>'<span class="t-en"></span><span class="t-zh"></span>';const fillT=(el,en,zh)=>{el.innerHTML=T();el.children[0].textContent=en;el.children[1].textContent=zh};
+  st.innerHTML='<div class="mt-head"><div class="mt-lab"></div><div class="mt-val"></div></div><div class="mt-bar"><i></i></div><div class="mt-checks"></div><div class="mt-chips"></div>';
+  fillT(st.querySelector('.mt-lab'),P.label_en,P.label_zh);const val=st.querySelector('.mt-val'),bar=st.querySelector('.mt-bar i');
+  const fmt=v=>P.format==='clock'?String(Math.floor(v)).padStart(2,'0')+':'+String(Math.round((v%1)*60)).padStart(2,'0'):(Math.round(v*10)/10)+(document.body.classList.contains('lang-zh')?(P.unit_zh||''):(P.unit_en?' '+P.unit_en:''));
+  const checks=(P.checks||[]).map(c=>{const d=document.createElement('div');d.className='mt-check '+c.tone;d.innerHTML='<div class="ttl"></div><div class="txt"></div><span class="mark"></span>';
+   fillT(d.querySelector('.ttl'),c.title_en,c.title_zh);fillT(d.querySelector('.txt'),c.en,c.zh);d.querySelector('.mark').textContent=c.tone==='good'?'✓':'✗';st.querySelector('.mt-checks').appendChild(d);return d});
+  const chips=(P.chips||[]).map(c=>{const d=document.createElement('span');d.className='mt-chip '+(c.tone||'');fillT(d,c.en,c.zh);st.querySelector('.mt-chips').appendChild(d);return d});
+  let cur=0,raf=0;const show=v=>{val.textContent=fmt(v);bar.style.width=(v/P.max*100)+'%'};
+  const tween=to=>{cancelAnimationFrame(raf);const from=cur,t0=performance.now(),D=Math.min(1600,300+Math.abs(to-from)/P.max*1400);
+   const f=t=>{const p=Math.min(1,(t-t0)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;cur=from+(to-from)*e;show(cur);if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+  player(box,P.steps.length,k=>{const S=P.steps[k];tween(+S.value||0);let alarm=false;
+   checks.forEach((d,i)=>{const on=k>=(P.checks[i].at||0);d.classList.toggle('on',on);if(on&&P.checks[i].tone==='bad')alarm=true});val.classList.toggle('bad',alarm);
+   chips.forEach(d=>d.classList.toggle('on',P.chips_at!==undefined&&k>=P.chips_at));note(nt,S)},2400)}
+ ,curve(box){const P=JSON.parse(box.dataset.spec),svg=box.querySelector('svg'),nt=box.querySelector('.tr-note'),NS='http://www.w3.org/2000/svg';
+  const W=640,H=300,x0=110,x1=610,y0=250,y1=40,n=P.x.length,X=i=>n===1?(x0+x1)/2:x0+i*(x1-x0)/(n-1),Y=v=>y0-(v/100)*(y0-y1);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+  const txt=(a,en,zh,p)=>{const t=mk('text',a,p);[['t-en',en],['t-zh',zh]].forEach(([c,v])=>{const s=document.createElementNS(NS,'tspan');s.setAttribute('class',c);s.textContent=v;t.appendChild(s)});return t};
+  mk('line',{x1:x0-30,y1:y0+10,x2:x1+20,y2:y0+10,class:'ax'});mk('line',{x1:x0-30,y1:y0+10,x2:x0-30,y2:y1-20,class:'ax'});
+  txt({x:x0-22,y:y1-10,class:'muted'},P.y_en,P.y_zh);
+  P.x.forEach((s,i)=>txt({x:X(i),y:y0+36,'text-anchor':'middle','font-weight':600},s.en,s.zh));
+  const pts=P.y.map((v,i)=>[X(i),Y(v)]),seg=[0];for(let i=1;i<n;i++)seg.push(seg[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  const L=seg[n-1]||1,path=mk('path',{d:'M'+pts.map(p=>p.join(',')).join(' L'),class:'cv'});path.style.strokeDasharray=L;path.style.strokeDashoffset=L;
+  const cps=pts.map((p,i)=>{const g=mk('g',{class:'cp off'});mk('circle',{cx:p[0],cy:p[1],r:6},g);
+   if(P.labels)txt({x:i===0?p[0]:p[0]-12,y:i===0?p[1]-16:p[1]-10,'text-anchor':i===0?'middle':'end'},P.labels[i].en,P.labels[i].zh,g);return g});
+  const mkr=mk('g',{class:'mk off'});mk('circle',{r:11},mkr);const ic=mk('text',{y:5,'text-anchor':'middle','font-size':12},mkr);ic.textContent='●';ic.setAttribute('fill','#fff');ic.style.fill='#fff';
+  player(box,P.steps.length,k=>{const u=P.steps[k].upto;path.style.strokeDashoffset=u<0?L:L-seg[u];
+   cps.forEach((g,i)=>g.classList.toggle('off',i>u));mkr.classList.toggle('off',u<0);const p=pts[Math.max(0,u)];mkr.style.transform='translate('+p[0]+'px,'+p[1]+'px)';note(nt,P.steps[k])},2500)}
+ ,matrix(box){const P=JSON.parse(box.dataset.spec),svg=box.querySelector('svg'),nt=box.querySelector('.tr-note'),NS='http://www.w3.org/2000/svg';
+  const W=640,H=380,x0=100,x1=620,y0=320,y1=30,X=v=>x0+v/100*(x1-x0),Y=v=>y0-v/100*(y0-y1);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+  const txt=(a,en,zh,p)=>{const t=mk('text',a,p);[['t-en',en],['t-zh',zh]].forEach(([c,v])=>{const s=document.createElementNS(NS,'tspan');s.setAttribute('class',c);s.textContent=v;t.appendChild(s)});return t};
+  let zone=null,zt=null;if(P.zone){const z=P.zone;zone=mk('rect',{x:X(z.x0),y:Y(z.y1),width:X(z.x1)-X(z.x0),height:Y(z.y0)-Y(z.y1),rx:12,class:'zone'});
+   zt=txt({x:X(z.x1)-10,y:Y(z.y1)+20,'text-anchor':'end',class:'zt'},z.en,z.zh)}
+  mk('line',{x1:x0,y1:y0,x2:x1,y2:y0,class:'ax'});mk('line',{x1:x0,y1:y0,x2:x0,y2:y1,class:'ax'});
+  mk('line',{x1:X(50),y1:y0,x2:X(50),y2:y1,class:'grid'});mk('line',{x1:x0,y1:Y(50),x2:x1,y2:Y(50),class:'grid'});
+  txt({x:(x0+x1)/2,y:y0+36,'text-anchor':'middle','font-weight':600},P.x_en+' →',P.x_zh+' →');
+  txt({x:0,y:0,'text-anchor':'middle','font-weight':600,transform:'translate('+(x0-34)+' '+((y0+y1)/2)+') rotate(-90)'},P.y_en+' →',P.y_zh+' →');
+  const col={bad:'var(--bad)',good:'var(--accent)',warn:'var(--rest)',info:'var(--info)'};
+  const pts=P.points.map((p,i)=>{const g=mk('g',{class:'pt off'});mk('circle',{r:10,fill:col[p.tone]||'var(--info)'},g);g.lab=txt({y:5},p.en,p.zh,g);return g});
+  player(box,P.steps.length,k=>{const pos={};P.steps.slice(0,k+1).forEach(s=>Object.entries(s.pos||{}).forEach(([i,v])=>pos[i]=v));
+   pts.forEach((g,i)=>{const v=pos[i];g.classList.toggle('off',!v);if(!v)return;g.style.transform='translate('+X(v[0])+'px,'+Y(v[1])+'px)';
+    const right=v[0]>55;g.lab.setAttribute('x',right?-16:16);g.lab.setAttribute('text-anchor',right?'end':'start')});
+   if(zone){const on=k>=(P.zone.at||0);zone.style.opacity=on?1:0;zt.style.opacity=on?1:0}note(nt,P.steps[k])},2600)}
 };
 document.querySelectorAll('.anim').forEach(b=>{const k=b.dataset.kind,html=b.innerHTML;try{KINDS[k](b)}catch(e){console.error(e)}
  // SVG drawings are laid out for the width they get; redraw when it changes a lot (phone rotation, frame resize).
@@ -192,7 +281,7 @@ document.querySelectorAll('.anim').forEach(b=>{const k=b.dataset.kind,html=b.inn
   w=b.clientWidth;b.innerHTML=html;try{KINDS[k](b)}catch(e){console.error(e)}}).observe(b)}});
 </script><script>
 (function(){var R=document.documentElement,B=document.body,last=0;
-function h(force){var v=Math.ceil(Math.max(B.scrollHeight,R.scrollHeight));if(force||Math.abs(v-last)>1){last=v;
+function h(force){var v=Math.ceil(B.getBoundingClientRect().height);if(force||Math.abs(v-last)>1){last=v;
  parent.postMessage({type:'tutor-visual-height',h:v},'*')}}
 addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='tutor-visual-set')return;
  B.classList.remove('lang-bilingual','lang-en','lang-zh');B.classList.add('lang-'+(d.lang==='zh'?'zh':'en'));

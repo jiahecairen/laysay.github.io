@@ -111,7 +111,7 @@ function player(box,n,show,ms){let k=0,timer=null;const bar=document.createEleme
  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
   if(a==='play'){timer?stop():play();return}stop();if(a==='prev')go(k-1);if(a==='next')go(k+1);if(a==='reset'){go(0);play()}});
  go(0);
- if('IntersectionObserver'in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(play,600)}},{threshold:.35}).observe(box);
+ 
 }
 const KINDS={
  flow(box){const st=[...box.querySelectorAll('.step')];player(box,st.length,k=>st.forEach((s,i)=>{s.classList.toggle('on',i<=k);s.classList.toggle('cur',i===k)}),1600)},
@@ -192,7 +192,7 @@ document.querySelectorAll('.anim').forEach(b=>{const k=b.dataset.kind,html=b.inn
   w=b.clientWidth;b.innerHTML=html;try{KINDS[k](b)}catch(e){console.error(e)}}).observe(b)}});
 </script><script>
 (function(){var R=document.documentElement,B=document.body,last=0;
-function h(force){var v=Math.ceil(Math.max(B.scrollHeight,R.scrollHeight));if(force||Math.abs(v-last)>1){last=v;
+function h(force){var v=Math.ceil(B.getBoundingClientRect().height);if(force||Math.abs(v-last)>1){last=v;
  parent.postMessage({type:'tutor-visual-height',h:v},'*')}}
 addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='tutor-visual-set')return;
  B.classList.remove('lang-bilingual','lang-en','lang-zh');B.classList.add('lang-'+(d.lang==='zh'?'zh':'en'));
