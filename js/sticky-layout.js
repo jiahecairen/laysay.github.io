@@ -60,6 +60,10 @@
   window.addEventListener('load', () => requestAnimationFrame(() => { updateStickyLayout(); applyInitialSidebarState(); }));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => applyInitialSidebarState());
   window.addEventListener('resize', updateStickyLayout, { passive: true });
+  // Once the page has scrolled under the header, a line and soft shadow mark where it ends.
+  const markScrolled = () => root.classList.toggle('page-scrolled', window.scrollY > 4);
+  markScrolled();
+  window.addEventListener('scroll', markScrolled, { passive: true });
 
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(updateStickyLayout);

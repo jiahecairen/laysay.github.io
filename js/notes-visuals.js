@@ -21,9 +21,11 @@
   }
   // Lesson story: messages and cards rise in as they come into view.
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Start a little before an item reaches the screen, so fast scrolling never shows a blank
+    // stretch; anything already above the screen (after a jump from the contents) just shows.
     const seen = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -6% 0px' });
+      if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
+    }), { rootMargin: '0px 0px 20% 0px' });
     document.querySelectorAll('.lesson-chat').forEach(chat => {
       chat.classList.add('lc-animate');
       chat.querySelectorAll('.lc-msg, .lc-card, .lc-visual').forEach(el => seen.observe(el));
